@@ -1,9 +1,6 @@
-import { useQuery } from '@tanstack/react-query'
 import { Activity } from 'lucide-react'
-import { predictionsApi } from '@/services/api'
-import { queryKeys } from '@/lib/queryKeys'
 import { cn } from '@/lib/utils'
-import type { MarketCycleData } from '@/types/predictions'
+import { useMarketCycle } from '@/features/signals/queries'
 
 /**
  * Bandeau de régime de marché PARTAGÉ du hub Intelligence.
@@ -45,12 +42,7 @@ function regimeDisplay(raw: string | null | undefined): { label: string; tone: s
 }
 
 export default function RegimeHeader() {
-  const { data, isLoading } = useQuery<MarketCycleData>({
-    queryKey: queryKeys.predictions.marketCycle,
-    queryFn: predictionsApi.getMarketCycle,
-    staleTime: 5 * 60_000,
-    meta: { suppressGlobalError: true },
-  })
+  const { data, isLoading } = useMarketCycle(true)
 
   if (isLoading) {
     return <div className="h-9 rounded-lg bg-muted/50 animate-pulse" aria-hidden />

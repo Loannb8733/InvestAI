@@ -100,63 +100,8 @@ export const insightsApi = {
 // Predictions API
 export const predictionsApi = {
 
-  getPortfolioPredictions: async (days: number = 7) => {
-    const response = await api.get('/predictions/portfolio', { params: { days } })
-    return response.data
-  },
-
-  getAnomalies: async () => {
-    const response = await api.get('/predictions/anomalies')
-    return response.data
-  },
-
-  getMarketSentiment: async () => {
-    const response = await api.get('/predictions/sentiment')
-    return response.data
-  },
-
-  whatIf: async (scenarios: Array<{ symbol: string; change_percent: number }>) => {
-    const response = await api.post('/predictions/what-if', { scenarios })
-    return response.data
-  },
-
-  getTopAlpha: async () => {
-    const response = await api.get('/predictions/top-alpha', { timeout: ANALYTICS_TIMEOUT })
-    return response.data
-  },
-
   getMarketEvents: async () => {
     const response = await api.get('/predictions/events')
-    return response.data
-  },
-
-  getMarketCycle: async () => {
-    const response = await api.get('/predictions/market-cycle')
-    return response.data
-  },
-
-  getStrategyMap: async () => {
-    const response = await api.get('/predictions/strategy-map', { timeout: ANALYTICS_TIMEOUT })
-    return response.data
-  },
-
-  getTrackRecord: async (symbol: string, limit: number = 20) => {
-    const response = await api.get(`/predictions/track-record/${symbol}`, {
-      params: { limit },
-    })
-    return response.data
-  },
-
-  getBacktest: async (days: number = 7) => {
-    const response = await api.get('/predictions/backtest', { params: { days } })
-    return response.data
-  },
-
-  validateSignal: async (params: { symbol?: string; amount_eur: number }) => {
-    const response = await api.get('/predictions/validate-signal', {
-      params,
-      timeout: ANALYTICS_TIMEOUT,
-    })
     return response.data
   },
 
@@ -557,11 +502,6 @@ export const notificationsApi = {
 /** Profil investisseur (paramètres financiers). `null` = non renseigné. */
 // Smart Insights API
 export const smartInsightsApi = {
-
-  getAnomaliesImpact: async () => {
-    const response = await api.get('/smart-insights/anomalies-impact', { timeout: ANALYTICS_TIMEOUT })
-    return response.data
-  },
 
   getSummary: async (days: number = 30) => {
     const response = await api.get('/smart-insights/summary', { params: { days }, timeout: ANALYTICS_TIMEOUT })

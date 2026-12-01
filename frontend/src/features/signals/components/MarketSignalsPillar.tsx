@@ -1,53 +1,14 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { usePredictionData } from '@/hooks/usePredictionData'
-import CycleContextSection from './market/CycleContextSection'
-import ProjectionsSection from './market/ProjectionsSection'
-import AlphaSignalsSection from './market/AlphaSignalsSection'
-import AnomaliesSection from './market/AnomaliesSection'
-import {
-  AlertTriangle,
-  BarChart3,
-  Loader2,
-  Repeat,
-  Zap,
-} from 'lucide-react'
+import { AlertTriangle, BarChart3, Loader2, Repeat, Zap } from 'lucide-react'
+import { useSignalsData } from '../useSignalsData'
+import AnomaliesSection from './AnomaliesSection'
+import CycleContextSection from './CycleContextSection'
+import ProjectionsSection from './ProjectionsSection'
+import StrategyTable from './StrategyTable'
+import TopAlphaCard from './TopAlphaCard'
 
-/**
- * Pilier « Marché & Signaux » du hub Intelligence (refonte 3 piliers).
- *
- * Fusion de PredictionsPage + les sections SIGNAUX d'InsightsPage :
- *   1. Cycle & contexte — phase de cycle détaillée, sentiment, signaux de
- *      marché, régimes par actif, événements à venir (CycleContextSection).
- *   2. Projections — prédictions par actif, prévision portefeuille, toggle
- *      réalité, badge de confiance honnête (ProjectionsSection).
- *   3. Rapport d'accuracy — « Précision du modèle » complet (dans Projections).
- *   4. Signaux Alpha — score Alpha, matrice de stratégie, validation Monte
- *      Carlo (AlphaSignalsSection).
- *   5. Anomalies — source unique Smart Insights, chiffrée en EUR
- *      (AnomaliesSection).
- *
- * Choix d'organisation : sous-tabs internes légers plutôt que sections
- * empilées — le contenu cumulé (cycles + projections + alpha + anomalies)
- * dépasserait 6 écrans de scroll ; les onglets reprennent le modèle mental
- * des anciennes pages et React Query rend la bascule instantanée (les
- * queries partagées restent montées via usePredictionData).
- *
- * Supprimé volontairement par rapport aux sources :
- * - Les grandes bannières de régime prescriptives de PredictionsPage
- *   (« Mode Accumulation », « sécurisez 20-30 % »…) et les bandeaux de
- *   régime de la Matrice de Stratégie : le régime vit dans RegimeHeader
- *   (partagé) ; la recommandation actionnable devient la carte compacte
- *   « Suggestion de posture » (PostureSuggestionCard, étiquetée confiance).
- * - L'onglet « Simulation » (what-if) de PredictionsPage : doublon de
- *   SimulationsPage, il disparaît avec la refonte.
- * - Les onglets Frais / Tax-Loss / Revenus passifs / Backtest DCA
- *   d'InsightsPage : ils migrent vers le pilier Rapports.
- *
- * Note : ce composant n'affiche ni <h1> ni Breadcrumb (gérés par le hub) et
- * n'est pas encore branché dans IntelligencePage (intégration séparée).
- */
 export default function MarketSignalsPillar() {
-  const pd = usePredictionData()
+  const pd = useSignalsData()
 
   if (pd.loadingPredictions || pd.loadingSentiment) {
     return (
@@ -59,7 +20,6 @@ export default function MarketSignalsPillar() {
 
   return (
     <div className="space-y-6">
-      {/* Disclaimer — analyse exploratoire, pas un conseil */}
       <div className="rounded-lg border border-warning/30 bg-warning/5 p-4 flex items-start gap-3">
         <AlertTriangle className="h-5 w-5 text-warning mt-0.5 shrink-0" />
         <div>
@@ -106,7 +66,10 @@ export default function MarketSignalsPillar() {
         </TabsContent>
 
         <TabsContent value="alpha">
-          <AlphaSignalsSection />
+          <div className="space-y-4">
+            <TopAlphaCard />
+            <StrategyTable />
+          </div>
         </TabsContent>
 
         <TabsContent value="anomalies">
