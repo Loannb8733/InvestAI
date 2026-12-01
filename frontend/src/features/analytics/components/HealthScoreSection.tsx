@@ -18,17 +18,17 @@ import {
   TrendingUp,
   Zap,
 } from 'lucide-react'
+import { decimal, percent } from '../format'
+import { actionLabel, actionTarget, healthStatus, insightCategory } from '../labels'
 import type { PortfolioHealth } from '../types'
 
+const SHARE_METRICS = ['volatil', 'drawdown', 'hhi', 'weight']
+
 function formatMetric(name: string | null | undefined, value: number): string {
-  const v = Number.isFinite(value) ? value : 0
-  if (!name) return v.toFixed(2)
-  const n = name.toLowerCase()
-  if (n.includes('volatil') || n.includes('drawdown') || n.includes('hhi'))
-    return `${(v * 100).toFixed(1)}%`
-  if (n.includes('var'))
-    return formatCurrency(v)
-  return v.toFixed(2)
+  const n = (name ?? '').toLowerCase()
+  if (SHARE_METRICS.some((metric) => n.includes(metric))) return percent(value * 100, 1)
+  if (n.includes('var')) return formatCurrency(value)
+  return decimal(value, 2)
 }
 
 const getScoreColor = (score: number) => {
@@ -126,12 +126,12 @@ export default function HealthScoreSection({
         <CardContent className="pt-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-muted-foreground">Score de santé ({days}j)</p>
+              <p className="text-sm text-muted-foreground">Score de santé ({days} jours)</p>
               <div className={`text-5xl font-serif font-medium ${getScoreColor(health.overall_score)}`}>
                 {health.overall_score}
                 <span className="text-lg text-muted-foreground font-normal">/100</span>
               </div>
-              <p className="text-sm mt-1 capitalize">{health.overall_status}</p>
+              <p className="text-sm mt-1">{healthStatus(health.overall_status)}</p>
             </div>
             <Gauge className={`h-16 w-16 ${getScoreColor(health.overall_score)}`} />
           </div>
@@ -158,17 +158,17 @@ export default function HealthScoreSection({
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-1">
                         <h4 className="font-semibold">{insight.title}</h4>
-                        <Badge variant="outline" className="text-xs capitalize">
-                          {insight.category}
+                        <Badge variant="outline" className="text-xs">
+                          {insightCategory(insight.category)}
                         </Badge>
                       </div>
                       <p className="text-sm">{insight.message}</p>
 
                       {insight.current_value != null && insight.target_value != null && (
                         <div className="mt-2 flex items-center gap-4 text-sm">
-                          <span>Actuel: <strong>{formatMetric(insight.metric_name, insight.current_value)}</strong></span>
+                          <span>Actuel : <strong>{formatMetric(insight.metric_name, insight.current_value)}</strong></span>
                           <ArrowUpRight className="h-4 w-4" />
-                          <span>Objectif: <strong>{formatMetric(insight.metric_name, insight.target_value)}</strong></span>
+                          <span>Objectif : <strong>{formatMetric(insight.metric_name, insight.target_value)}</strong></span>
                         </div>
                       )}
 
@@ -194,10 +194,8 @@ export default function HealthScoreSection({
                               ) : action.type === 'sell' ? (
                                 <ArrowDownRight className="h-3 w-3 mr-1 text-loss" />
                               ) : null}
-                              {action.type === 'buy' && isBearMode ? 'ACCUMULER' :
-                               action.type === 'sell' && isBullMode ? 'PRENDRE PROFITS' :
-                               action.type.toUpperCase()} {action.symbol}
-                              {action.amount_eur && ` (${formatCurrency(action.amount_eur)})`}
+                              {actionLabel(action.type, { isBearMode, isBullMode })} {actionTarget(action.symbol)}
+                              {action.amount_eur ? ` (${formatCurrency(action.amount_eur)})` : null}
                             </Badge>
                           ))}
                         </div>

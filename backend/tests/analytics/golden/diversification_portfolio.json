@@ -16,7 +16,7 @@
       },
       {
         "action": "Diversifiez entre crypto, actions, ETF et immobilier",
-        "message": "Seulement 2 classe(s) d'actifs",
+        "message": "Seulement 2 classes d'actifs",
         "severity": "medium",
         "type": "asset_types"
       },
@@ -28,7 +28,7 @@
       },
       {
         "action": "Un portefeuille diversifié contient généralement 10-20 actifs",
-        "message": "Seulement 4 actif(s) en portefeuille",
+        "message": "Seulement 4 actifs en portefeuille",
         "severity": "low",
         "type": "asset_count"
       }

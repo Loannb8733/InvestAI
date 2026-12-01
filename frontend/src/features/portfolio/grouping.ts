@@ -1,6 +1,9 @@
-import type { PlatformShare, Position, PositionGroup, SoldAsset, SoldGroup } from './types'
+import type { PlatformShare, Portfolio, Position, PositionGroup, SoldAsset, SoldGroup } from './types'
 
 export const UNASSIGNED = 'Non assigné'
+
+export const isMarketPortfolio = (portfolio: Pick<Portfolio, 'kind' | 'name'>) =>
+  portfolio.kind !== 'crowdfunding' && portfolio.name.toLowerCase() !== 'crowdfunding'
 
 export const platformOf = (exchange: string | null) => exchange || UNASSIGNED
 

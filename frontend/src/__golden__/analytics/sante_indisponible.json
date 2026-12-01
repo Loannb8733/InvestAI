@@ -1,29 +1,18 @@
 {
-  "toasts": [
-    {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    },
-    {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    }
-  ],
+  "toasts": [],
   "section": [
-    "Période et portefeuille communs à tout le pilier — score, métriques et optimisations parlent de la même fenêtre.",
+    "Période et portefeuille communs à tout le pilier. L'optimisation et le bêta demandent au moins",
+    "30",
+    "jours d'historique : sur une période plus courte, ils restent calculés sur",
+    "30",
+    "jours.",
     "Tous les portefeuilles",
     "30 jours",
     "CSV",
     "Erreur lors du chargement du score de santé",
     "Réessayer",
     "Volatilité",
-    "3.1",
-    "%",
-    "Faible",
-    "Sharpe",
-    "-2.83"
+    "3,1 %"
   ],
   "retry": [
     {

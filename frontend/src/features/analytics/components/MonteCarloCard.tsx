@@ -1,5 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Zap } from 'lucide-react'
+import { counted } from '@/lib/utils'
+import { percent } from '../format'
 import type { MonteCarloData } from '../types'
 
 interface MonteCarloCardProps {
@@ -15,7 +17,7 @@ export default function MonteCarloCard({ monteCarlo }: MonteCarloCardProps) {
           Simulation Monte Carlo
         </CardTitle>
         <CardDescription>
-          {monteCarlo.simulations.toLocaleString()} simulations sur {monteCarlo.horizon_days} jours
+          {counted(monteCarlo.simulations, 'simulation', 'simulations')} sur {monteCarlo.horizon_days} jours
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -56,7 +58,7 @@ export default function MonteCarloCard({ monteCarlo }: MonteCarloCardProps) {
                   <div className="absolute left-1/2 top-0 bottom-0 w-px bg-foreground/30" />
                 </div>
                 <span className={`text-xs font-mono w-16 text-right ${p.value >= 0 ? 'text-gain' : 'text-loss'}`}>
-                  {p.value > 0 ? '+' : ''}{p.value.toFixed(1)}%
+                  {percent(p.value, 1, true)}
                 </span>
               </div>
             ))}
@@ -64,19 +66,19 @@ export default function MonteCarloCard({ monteCarlo }: MonteCarloCardProps) {
 
           <div className="grid grid-cols-4 gap-3 pt-2 border-t">
             <div className="text-center">
-              <div className="text-lg font-bold">{monteCarlo.expected_return > 0 ? '+' : ''}{monteCarlo.expected_return.toFixed(1)}%</div>
+              <div className="text-lg font-bold">{percent(monteCarlo.expected_return, 1, true)}</div>
               <div className="text-xs text-muted-foreground">Rendement moyen</div>
             </div>
             <div className="text-center">
-              <div className="text-lg font-bold text-gain">{monteCarlo.prob_positive.toFixed(0)}%</div>
+              <div className="text-lg font-bold text-gain">{percent(monteCarlo.prob_positive, 0)}</div>
               <div className="text-xs text-muted-foreground">Prob. gain</div>
             </div>
             <div className="text-center">
-              <div className="text-lg font-bold text-loss">{monteCarlo.prob_loss_10.toFixed(0)}%</div>
+              <div className="text-lg font-bold text-loss">{percent(monteCarlo.prob_loss_10, 0)}</div>
               <div className="text-xs text-muted-foreground">Prob. perte &gt;10%</div>
             </div>
             <div className="text-center">
-              <div className="text-lg font-bold text-loss">{(monteCarlo.prob_ruin ?? 0).toFixed(1)}%</div>
+              <div className="text-lg font-bold text-loss">{percent(monteCarlo.prob_ruin ?? 0, 1)}</div>
               <div className="text-xs text-muted-foreground">Prob. ruine</div>
             </div>
           </div>

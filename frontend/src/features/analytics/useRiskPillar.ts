@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { isMarketPortfolio } from '@/features/portfolio/grouping'
 import { usePortfolioList } from '@/features/portfolio/hooks'
 import { usePlanOrder, useRebalance } from './mutations'
 import {
@@ -25,7 +26,12 @@ export const PERIOD_OPTIONS = [
 
 const BEAR_REGIMES = ['bearish', 'markdown', 'distribution', 'bottom', 'bottoming']
 const BULL_REGIMES = ['bullish', 'markup']
-const MIN_WINDOW_DAYS = 30
+export const MIN_WINDOW_DAYS = 30
+
+interface Annex {
+  label: string
+  query: { isError: boolean; refetch: () => unknown }
+}
 
 export function useRiskPillar() {
   const [period, setPeriod] = useState('30d')
@@ -51,11 +57,12 @@ export function useRiskPillar() {
   const beta = useBeta(portfolioId, windowDays, assetCount > 0)
   const historical = useHistoricalValues(days)
   const health = usePortfolioHealth(days)
-  const rebalance = useRebalance()
+  const rebalance = useRebalance(portfolioId)
   const planOrder = usePlanOrder((symbol) => setPlannedSymbols((previous) => new Set(previous).add(symbol)))
 
   const regime = health.data?.market_regime?.market?.dominant_regime ?? ''
   const mode = { isBearMode: BEAR_REGIMES.includes(regime), isBullMode: BULL_REGIMES.includes(regime) }
+  const marketPortfolios = useMemo(() => portfolios.data?.filter(isMarketPortfolio), [portfolios.data])
 
   const evolution = useMemo(
     () =>
@@ -69,8 +76,30 @@ export function useRiskPillar() {
     [historical.data]
   )
 
+  const annexes: Annex[] = [
+    { label: 'diversification', query: diversification },
+    { label: 'corrélations', query: correlation },
+    { label: 'XIRR', query: xirr },
+    { label: 'Monte Carlo', query: monteCarlo },
+    { label: 'stress tests', query: stressTest },
+    { label: 'bêta', query: beta },
+    { label: 'meilleurs et moins bons actifs', query: performance },
+    { label: 'évolution du portefeuille', query: historical },
+  ]
+  const failing = annexes.filter((annex) => annex.query.isError)
+
   return {
-    scope: { period, setPeriod, portfolio, setPortfolio, days, portfolios: portfolios.data },
+    scope: {
+      period,
+      setPeriod,
+      portfolio,
+      setPortfolio: (next: string) => {
+        setPortfolio(next)
+        rebalance.reset()
+      },
+      days,
+      portfolios: marketPortfolios,
+    },
     horizon,
     setHorizon,
     objective,
@@ -82,6 +111,10 @@ export function useRiskPillar() {
     windowDays,
     mode,
     evolution,
+    unavailable: {
+      labels: failing.map((annex) => annex.label),
+      retry: () => failing.forEach((annex) => annex.query.refetch()),
+    },
     analytics,
     diversification,
     correlation,

@@ -13,23 +13,23 @@ _SPECULATION_WARNING_PROBABILITY = 0.60
 def _bearish(probability: float) -> SmartInsight:
     confirmed = probability > _CONFIRMED_PROBABILITY
     actions = [
-        {"type": "hold", "symbol": "PORTFOLIO", "reason": "Reduire l'exposition aux actifs risques"},
-        {"type": "hold", "symbol": "CASH", "reason": "Constituer une reserve cash (20-30%)"},
+        {"type": "hold", "symbol": "PORTFOLIO", "reason": "Réduire l'exposition aux actifs risqués"},
+        {"type": "hold", "symbol": "CASH", "reason": "Constituer une réserve de liquidités (20-30%)"},
     ]
     if probability > _SPECULATION_WARNING_PROBABILITY:
         actions.append(
-            {"type": "sell", "symbol": "PORTFOLIO", "reason": "Eviter le levier et les positions speculatives"}
+            {"type": "sell", "symbol": "PORTFOLIO", "reason": "Éviter le levier et les positions spéculatives"}
         )
     return SmartInsight(
         category=InsightCategory.RISK,
         severity=InsightSeverity.CRITICAL if confirmed else InsightSeverity.WARNING,
-        title="Marche baissier confirme" if confirmed else "Tendance baissiere detectee",
+        title="Marché baissier confirmé" if confirmed else "Tendance baissière détectée",
         message=(
-            f"Le marche est en regime baissier ({probability * 100:.0f}% de probabilite). "
-            "Reduisez l'exposition aux actifs risques, "
-            "constituez une reserve de liquidites (20-30% du portefeuille), "
-            "evitez le levier et les achats impulsifs. "
-            "Privilegiez le DCA progressif si vous souhaitez accumuler."
+            f"Le marché est en régime baissier ({probability * 100:.0f}% de probabilité). "
+            "Réduisez l'exposition aux actifs risqués, "
+            "constituez une réserve de liquidités (20-30% du portefeuille), "
+            "évitez le levier et les achats impulsifs. "
+            "Privilégiez le DCA progressif si vous souhaitez accumuler."
         ),
         metric_name="market_regime",
         current_value=probability,
@@ -41,11 +41,11 @@ def _bottom(probability: float) -> SmartInsight:
     return SmartInsight(
         category=InsightCategory.OPPORTUNITY,
         severity=InsightSeverity.INFO,
-        title="Creux potentiel detecte",
+        title="Creux potentiel détecté",
         message=(
-            f"Le marche montre des signes de creux ({probability * 100:.0f}%). "
-            "Cela pourrait etre une zone d'accumulation si votre horizon est long terme. "
-            "DCA recommande — ne tentez pas de timer le bottom exact."
+            f"Le marché montre des signes de creux ({probability * 100:.0f}%). "
+            "Cela pourrait être une zone d'accumulation si votre horizon est long terme. "
+            "DCA recommandé — ne tentez pas de deviner le point bas exact."
         ),
         metric_name="market_regime",
         current_value=probability,
@@ -57,11 +57,11 @@ def _bullish(probability: float) -> SmartInsight:
     return SmartInsight(
         category=InsightCategory.OPPORTUNITY,
         severity=InsightSeverity.INFO,
-        title="Marche haussier",
+        title="Marché haussier",
         message=(
-            f"Le marche est en tendance haussiere ({probability * 100:.0f}%). "
+            f"Le marché est en tendance haussière ({probability * 100:.0f}%). "
             "Conditions favorables pour vos positions. "
-            "Preparez vos niveaux de prise de profits."
+            "Préparez vos niveaux de prise de profits."
         ),
         metric_name="market_regime",
         current_value=probability,
@@ -72,11 +72,11 @@ def _top(probability: float) -> SmartInsight:
     return SmartInsight(
         category=InsightCategory.RISK,
         severity=InsightSeverity.CRITICAL if probability > _CONFIRMED_PROBABILITY else InsightSeverity.WARNING,
-        title="Sommet potentiel detecte",
+        title="Sommet potentiel détecté",
         message=(
-            f"Le marche montre des signes de surchauffe ({probability * 100:.0f}%). "
+            f"Le marché montre des signes de surchauffe ({probability * 100:.0f}%). "
             "Prenez des profits partiels (20-30%), "
-            "renforcez vos stop-loss et evitez les achats impulsifs."
+            "renforcez vos stop-loss et évitez les achats impulsifs."
         ),
         metric_name="market_regime",
         current_value=probability,

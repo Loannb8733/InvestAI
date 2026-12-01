@@ -14,6 +14,7 @@ import {
   TrendingUp,
   Zap,
 } from 'lucide-react'
+import { decimal, percent } from '../format'
 import type { BetaData, Diversification, PerformanceSummary } from '../types'
 
 interface BetaCardProps {
@@ -34,7 +35,7 @@ export function BetaCard({ betaData, betaDays, periodDays }: BetaCardProps) {
           Sensibilité de vos actifs par rapport au marché
           {periodDays > 0 && periodDays < 30 && (
             <span className="block text-xs text-warning mt-1">
-              Min. 30 jours requis pour le beta (calculé sur {betaDays}j)
+              Minimum 30 jours requis pour le bêta (calculé sur {betaDays} jours)
             </span>
           )}
         </CardDescription>
@@ -46,7 +47,7 @@ export function BetaCard({ betaData, betaDays, periodDays }: BetaCardProps) {
             {betaData.portfolio_beta_crypto != null && (
               <div className="text-center">
                 <div className={`text-lg font-bold ${betaData.portfolio_beta_crypto > 1 ? 'text-loss' : betaData.portfolio_beta_crypto > 0.5 ? 'text-warning' : 'text-gain'}`}>
-                  {betaData.portfolio_beta_crypto.toFixed(2)}
+                  {decimal(betaData.portfolio_beta_crypto, 2)}
                 </div>
                 <div className="text-xs text-muted-foreground">Beta vs BTC</div>
               </div>
@@ -54,7 +55,7 @@ export function BetaCard({ betaData, betaDays, periodDays }: BetaCardProps) {
             {betaData.portfolio_beta_stock != null && (
               <div className="text-center">
                 <div className={`text-lg font-bold ${betaData.portfolio_beta_stock > 1 ? 'text-loss' : betaData.portfolio_beta_stock > 0.5 ? 'text-warning' : 'text-gain'}`}>
-                  {betaData.portfolio_beta_stock.toFixed(2)}
+                  {decimal(betaData.portfolio_beta_stock, 2)}
                 </div>
                 <div className="text-xs text-muted-foreground">Beta vs SPY</div>
               </div>
@@ -82,7 +83,7 @@ export function BetaCard({ betaData, betaDays, periodDays }: BetaCardProps) {
                   )}
                 </div>
                 <span className="text-xs font-mono w-10 text-right">
-                  {asset.beta != null ? asset.beta.toFixed(2) : '—'}
+                  {decimal(asset.beta, 2)}
                 </span>
                 <TooltipProvider>
                   <Tooltip>
@@ -91,7 +92,7 @@ export function BetaCard({ betaData, betaDays, periodDays }: BetaCardProps) {
                     </TooltipTrigger>
                     <TooltipContent className="max-w-xs">
                       <p className="text-xs">{asset.interpretation}</p>
-                      <p className="text-xs text-muted-foreground mt-1">Benchmark: {asset.benchmark}</p>
+                      <p className="text-xs text-muted-foreground mt-1">Référence : {asset.benchmark}</p>
                     </TooltipContent>
                   </Tooltip>
                 </TooltipProvider>
@@ -174,7 +175,7 @@ export function TopWorstPerformers({ performance }: TopWorstPerformersProps) {
               {performance.top_gainers.map((item) => (
                 <div key={item.symbol} className="flex items-center justify-between">
                   <AssetIconCompact symbol={item.symbol} name={item.name} assetType={item.asset_type} size={36} />
-                  <span className="text-gain font-medium">+{(item.gain_loss_percent ?? 0).toFixed(2)}%</span>
+                  <span className="text-gain font-medium">{percent(item.gain_loss_percent ?? 0, 2, true)}</span>
                 </div>
               ))}
             </div>
@@ -197,7 +198,7 @@ export function TopWorstPerformers({ performance }: TopWorstPerformersProps) {
               {performance.top_losers.map((item) => (
                 <div key={item.symbol} className="flex items-center justify-between">
                   <AssetIconCompact symbol={item.symbol} name={item.name} assetType={item.asset_type} size={36} />
-                  <span className="text-loss font-medium">{(item.gain_loss_percent ?? 0).toFixed(2)}%</span>
+                  <span className="text-loss font-medium">{percent(item.gain_loss_percent ?? 0, 2)}</span>
                 </div>
               ))}
             </div>

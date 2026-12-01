@@ -18,6 +18,7 @@ import {
   TrendingDown,
   Zap,
 } from 'lucide-react'
+import { decimal, percent } from '../format'
 import type { AnalyticsData, Diversification } from '../types'
 
 const metricExplanations: Record<string, { title: string; description: string }> = {
@@ -80,16 +81,14 @@ const MetricWithTooltip = ({ metricKey, children }: { metricKey: string; childre
   )
 }
 
-const safeFixed = (v: number | null | undefined, d: number): string =>
-  v == null || isNaN(v) ? '—' : v.toFixed(d)
-
 interface RiskMetricRowsProps {
   analytics: AnalyticsData
   diversification: Diversification | undefined
   xirr: number | null | undefined
+  xirrFailed: boolean
 }
 
-export default function RiskMetricRows({ analytics, diversification, xirr }: RiskMetricRowsProps) {
+export default function RiskMetricRows({ analytics, diversification, xirr, xirrFailed }: RiskMetricRowsProps) {
   return (
     <>
 
@@ -102,7 +101,7 @@ export default function RiskMetricRows({ analytics, diversification, xirr }: Ris
             <Activity className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-serif font-medium">{safeFixed(analytics.portfolio_volatility, 1)}%</div>
+            <div className="text-2xl font-serif font-medium">{percent(analytics.portfolio_volatility, 1)}</div>
             <p className="text-xs text-muted-foreground">
               {analytics.portfolio_volatility < 30 ? 'Faible' : analytics.portfolio_volatility < 60 ? 'Modérée' : 'Élevée'}
             </p>
@@ -118,7 +117,7 @@ export default function RiskMetricRows({ analytics, diversification, xirr }: Ris
           </CardHeader>
           <CardContent>
             <div className={`text-2xl font-serif font-medium ${(analytics.sharpe_ratio ?? 0) >= 1 ? 'text-gain' : (analytics.sharpe_ratio ?? 0) >= 0 ? 'text-warning' : 'text-loss'}`}>
-              {safeFixed(analytics.sharpe_ratio, 2)}
+              {decimal(analytics.sharpe_ratio, 2)}
             </div>
             <p className="text-xs text-muted-foreground">
               {analytics.sharpe_ratio >= 2 ? 'Excellent' : analytics.sharpe_ratio >= 1 ? 'Bon' : analytics.sharpe_ratio >= 0 ? 'Moyen' : 'Faible'}
@@ -145,7 +144,7 @@ export default function RiskMetricRows({ analytics, diversification, xirr }: Ris
           </CardHeader>
           <CardContent>
             <div className={`text-2xl font-serif font-medium ${(analytics.sortino_ratio ?? 0) >= 1 ? 'text-gain' : (analytics.sortino_ratio ?? 0) >= 0 ? 'text-warning' : 'text-loss'}`}>
-              {safeFixed(analytics.sortino_ratio, 2)}
+              {decimal(analytics.sortino_ratio, 2)}
             </div>
             <p className="text-xs text-muted-foreground">
               Ne punit pas les hausses explosives
@@ -167,7 +166,7 @@ export default function RiskMetricRows({ analytics, diversification, xirr }: Ris
           </CardHeader>
           <CardContent>
             <div className={`text-2xl font-serif font-medium ${(diversification?.score || 0) >= 60 ? 'text-gain' : (diversification?.score || 0) >= 40 ? 'text-warning' : 'text-loss'}`}>
-              {safeFixed(diversification?.score, 0)}/100
+              {decimal(diversification?.score, 0)}/100
             </div>
             <p className="text-xs text-muted-foreground">{diversification?.rating}</p>
           </CardContent>
@@ -216,10 +215,10 @@ export default function RiskMetricRows({ analytics, diversification, xirr }: Ris
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-serif font-medium text-loss">
-              {safeFixed(analytics.max_drawdown, 1)}%
+              {percent(analytics.max_drawdown, 1)}
             </div>
             <p className="text-xs text-muted-foreground">
-              Calmar: {safeFixed(analytics.calmar_ratio, 2)}
+              Calmar : {decimal(analytics.calmar_ratio, 2)}
             </p>
             {analytics.interpretations?.calmar && (
               <p className="text-xs text-muted-foreground mt-1 italic leading-snug">
@@ -240,14 +239,14 @@ export default function RiskMetricRows({ analytics, diversification, xirr }: Ris
             {xirr != null ? (
               <>
                 <div className={`text-2xl font-serif font-medium ${xirr >= 0 ? 'text-gain' : 'text-loss'}`}>
-                  {xirr > 0 ? '+' : ''}{xirr.toFixed(2)}%
+                  {percent(xirr, 2, true)}
                 </div>
                 <p className="text-xs text-muted-foreground">Rendement annualisé réel</p>
               </>
             ) : (
               <>
                 <div className="text-2xl font-serif font-medium text-muted-foreground">—</div>
-                <p className="text-xs text-muted-foreground">Pas assez de données</p>
+                <p className="text-xs text-muted-foreground">{xirrFailed ? 'Indisponible pour le moment' : 'Pas assez de données'}</p>
               </>
             )}
           </CardContent>

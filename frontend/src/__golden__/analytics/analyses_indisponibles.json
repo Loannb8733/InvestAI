@@ -54,18 +54,7 @@
       }
     }
   ],
-  "toasts": [
-    {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    },
-    {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    }
-  ],
+  "toasts": [],
   "text": [
     "Erreur de chargement",
     "Impossible de charger les analyses de risque. Veuillez réessayer."

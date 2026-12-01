@@ -2,11 +2,9 @@ from dataclasses import asdict
 from typing import Annotated, Any
 from uuid import UUID
 
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, status
-from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Query, status
 
-from app.core.db.session import get_session
+from app.domains.analytics.dependencies import PortfolioFilter, Session, owned_portfolio_id
 from app.domains.analytics.platforms import platform_distribution
 from app.domains.analytics.results import AssetPerformance, PortfolioAnalytics
 from app.domains.analytics.ruin_alert import send_ruin_alert
@@ -28,13 +26,10 @@ from app.domains.analytics.schemas import (
 from app.domains.analytics.service import analytics_service
 from app.domains.identity.dependencies import CurrentUser
 from app.domains.insights.market_regime import current_vol_regime
-from app.domains.portfolio.models import Portfolio
 
 router = APIRouter()
 
-Session = Annotated[AsyncSession, Depends(get_session)]
 Days = Annotated[int, Query(ge=0, le=365)]
-PortfolioFilter = Annotated[str | None, Query()]
 
 ALL_HISTORY_DAYS = 3650
 RUIN_ALERT_THRESHOLD = 20.0
@@ -93,18 +88,14 @@ async def get_global_analytics(user: CurrentUser, session: Session, days: Days =
 async def get_portfolio_analytics(
     portfolio_id: UUID, user: CurrentUser, session: Session, days: Days = 60
 ) -> PortfolioAnalyticsResponse:
-    days = _window(days)
-    result = await session.execute(select(Portfolio).where(Portfolio.id == portfolio_id, Portfolio.user_id == user.id))
-    if not result.scalar_one_or_none():
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Portfolio non trouvé")
-
-    analytics = await analytics_service.get_portfolio_analytics(session, str(portfolio_id), days=days)
+    owned = await owned_portfolio_id(session, user.id, portfolio_id)
+    analytics = await analytics_service.get_portfolio_analytics(session, owned, days=_window(days))
     return _analytics_to_response(analytics)
 
 
 @router.get("/correlation", response_model=CorrelationResponse)
 async def get_correlation_matrix(
-    user: CurrentUser, session: Session, portfolio_id: PortfolioFilter = None, days: Days = 60
+    user: CurrentUser, session: Session, portfolio_id: PortfolioFilter, days: Days = 60
 ) -> CorrelationResponse:
     c = await analytics_service.get_correlation_matrix(
         session, str(user.id), portfolio_id=portfolio_id, days=_window(days)
@@ -119,7 +110,7 @@ async def get_correlation_matrix(
 
 @router.get("/diversification", response_model=DiversificationResponse)
 async def get_diversification_analysis(
-    user: CurrentUser, session: Session, portfolio_id: PortfolioFilter = None, days: Days = 60
+    user: CurrentUser, session: Session, portfolio_id: PortfolioFilter, days: Days = 60
 ) -> DiversificationResponse:
     a = await analytics_service.get_diversification_analysis(
         session, str(user.id), portfolio_id=portfolio_id, days=_window(days)
@@ -139,8 +130,8 @@ async def get_diversification_analysis(
 async def get_performance_summary(
     user: CurrentUser,
     session: Session,
+    portfolio_id: PortfolioFilter,
     period: Annotated[str, Query(pattern="^(1d|7d|30d|90d|1y|all)$")] = "30d",
-    portfolio_id: PortfolioFilter = None,
 ) -> dict[str, Any]:
     days = _window(PERIOD_DAYS.get(period, 60))
     if portfolio_id:
@@ -154,7 +145,7 @@ async def get_performance_summary(
 async def get_stress_test(
     user: CurrentUser,
     session: Session,
-    portfolio_id: PortfolioFilter = None,
+    portfolio_id: PortfolioFilter,
     scenario_ids: Annotated[str | None, Query(description="Comma-separated scenario IDs to filter")] = None,
 ) -> dict[str, Any]:
     """Scénarios de krach historiques appliqués au patrimoine, dans la devise préférée de l'utilisateur."""
@@ -169,8 +160,8 @@ async def get_stress_test(
 async def get_beta(
     user: CurrentUser,
     session: Session,
+    portfolio_id: PortfolioFilter,
     days: Annotated[int, Query(ge=30, le=365)] = 90,
-    portfolio_id: PortfolioFilter = None,
 ) -> dict[str, Any]:
     """Bêta de chaque actif et du portefeuille, contre BTC pour la crypto et SPY pour le reste."""
     return await analytics_service.compute_beta(session, str(user.id), days=days, portfolio_id=portfolio_id)
@@ -181,9 +172,9 @@ async def get_monte_carlo(
     background_tasks: BackgroundTasks,
     user: CurrentUser,
     session: Session,
+    portfolio_id: PortfolioFilter,
     horizon: Annotated[int, Query(ge=7, le=365)] = 90,
     simulations: Annotated[int, Query(ge=1000, le=20000)] = 5000,
-    portfolio_id: PortfolioFilter = None,
     annual_withdrawal_rate: Annotated[
         float, Query(ge=0, le=100, description="Annual withdrawal rate (%) — proportional mode")
     ] = 0.0,
@@ -224,10 +215,10 @@ async def get_monte_carlo(
 
 
 @router.get("/xirr", response_model=XIRRResponse)
-async def get_xirr(user: CurrentUser, session: Session) -> dict[str, Any]:
-    """TRI annualisé (XIRR) en %, dans la devise préférée de l'utilisateur."""
+async def get_xirr(user: CurrentUser, session: Session, portfolio_id: PortfolioFilter) -> dict[str, Any]:
+    """TRI annualisé (XIRR) en %, dans la devise préférée de l'utilisateur, du compte ou d'un portefeuille."""
     currency = getattr(user, "preferred_currency", "EUR") or "EUR"
-    rate = await analytics_service.compute_xirr(session, str(user.id), currency=currency)
+    rate = await analytics_service.compute_xirr(session, str(user.id), currency=currency, portfolio_id=portfolio_id)
     return {
         "xirr": rate,
         "currency": currency,
@@ -236,8 +227,11 @@ async def get_xirr(user: CurrentUser, session: Session) -> dict[str, Any]:
 
 
 @router.post("/rebalance", response_model=RebalanceResponse)
-async def get_rebalance_orders(target_weights: dict[str, float], user: CurrentUser, session: Session) -> dict[str, Any]:
-    """Ordres de rééquilibrage vers une allocation cible, dont les poids doivent sommer à 100 % (± 1)."""
+async def get_rebalance_orders(
+    target_weights: dict[str, float], user: CurrentUser, session: Session, portfolio_id: PortfolioFilter
+) -> dict[str, Any]:
+    """Ordres de rééquilibrage du compte ou d'un portefeuille vers une allocation cible, dont les poids doivent
+    sommer à 100 % (± 1)."""
     total = sum(target_weights.values())
     if abs(total - 100) > 1:
         raise HTTPException(
@@ -245,7 +239,7 @@ async def get_rebalance_orders(target_weights: dict[str, float], user: CurrentUs
             detail=f"Les poids cibles doivent sommer à 100% (actuellement {total:.1f}%)",
         )
 
-    orders = await analytics_service.get_rebalance_orders(session, str(user.id), target_weights)
+    orders = await analytics_service.get_rebalance_orders(session, str(user.id), target_weights, portfolio_id)
     return {"orders": [RebalanceOrderResponse.model_validate(asdict(o)).model_dump() for o in orders]}
 
 
@@ -253,11 +247,15 @@ async def get_rebalance_orders(target_weights: dict[str, float], user: CurrentUs
 async def optimize_portfolio(
     user: CurrentUser,
     session: Session,
+    portfolio_id: PortfolioFilter,
     objective: Annotated[str, Query(pattern="^(max_sharpe|min_volatility)$")] = "max_sharpe",
     days: Annotated[int, Query(ge=30, le=365)] = 90,
 ) -> OptimizationResponse:
-    """Optimisation de Markowitz : pondérations au Sharpe maximal ou à la volatilité minimale."""
-    result = await analytics_service.optimize_portfolio(session, str(user.id), objective=objective, days=days)
+    """Optimisation de Markowitz du compte ou d'un portefeuille : pondérations au Sharpe maximal ou à la
+    volatilité minimale."""
+    result = await analytics_service.optimize_portfolio(
+        session, str(user.id), objective=objective, days=days, portfolio_id=portfolio_id
+    )
     if result is None:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,

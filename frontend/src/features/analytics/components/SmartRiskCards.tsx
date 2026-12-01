@@ -2,6 +2,8 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Badge } from '@/components/ui/badge'
 import { formatCurrency } from '@/lib/utils'
 import { Flame, GitBranch } from 'lucide-react'
+import { percent } from '../format'
+import { anomalyType } from '../labels'
 import type { AnomalyImpact, MetricsSummary } from '../types'
 
 interface SmartRiskCardsProps {
@@ -45,7 +47,7 @@ export default function SmartRiskCards({ metrics, anomalyImpacts }: SmartRiskCar
                     ))}
                   </div>
                   <div className="text-right">
-                    <p className="text-sm font-bold text-loss">{(cluster.avg_corr * 100).toFixed(0)}%</p>
+                    <p className="text-sm font-bold text-loss">{percent(cluster.avg_corr * 100, 0)}</p>
                     <p className="text-[10px] text-muted-foreground">corrélation</p>
                   </div>
                 </div>
@@ -78,7 +80,7 @@ export default function SmartRiskCards({ metrics, anomalyImpacts }: SmartRiskCar
                   {formatCurrency(Math.abs(totalFlashImpact))}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  soit {Math.abs(flashPct).toFixed(1)}% de {formatCurrency(totalValue)}
+                  soit {percent(Math.abs(flashPct), 1)} de {formatCurrency(totalValue)}
                 </p>
               </div>
               <div className={`h-16 w-16 rounded-full flex items-center justify-center ${
@@ -94,7 +96,7 @@ export default function SmartRiskCards({ metrics, anomalyImpacts }: SmartRiskCar
                 <div key={idx} className="flex items-center justify-between text-sm p-2 rounded bg-muted/50">
                   <div className="flex items-center gap-2">
                     <span className="font-medium">{anomaly.symbol}</span>
-                    <Badge variant="outline" className="text-xs">{anomaly.anomaly_type}</Badge>
+                    <Badge variant="outline" className="text-xs">{anomalyType(anomaly.anomaly_type)}</Badge>
                   </div>
                   <span className="font-mono text-loss">{formatCurrency(anomaly.impact_eur)}</span>
                 </div>

@@ -69,10 +69,14 @@ class AnalyticsAllocation(AnalyticsPortfolio):
         db: AsyncSession,
         user_id: str,
         target_weights: dict[str, float],
+        portfolio_id: str | None = None,
     ) -> list[RebalanceOrder]:
-        """Ordres pour atteindre `target_weights` ({symbole: poids en %}) ; un actif absent garde son poids,
-        et un écart sous 0,5 % de la valeur totale reste « hold »."""
-        analytics = await self.get_user_analytics(db, user_id)
+        """Ordres pour atteindre `target_weights` ({symbole: poids en %}) dans le compte ou un portefeuille ; un actif
+        absent garde son poids, et un écart sous 0,5 % de la valeur totale reste « hold »."""
+        if portfolio_id:
+            analytics = await self.get_portfolio_analytics(db, portfolio_id)
+        else:
+            analytics = await self.get_user_analytics(db, user_id)
         if analytics.asset_count == 0:
             return []
         orders = [_rebalance_order(a, target_weights, analytics.total_value) for a in analytics.assets]
@@ -94,11 +98,12 @@ class AnalyticsAllocation(AnalyticsPortfolio):
         user_id: str,
         objective: str = "max_sharpe",
         days: int = 90,
+        portfolio_id: str | None = None,
     ) -> OptimizationResult | None:
         """Pondérations de Markowitz sans vente à découvert, au Sharpe maximal (« max_sharpe ») ou à la volatilité
         minimale (« min_volatility ») ; None sous deux actifs exploitables ou si l'optimiseur échoue."""
         seen: dict[str, Asset] = {}
-        for a in await self._get_user_assets(db, user_id):
+        for a in await self._get_user_assets(db, user_id, portfolio_id=portfolio_id):
             if a.symbol not in seen:
                 seen[a.symbol] = a
 

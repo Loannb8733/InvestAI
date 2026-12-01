@@ -14,7 +14,6 @@ export type PortfolioHealth = Schema<'PortfolioHealthResponse'>
 export type RebalancingOrder = Schema<'RebalancingOrderResponse'>
 export type AnomalyImpact = Schema<'AnomalyImpactResponse'>
 export type MetricsSummary = Schema<'MetricsSummaryResponse'>
-export type XirrData = Schema<'XIRRResponse'>
 
 export type OptimizeObjective = 'max_sharpe' | 'min_volatility'
 

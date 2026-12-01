@@ -25,7 +25,7 @@ describe('CorrelationMatrix — accessibility (not colour-only)', () => {
 
   it('gives each data cell a spoken label carrying the value + qualifier, so meaning survives without colour', () => {
     render(<CorrelationMatrix correlation={correlation} />)
-    expect(screen.getByLabelText(/BTC \/ ETH : 0\.72, Forte \+/)).toBeInTheDocument()
+    expect(screen.getByLabelText(/BTC \/ ETH : 0,72, Forte \+/)).toBeInTheDocument()
     expect(screen.getAllByLabelText(/diagonale/).length).toBeGreaterThanOrEqual(2)
   })
 })

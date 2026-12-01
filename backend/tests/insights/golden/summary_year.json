@@ -8,7 +8,7 @@
     "regime": "bullish",
     "top_insight": {
       "category": "diversification",
-      "message": "BTC représente 60% de votre portfolio. C'est trop concentré.",
+      "message": "BTC représente 60% de votre portefeuille. C'est trop concentré.",
       "severity": "critical",
       "title": "Concentration excessive"
     }

@@ -1,7 +1,7 @@
 import { FileSpreadsheet, RefreshCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { PERIOD_OPTIONS, type RiskPillar } from '../useRiskPillar'
+import { MIN_WINDOW_DAYS, PERIOD_OPTIONS, type RiskPillar } from '../useRiskPillar'
 
 interface ScopeToolbarProps {
   scope: RiskPillar['scope']
@@ -14,8 +14,8 @@ export default function ScopeToolbar({ scope, onExport, onRefresh, refreshing }:
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <p className="text-sm text-muted-foreground">
-        Période et portefeuille communs à tout le pilier — score, métriques et
-        optimisations parlent de la même fenêtre.
+        Période et portefeuille communs à tout le pilier. L'optimisation et le bêta demandent au
+        moins {MIN_WINDOW_DAYS} jours d'historique : sur une période plus courte, ils restent calculés sur {MIN_WINDOW_DAYS} jours.
       </p>
       <div className="flex flex-wrap items-center gap-2">
         <Select value={scope.portfolio} onValueChange={scope.setPortfolio}>

@@ -1,25 +1,22 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { queryKeys } from '@/lib/queryKeys'
 import { apiClient } from '@/shared/api/client'
-import { http } from '@/shared/api/http'
-import type { AnalysisScope, OptimizeObjective, XirrData } from './types'
+import type { AnalysisScope, OptimizeObjective } from './types'
 
 export const ANALYTICS_TIMEOUT_MS = 120000
 const FIVE_MINUTES = 5 * 60 * 1000
 const CACHED = { retry: 1, staleTime: FIVE_MINUTES, refetchOnWindowFocus: false } as const
 const KEPT = { placeholderData: keepPreviousData }
 const QUIET = { meta: { suppressGlobalError: true } }
-const timeout = ANALYTICS_TIMEOUT_MS
-
-const onlyPortfolio = (portfolioId: string | undefined) => (portfolioId ? { portfolio_id: portfolioId } : undefined)
+const QUIETLY = { silent: true, timeout: ANALYTICS_TIMEOUT_MS }
 
 export function useAnalytics({ portfolioId, days }: AnalysisScope) {
   return useQuery({
     queryKey: queryKeys.analytics.global(portfolioId, days),
     queryFn: () =>
       portfolioId
-        ? apiClient.get('/analytics/portfolio/{portfolio_id}', { path: { portfolio_id: portfolioId }, query: { days }, timeout })
-        : apiClient.get('/analytics', { query: { days }, timeout }),
+        ? apiClient.get('/analytics/portfolio/{portfolio_id}', { path: { portfolio_id: portfolioId }, query: { days }, ...QUIETLY })
+        : apiClient.get('/analytics', { query: { days }, ...QUIETLY }),
     ...CACHED,
     ...QUIET,
     ...KEPT,
@@ -29,8 +26,9 @@ export function useAnalytics({ portfolioId, days }: AnalysisScope) {
 export function useDiversification({ portfolioId, days }: AnalysisScope) {
   return useQuery({
     queryKey: queryKeys.analytics.diversification(portfolioId, days),
-    queryFn: () => apiClient.get('/analytics/diversification', { query: { portfolio_id: portfolioId, days }, timeout }),
+    queryFn: () => apiClient.get('/analytics/diversification', { query: { portfolio_id: portfolioId, days }, ...QUIETLY }),
     ...CACHED,
+    ...QUIET,
     ...KEPT,
   })
 }
@@ -38,8 +36,9 @@ export function useDiversification({ portfolioId, days }: AnalysisScope) {
 export function useCorrelation({ portfolioId, days }: AnalysisScope) {
   return useQuery({
     queryKey: queryKeys.analytics.correlation(portfolioId, days),
-    queryFn: () => apiClient.get('/analytics/correlation', { query: { portfolio_id: portfolioId, days }, timeout }),
+    queryFn: () => apiClient.get('/analytics/correlation', { query: { portfolio_id: portfolioId, days }, ...QUIETLY }),
     ...CACHED,
+    ...QUIET,
     ...KEPT,
   })
 }
@@ -47,8 +46,9 @@ export function useCorrelation({ portfolioId, days }: AnalysisScope) {
 export function usePerformance(portfolioId: string | undefined, period: string) {
   return useQuery({
     queryKey: queryKeys.analytics.performance(portfolioId, period),
-    queryFn: () => apiClient.get('/analytics/performance', { query: { period, portfolio_id: portfolioId }, timeout }),
+    queryFn: () => apiClient.get('/analytics/performance', { query: { period, portfolio_id: portfolioId }, ...QUIETLY }),
     ...CACHED,
+    ...QUIET,
     ...KEPT,
   })
 }
@@ -56,9 +56,10 @@ export function usePerformance(portfolioId: string | undefined, period: string) 
 export function useMonteCarlo(portfolioId: string | undefined, horizon: number, enabled: boolean) {
   return useQuery({
     queryKey: queryKeys.analytics.monteCarlo(portfolioId, horizon),
-    queryFn: () => apiClient.get('/analytics/monte-carlo', { query: { horizon, portfolio_id: portfolioId }, timeout }),
+    queryFn: () => apiClient.get('/analytics/monte-carlo', { query: { horizon, portfolio_id: portfolioId }, ...QUIETLY }),
     enabled,
     ...CACHED,
+    ...QUIET,
     ...KEPT,
   })
 }
@@ -66,21 +67,20 @@ export function useMonteCarlo(portfolioId: string | undefined, horizon: number, 
 export function useXirr(portfolioId: string | undefined, enabled: boolean) {
   return useQuery({
     queryKey: queryKeys.analytics.xirr(portfolioId),
-    queryFn: async () => {
-      const response = await http.get<XirrData>('/analytics/xirr', { params: onlyPortfolio(portfolioId) ?? {}, timeout })
-      return response.data
-    },
+    queryFn: () => apiClient.get('/analytics/xirr', { query: { portfolio_id: portfolioId }, ...QUIETLY }),
     enabled,
     ...CACHED,
+    ...QUIET,
   })
 }
 
 export function useOptimization(portfolioId: string | undefined, days: number, objective: OptimizeObjective, enabled: boolean) {
   return useQuery({
     queryKey: [...queryKeys.analytics.optimize(portfolioId, days), objective],
-    queryFn: () => apiClient.get('/analytics/optimize', { query: { objective, days }, timeout }),
+    queryFn: () => apiClient.get('/analytics/optimize', { query: { objective, days, portfolio_id: portfolioId }, ...QUIETLY }),
     enabled,
     ...CACHED,
+    ...QUIET,
     ...KEPT,
   })
 }
@@ -88,26 +88,29 @@ export function useOptimization(portfolioId: string | undefined, days: number, o
 export function useStressTest(portfolioId: string | undefined, enabled: boolean) {
   return useQuery({
     queryKey: queryKeys.analytics.stressTest(portfolioId),
-    queryFn: () => apiClient.get('/analytics/stress-test', { query: onlyPortfolio(portfolioId), timeout }),
+    queryFn: () => apiClient.get('/analytics/stress-test', { query: { portfolio_id: portfolioId }, ...QUIETLY }),
     enabled,
     ...CACHED,
+    ...QUIET,
   })
 }
 
 export function useBeta(portfolioId: string | undefined, days: number, enabled: boolean) {
   return useQuery({
     queryKey: queryKeys.analytics.beta(portfolioId, days),
-    queryFn: () => apiClient.get('/analytics/beta', { query: { days, portfolio_id: portfolioId }, timeout }),
+    queryFn: () => apiClient.get('/analytics/beta', { query: { days, portfolio_id: portfolioId }, ...QUIETLY }),
     enabled,
     ...CACHED,
+    ...QUIET,
   })
 }
 
 export function useHistoricalValues(days: number) {
   return useQuery({
     queryKey: queryKeys.analytics.historicalData(days),
-    queryFn: () => apiClient.get('/dashboard/historical-data', { query: { days } }),
+    queryFn: () => apiClient.get('/dashboard/historical-data', { query: { days }, silent: true }),
     staleTime: FIVE_MINUTES,
+    ...QUIET,
     ...KEPT,
   })
 }
@@ -115,7 +118,7 @@ export function useHistoricalValues(days: number) {
 export function usePortfolioHealth(days: number) {
   return useQuery({
     queryKey: queryKeys.smartInsights.health(days),
-    queryFn: () => apiClient.get('/smart-insights/health', { query: { days }, timeout }),
+    queryFn: () => apiClient.get('/smart-insights/health', { query: { days }, ...QUIETLY }),
     staleTime: FIVE_MINUTES,
     ...QUIET,
     ...KEPT,

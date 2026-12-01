@@ -61,24 +61,35 @@ def _weighted_beta(rows: list[tuple[str, float | None, float]], crypto: bool) ->
 
 
 class AnalyticsReturns(AnalyticsCore):
-    async def _current_value(self, db: AsyncSession, user_id: str, currency: str, target: str) -> float:
+    async def _current_value(
+        self, db: AsyncSession, user_id: str, currency: str, target: str, portfolio_id: str | None
+    ) -> float:
         try:
-            dashboard = await metrics_service.get_user_dashboard_metrics(db, user_id, currency=currency, days=0)
-            return float(dashboard.get("total_value", 0.0))
+            if portfolio_id:
+                metrics = await metrics_service.get_portfolio_metrics(db, portfolio_id, currency=currency)
+            else:
+                metrics = await metrics_service.get_user_dashboard_metrics(db, user_id, currency=currency, days=0)
+            return float(metrics.get("total_value", 0.0))
         except Exception as exc:  # noqa: BLE001
             logger.warning("XIRR: metrics_service fallback to _get_asset_price: %s", exc)
         current_value = 0.0
-        for asset in await self._get_user_assets(db, user_id, exclude_stablecoins=False):
+        for asset in await self._get_user_assets(db, user_id, portfolio_id=portfolio_id, exclude_stablecoins=False):
             current_value += float(asset.quantity) * await self._get_asset_price(asset)
         usd_to_target = 1.0
         if target != "USD":
             usd_to_target = await _spot_or_one("USD", target, "XIRR fallback forex USD→%s unavailable (%s)")
         return current_value * usd_to_target
 
-    async def compute_xirr(self, db: AsyncSession, user_id: str, currency: str = "EUR") -> float | None:
-        """TRI annualisé en %, borné à [-95, 1000] : chaque flux externe est converti au taux historique de sa
-        transaction, la valeur finale vient de metrics_service ; None si le calcul n'a pas de sens."""
-        portfolios = (await db.execute(select(Portfolio).where(Portfolio.user_id == user_id))).scalars().all()
+    async def compute_xirr(
+        self, db: AsyncSession, user_id: str, currency: str = "EUR", portfolio_id: str | None = None
+    ) -> float | None:
+        """TRI annualisé en %, borné à [-95, 1000], du compte ou d'un portefeuille : chaque flux externe est converti
+        au taux historique de sa transaction, la valeur finale vient de metrics_service ; None si le calcul n'a pas de
+        sens."""
+        query = select(Portfolio).where(Portfolio.user_id == user_id)
+        if portfolio_id:
+            query = query.where(Portfolio.id == portfolio_id)
+        portfolios = (await db.execute(query)).scalars().all()
         if not portfolios:
             return None
 
@@ -103,7 +114,7 @@ class AnalyticsReturns(AnalyticsCore):
         if not cashflows:
             return None
 
-        current_value = await self._current_value(db, user_id, currency, target)
+        current_value = await self._current_value(db, user_id, currency, target, portfolio_id)
         if current_value <= 0:
             return None
         cashflows.append((datetime.now(UTC), current_value))

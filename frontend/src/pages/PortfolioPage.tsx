@@ -10,6 +10,7 @@ import AddPortfolioDialog from '@/features/portfolio/components/AddPortfolioDial
 import NoPortfolio from '@/features/portfolio/components/NoPortfolio'
 import PortfolioCard from '@/features/portfolio/components/PortfolioCard'
 import PortfolioHeader from '@/features/portfolio/components/PortfolioHeader'
+import { isMarketPortfolio } from '@/features/portfolio/grouping'
 import { usePortfolioHistory, usePortfolioList, usePortfolioPerformance, useSparklines } from '@/features/portfolio/hooks'
 
 export default function PortfolioPage() {
@@ -22,7 +23,7 @@ export default function PortfolioPage() {
 
   const list = usePortfolioList()
   const portfolios = useMemo(
-    () => list.data?.filter((p) => p.kind !== 'crowdfunding' && p.name.toLowerCase() !== 'crowdfunding') ?? [],
+    () => list.data?.filter(isMarketPortfolio) ?? [],
     [list.data]
   )
   const performance = usePortfolioPerformance(selected, currency)

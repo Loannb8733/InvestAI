@@ -1,4 +1,5 @@
 import { Activity, BarChart3, Info } from 'lucide-react'
+import { serverMessage } from '@/shared/api/errors'
 import EmptyState from '@/components/ui/empty-state'
 import { SkeletonStatCard } from '@/components/ui/skeleton'
 import { downloadAnalyticsCsv } from '../csv'
@@ -14,6 +15,9 @@ import ProjectionRow from './ProjectionRow'
 import RiskMetricRows from './RiskMetricRows'
 import ScopeToolbar from './ScopeToolbar'
 import SmartRiskCards from './SmartRiskCards'
+import UnavailableNotice from './UnavailableNotice'
+
+const OPTIMIZATION_FAILED = "L'optimisation Markowitz n'a pas pu être calculée. Réessayez plus tard."
 
 function PillarSkeleton() {
   return (
@@ -66,6 +70,7 @@ export default function RiskPerformancePillar() {
         onRefresh={() => health.refetch()}
         refreshing={health.isFetching}
       />
+      <UnavailableNotice labels={pillar.unavailable.labels} onRetry={pillar.unavailable.retry} />
       <HealthScoreSection
         health={health.data}
         isLoading={health.isLoading}
@@ -81,10 +86,15 @@ export default function RiskPerformancePillar() {
           <p className="text-sm text-warning dark:text-warning">{data.interpretations.global}</p>
         </div>
       )}
-      <RiskMetricRows analytics={data} diversification={diversification.data} xirr={pillar.xirr.data?.xirr} />
+      <RiskMetricRows analytics={data} diversification={diversification.data} xirr={pillar.xirr.data?.xirr} xirrFailed={pillar.xirr.isError} />
       {health.data && <SmartRiskCards metrics={health.data.metrics_summary} anomalyImpacts={health.data.anomaly_impacts} />}
       <OptimizationSection
         optimization={pillar.optimization.data}
+        optimizationError={
+          pillar.optimization.isError ? (serverMessage(pillar.optimization.error) ?? OPTIMIZATION_FAILED) : undefined
+        }
+        windowDays={pillar.windowDays}
+        periodDays={pillar.scope.days}
         allocationByAsset={data.allocation_by_asset}
         assetCount={data.asset_count}
         objective={pillar.objective}

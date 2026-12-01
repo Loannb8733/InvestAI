@@ -1,5 +1,6 @@
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
 import { formatCurrency } from '@/lib/utils'
+import { percent } from '../format'
 import type { RebalanceResponse } from '../types'
 
 export default function RebalanceOrders({ result }: { result: RebalanceResponse }) {
@@ -44,7 +45,7 @@ export default function RebalanceOrders({ result }: { result: RebalanceResponse 
                   {order.action === 'buy' ? '+' : '−'}{formatCurrency(Math.abs(order.diff_value))}
                 </td>
                 <td className="p-2 text-right font-mono text-xs">
-                  {order.current_weight.toFixed(1)}% → {order.target_weight.toFixed(1)}%
+                  {percent(order.current_weight, 1)} → {percent(order.target_weight, 1)}
                 </td>
               </tr>
             ))}

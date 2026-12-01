@@ -7,6 +7,7 @@ import {
 } from '@/components/ui/tooltip'
 import { HelpCircle } from 'lucide-react'
 import { type DisplayThresholds, DEFAULT_DISPLAY_THRESHOLDS } from '@/types'
+import { decimal } from '../format'
 import type { Correlation } from '../types'
 
 interface CorrelationMatrixProps {
@@ -52,7 +53,7 @@ export default function CorrelationMatrix({ correlation, days, thresholds }: Cor
                 <HelpCircle className="h-4 w-4 text-muted-foreground" />
               </TooltipTrigger>
               <TooltipContent className="max-w-xs">
-                <p className="text-xs">+1 = parfaitement corrélés, 0 = indépendants, -1 = inversement corrélés. Basé sur {days || 60}j de rendements journaliers.</p>
+                <p className="text-xs">+1 = parfaitement corrélés, 0 = indépendants, -1 = inversement corrélés. Basé sur {days || 60} jours de rendements journaliers.</p>
               </TooltipContent>
             </Tooltip>
           </TooltipProvider>
@@ -83,7 +84,7 @@ export default function CorrelationMatrix({ correlation, days, thresholds }: Cor
                     const label = corrLabel(value, ct)
                     const cellAria = isDiag
                       ? `${sym1}, diagonale`
-                      : `${sym1} / ${sym2} : ${value.toFixed(2)}${label ? `, ${label}` : ''}`
+                      : `${sym1} / ${sym2} : ${decimal(value, 2)}${label ? `, ${label}` : ''}`
                     return (
                       <TooltipProvider key={`${sym1}-${sym2}`}>
                         <Tooltip>
@@ -94,7 +95,7 @@ export default function CorrelationMatrix({ correlation, days, thresholds }: Cor
                               style={!isDiag ? { backgroundColor: corrColor(value, false) } : undefined}
                             >
                               <div className={`py-2 px-1 text-xs font-mono font-medium ${corrTextColor(value)} ${isDiag ? 'text-muted-foreground' : ''}`}>
-                                {isDiag ? '\u2014' : value.toFixed(2)}
+                                {isDiag ? '—' : decimal(value, 2)}
                               </div>
                             </td>
                           </TooltipTrigger>
@@ -102,7 +103,7 @@ export default function CorrelationMatrix({ correlation, days, thresholds }: Cor
                             <TooltipContent>
                               <p className="text-xs font-medium">{sym1} / {sym2}</p>
                               <p className="text-xs text-muted-foreground">
-                                Corrélation: {value.toFixed(3)}
+                                Corrélation : {decimal(value, 3)}
                                 {corrLabel(value, ct) && ` (${corrLabel(value, ct)})`}
                               </p>
                             </TooltipContent>
@@ -137,8 +138,8 @@ export default function CorrelationMatrix({ correlation, days, thresholds }: Cor
                 <div className="space-y-1.5">
                   {correlation.strongly_correlated.slice(0, 4).map(([s1, s2, v]) => (
                     <div key={`${s1}-${s2}`} className="flex items-center justify-between">
-                      <span className="text-xs">{s1} \u2014 {s2}</span>
-                      <span className="text-xs font-mono font-semibold text-loss">{typeof v === 'number' ? v.toFixed(2) : v}</span>
+                      <span className="text-xs">{s1} / {s2}</span>
+                      <span className="text-xs font-mono font-semibold text-loss">{typeof v === 'number' ? decimal(v, 2) : v}</span>
                     </div>
                   ))}
                 </div>
@@ -150,8 +151,8 @@ export default function CorrelationMatrix({ correlation, days, thresholds }: Cor
                 <div className="space-y-1.5">
                   {correlation.negatively_correlated.slice(0, 4).map(([s1, s2, v]) => (
                     <div key={`${s1}-${s2}`} className="flex items-center justify-between">
-                      <span className="text-xs">{s1} \u2014 {s2}</span>
-                      <span className="text-xs font-mono font-semibold text-accent">{typeof v === 'number' ? v.toFixed(2) : v}</span>
+                      <span className="text-xs">{s1} / {s2}</span>
+                      <span className="text-xs font-mono font-semibold text-accent">{typeof v === 'number' ? decimal(v, 2) : v}</span>
                     </div>
                   ))}
                 </div>

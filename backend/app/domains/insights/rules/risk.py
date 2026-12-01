@@ -15,7 +15,7 @@ def _volatility_insights(volatility: float) -> list[SmartInsight]:
                 category=InsightCategory.RISK,
                 severity=InsightSeverity.CRITICAL,
                 title="Volatilité extrême",
-                message=f"Votre portfolio a une volatilité de {volatility * 100:.0f}%. C'est très risqué.",
+                message=f"Votre portefeuille a une volatilité de {volatility * 100:.0f}%. C'est très risqué.",
                 metric_name="volatility",
                 current_value=volatility,
                 target_value=0.30,
@@ -31,7 +31,7 @@ def _volatility_insights(volatility: float) -> list[SmartInsight]:
                 severity=InsightSeverity.WARNING,
                 title="Volatilité élevée",
                 message=(
-                    f"Votre portfolio a une volatilité de {volatility * 100:.0f}%. "
+                    f"Votre portefeuille a une volatilité de {volatility * 100:.0f}%. "
                     "Préparez-vous à des variations importantes."
                 ),
                 metric_name="volatility",
@@ -79,16 +79,16 @@ def _drawdown_insights(max_drawdown: float) -> list[SmartInsight]:
             SmartInsight(
                 category=InsightCategory.RISK,
                 severity=InsightSeverity.CRITICAL,
-                title="Drawdown severe",
+                title="Drawdown sévère",
                 message=(
-                    f"Votre portfolio a subi une baisse de {max_drawdown * 100:.0f}% depuis son pic. "
-                    "Reduisez l'exposition aux actifs les plus volatils et "
-                    "constituez une reserve de liquidites."
+                    f"Votre portefeuille a subi une baisse de {max_drawdown * 100:.0f}% depuis son pic. "
+                    "Réduisez l'exposition aux actifs les plus volatils et "
+                    "constituez une réserve de liquidités."
                 ),
                 metric_name="max_drawdown",
                 current_value=max_drawdown,
                 target_value=0.15,
-                potential_improvement="Diversifiez avec des actifs stables pour reduire le drawdown futur.",
+                potential_improvement="Diversifiez avec des actifs stables pour réduire le drawdown futur.",
             )
         ]
     if max_drawdown > _LARGE_DRAWDOWN:
@@ -97,7 +97,7 @@ def _drawdown_insights(max_drawdown: float) -> list[SmartInsight]:
                 category=InsightCategory.RISK,
                 severity=InsightSeverity.WARNING,
                 title="Drawdown important",
-                message=f"Votre portfolio a subi une baisse de {max_drawdown * 100:.0f}% depuis son pic.",
+                message=f"Votre portefeuille a subi une baisse de {max_drawdown * 100:.0f}% depuis son pic.",
                 metric_name="max_drawdown",
                 current_value=max_drawdown,
                 target_value=0.10,

@@ -3,6 +3,8 @@ import { Info, ListChecks, Loader2, Shuffle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { serverMessage } from '@/shared/api/errors'
+import { decimal, percent } from '../format'
 import type { OptimizeData, OptimizeObjective, RebalanceResponse } from '../types'
 import RebalanceOrders from './RebalanceOrders'
 
@@ -12,6 +14,8 @@ interface MarkowitzCardProps {
   objective: OptimizeObjective
   onObjectiveChange: (objective: OptimizeObjective) => void
   rebalance: UseMutationResult<RebalanceResponse, Error, Record<string, number>>
+  windowDays: number
+  periodDays: number
 }
 
 function OptimalWeights({ optimization, allocationByAsset }: Pick<MarkowitzCardProps, 'optimization' | 'allocationByAsset'>) {
@@ -39,9 +43,9 @@ function OptimalWeights({ optimization, allocationByAsset }: Pick<MarkowitzCardP
               <div className="flex-1 h-4 bg-muted rounded-full overflow-hidden">
                 <div className="h-full bg-accent rounded-full" style={{ width: `${weight}%` }} />
               </div>
-              <span className="text-xs font-mono w-12 text-right">{weight.toFixed(1)}%</span>
+              <span className="text-xs font-mono w-12 text-right">{percent(weight, 1)}</span>
               <span className={`text-xs font-mono w-16 text-right ${diff > 0 ? 'text-gain' : diff < 0 ? 'text-loss' : 'text-muted-foreground'}`}>
-                {diff > 0 ? '+' : ''}{diff.toFixed(1)}%
+                {percent(diff, 1, true)}
               </span>
             </div>
           )
@@ -55,22 +59,30 @@ function ExpectedMetrics({ optimization }: { optimization: OptimizeData }) {
   return (
     <div className="grid grid-cols-3 gap-3 pt-2 border-t">
       <div className="text-center">
-        <div className="text-lg font-bold text-gain">{optimization.expected_return > 0 ? '+' : ''}{optimization.expected_return.toFixed(1)}%</div>
+        <div className="text-lg font-bold text-gain">{percent(optimization.expected_return, 1, true)}</div>
         <div className="text-xs text-muted-foreground">Rendement espéré</div>
       </div>
       <div className="text-center">
-        <div className="text-lg font-bold">{optimization.expected_volatility.toFixed(1)}%</div>
+        <div className="text-lg font-bold">{percent(optimization.expected_volatility, 1)}</div>
         <div className="text-xs text-muted-foreground">Volatilité</div>
       </div>
       <div className="text-center">
-        <div className="text-lg font-bold text-accent">{optimization.sharpe_ratio.toFixed(2)}</div>
+        <div className="text-lg font-bold text-accent">{decimal(optimization.sharpe_ratio, 2)}</div>
         <div className="text-xs text-muted-foreground">Sharpe optimal</div>
       </div>
     </div>
   )
 }
 
-export default function MarkowitzCard({ optimization, allocationByAsset, objective, onObjectiveChange, rebalance }: MarkowitzCardProps) {
+export default function MarkowitzCard({
+  optimization,
+  allocationByAsset,
+  objective,
+  onObjectiveChange,
+  rebalance,
+  windowDays,
+  periodDays,
+}: MarkowitzCardProps) {
   return (
     <Card elevation="raised">
       <CardHeader>
@@ -81,7 +93,12 @@ export default function MarkowitzCard({ optimization, allocationByAsset, objecti
               Markowitz ({objective === 'max_sharpe' ? 'max Sharpe' : 'volatilité min'})
             </CardTitle>
             <CardDescription>
-              {objective === 'max_sharpe' ? 'Portefeuille maximisant le Sharpe ratio' : 'Portefeuille minimisant la volatilité'}
+              {objective === 'max_sharpe' ? 'Portefeuille maximisant le ratio de Sharpe' : 'Portefeuille minimisant la volatilité'}
+              {windowDays > periodDays && (
+                <span className="block text-xs text-warning mt-1">
+                  Calculé sur {windowDays} jours, minimum requis pour l'optimisation
+                </span>
+              )}
             </CardDescription>
           </div>
           <div className="flex items-center gap-2 shrink-0">
@@ -115,7 +132,7 @@ export default function MarkowitzCard({ optimization, allocationByAsset, objecti
             </Button>
             {rebalance.isError && (
               <p className="text-xs text-loss text-center">
-                Impossible de générer les ordres de rééquilibrage. Veuillez réessayer.
+                {serverMessage(rebalance.error) ?? 'Impossible de générer les ordres de rééquilibrage. Veuillez réessayer.'}
               </p>
             )}
             {rebalance.isSuccess && <RebalanceOrders result={rebalance.data} />}

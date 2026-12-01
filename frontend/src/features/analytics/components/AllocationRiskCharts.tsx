@@ -10,6 +10,8 @@ import { ResponsivePie } from '@nivo/pie'
 import { ResponsiveRadar } from '@nivo/radar'
 import { useNivoTheme } from '@/components/charts/nivo-theme'
 import { HelpCircle } from 'lucide-react'
+import { decimal } from '../format'
+import { assetClass } from '../labels'
 import type { AnalyticsData } from '../types'
 
 const COLORS = ['oklch(var(--chart-5))', 'oklch(var(--chart-3))', 'oklch(var(--chart-1))', 'oklch(var(--chart-4))', 'oklch(var(--chart-2))', 'oklch(var(--chart-2))', 'oklch(var(--chart-5))', 'oklch(var(--chart-3))']
@@ -27,7 +29,7 @@ export default function AllocationRiskCharts({ analytics, diversificationScore }
   const allocationByTypeData = useMemo(
     () =>
       Object.entries(analytics.allocation_by_type || {}).map(([name, value], index) => ({
-        name: name.charAt(0).toUpperCase() + name.slice(1),
+        name: assetClass(name),
         value: Math.round(value * 10) / 10,
         color: color(COLOR_TOKENS[index % COLOR_TOKENS.length]),
       })),
@@ -164,7 +166,7 @@ export default function AllocationRiskCharts({ analytics, diversificationScore }
                 <div className="rounded-lg border border-border bg-popover px-3 py-2 shadow-md">
                   <p className="text-sm font-medium">{index}</p>
                   <p className="mt-0.5 font-mono text-sm tabular-nums text-muted-foreground">
-                    {(data[0]?.value as number).toFixed(0)}/100
+                    {decimal(data[0]?.value as number, 0)}/100
                   </p>
                 </div>
               )}
