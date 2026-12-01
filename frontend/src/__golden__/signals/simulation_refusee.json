@@ -1,0 +1,18 @@
+{
+  "toasts": [
+    {
+      "title": "Erreur serveur",
+      "description": "boom",
+      "variant": "destructive"
+    }
+  ],
+  "dialog": [
+    "Simulation d'un achat hypothétique",
+    "— SOL",
+    "Effet d'un montant que vous fixez sur la probabilité de ruine à 90 jours (Monte Carlo) et sur la concentration.",
+    "Montant (€)",
+    "Simuler",
+    "La simulation a échoué. Réessayez dans un instant.",
+    "Fermer"
+  ]
+}

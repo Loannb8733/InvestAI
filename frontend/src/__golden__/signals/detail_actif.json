@@ -1,0 +1,63 @@
+{
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/predictions/track-record/BTC",
+      "params": {
+        "limit": 20
+      }
+    }
+  ],
+  "detail": [
+    "→",
+    "58 941,01 €",
+    "(",
+    "-1.76",
+    "%)",
+    "Force:",
+    "25",
+    "%",
+    "Correction régime appliquée",
+    "Le régime de marché (",
+    "haussier",
+    ", confiance",
+    "95",
+    "%) contredit la prédiction des modèles. La projection a été ajustée de",
+    "3",
+    "% vers une direction plus prudente.",
+    "Support:",
+    "59 652,43 €",
+    "· Résistance:",
+    "65 000,00 €",
+    "Afficher la réalité",
+    "Prophet",
+    "60",
+    "%",
+    "(MAPE",
+    "3.0",
+    "%)",
+    "XGBoost",
+    "40",
+    "%",
+    "(MAPE",
+    "4.0",
+    "%)",
+    "Recommandation",
+    "Marché haussier : la dynamique reste positive. Résistance à surveiller : 65000. ⚠️ Information à but éducatif uniquement, ne constitue pas un conseil en investissement. InvestAI n'est pas un conseiller financier agréé. Les performances passées ne préjugent pas des performances futures. Faites vos propres recherches et consultez un professionnel avant toute décision.",
+    "Régime de marché",
+    "Haussier",
+    "Confiance:",
+    "95",
+    "%",
+    "Daily/Weekly divergents",
+    "Weekly:",
+    "Creux",
+    "Haussier",
+    "66",
+    "%",
+    "Sommet",
+    "17",
+    "%",
+    "Creux"
+  ]
+}
