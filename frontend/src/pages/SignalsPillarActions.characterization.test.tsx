@@ -1,6 +1,6 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, screen } from '@testing-library/react'
-import MarketSignalsPillar from '@/components/intelligence/MarketSignalsPillar'
+import MarketSignalsPillar from '@/features/signals/components/MarketSignalsPillar'
 import { http } from '@/shared/api/http'
 import { createFakeServer, ok, polyfillRadixPointer, visibleText } from '@/test/fakeServer'
 import { resetAuth, SIGNED_IN_USER } from '@/test/identityFixtures'

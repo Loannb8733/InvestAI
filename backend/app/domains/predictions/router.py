@@ -16,7 +16,17 @@ from app.domains.predictions.alerts import (
     send_signal_report,
     send_strategy_recap,
 )
+from app.domains.predictions.cycle_responses import MarketCycleResponse
 from app.domains.predictions.planned_orders import apply_status, create_pending, find_owned, list_pending
+from app.domains.predictions.responses import (
+    BacktestResponse,
+    MarketEventResponse,
+    PlannedOrderResponse,
+    SignalValidationResponse,
+    StrategyMapResponse,
+    TopAlphaResponse,
+    TrackRecordResponse,
+)
 from app.domains.predictions.schemas import (
     AnomalyResponse,
     MarketSentimentResponse,
@@ -134,7 +144,7 @@ async def what_if_simulation(request: WhatIfRequest, user: CurrentUser, session:
     return await prediction_service.get_what_if(session, str(user.id), [s.model_dump() for s in request.scenarios])
 
 
-@router.get("/market-cycle", response_model=dict)
+@router.get("/market-cycle", response_model=MarketCycleResponse, response_model_exclude_unset=True)
 async def get_market_cycle(background_tasks: BackgroundTasks, user: CurrentUser, session: Session) -> dict[str, Any]:
     """Cycle de marché (régime BTC et par actif) ; les conseils DCA/diversification critiques et l'euphorie (régime
     sommet, Fear & Greed > 80) partent en alerte Telegram de fond."""
@@ -145,7 +155,7 @@ async def get_market_cycle(background_tasks: BackgroundTasks, user: CurrentUser,
     return result
 
 
-@router.get("/top-alpha", response_model=dict)
+@router.get("/top-alpha", response_model=TopAlphaResponse, response_model_exclude_unset=True)
 async def get_top_alpha(background_tasks: BackgroundTasks, user: CurrentUser, session: Session) -> dict[str, Any]:
     """Actif détenu au plus fort potentiel alpha ; alerte Telegram au-delà d'un score de 85 sans risque de
     concentration, et pour chaque actif au-delà de 60 % du portefeuille."""
@@ -167,7 +177,7 @@ async def get_top_alpha(background_tasks: BackgroundTasks, user: CurrentUser, se
     return result
 
 
-@router.get("/validate-signal", response_model=dict)
+@router.get("/validate-signal", response_model=SignalValidationResponse, response_model_exclude_unset=True)
 async def validate_signal(
     background_tasks: BackgroundTasks,
     user: CurrentUser,
@@ -188,7 +198,7 @@ async def validate_signal(
     return result
 
 
-@router.get("/strategy-map", response_model=dict)
+@router.get("/strategy-map", response_model=StrategyMapResponse, response_model_exclude_unset=True)
 async def get_strategy_map(background_tasks: BackgroundTasks, user: CurrentUser, session: Session) -> dict[str, Any]:
     """Lecture croisée scores alpha et phases de cycle, en constats descriptifs ; récapitulatif Telegram s'il y a des
     configurations favorables ou défavorables."""
@@ -208,25 +218,25 @@ async def get_strategy_map(background_tasks: BackgroundTasks, user: CurrentUser,
     return result
 
 
-@router.get("/events", response_model=list)
+@router.get("/events", response_model=list[MarketEventResponse])
 async def get_market_events(user: CurrentUser) -> list[dict[str, Any]]:
     return await prediction_service.get_market_events()
 
 
-@router.get("/backtest", response_model=dict)
+@router.get("/backtest", response_model=BacktestResponse)
 async def get_portfolio_backtest(user: CurrentUser, session: Session, days: Days = 7) -> dict[str, Any]:
     """Prédictions passées confrontées aux cours réels : MAPE et justesse de direction par actif et au global."""
     return await prediction_service.get_portfolio_backtest(session, str(user.id), days)
 
 
-@router.get("/track-record/{symbol}", response_model=dict)
+@router.get("/track-record/{symbol}", response_model=TrackRecordResponse)
 async def get_track_record(
     symbol: str, user: CurrentUser, limit: Annotated[int, Query(ge=1, le=100)] = 20
 ) -> dict[str, Any]:
     return await prediction_service.get_track_record(symbol.upper(), limit)
 
 
-@router.get("/planned-orders", response_model=list)
+@router.get("/planned-orders", response_model=list[PlannedOrderResponse])
 async def list_planned_orders(user: CurrentUser, session: Session) -> list[dict[str, Any]]:
     return await list_pending(session, user.id)
 

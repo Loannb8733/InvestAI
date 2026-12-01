@@ -4253,9 +4253,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "additionalProperties": true,
-                  "type": "object",
-                  "title": "Response Get Market Cycle Api V1 Predictions Market Cycle Get"
+                  "$ref": "#/components/schemas/MarketCycleResponse"
                 }
               }
             }
@@ -4282,9 +4280,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "additionalProperties": true,
-                  "type": "object",
-                  "title": "Response Get Top Alpha Api V1 Predictions Top Alpha Get"
+                  "$ref": "#/components/schemas/TopAlphaResponse"
                 }
               }
             }
@@ -4346,9 +4342,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response Validate Signal Api V1 Predictions Validate Signal Get"
+                  "$ref": "#/components/schemas/SignalValidationResponse"
                 }
               }
             }
@@ -4380,9 +4374,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "additionalProperties": true,
-                  "type": "object",
-                  "title": "Response Get Strategy Map Api V1 Predictions Strategy Map Get"
+                  "$ref": "#/components/schemas/StrategyMapResponse"
                 }
               }
             }
@@ -4408,7 +4400,9 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "items": {},
+                  "items": {
+                    "$ref": "#/components/schemas/MarketEventResponse"
+                  },
                   "type": "array",
                   "title": "Response Get Market Events Api V1 Predictions Events Get"
                 }
@@ -4456,9 +4450,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response Get Portfolio Backtest Api V1 Predictions Backtest Get"
+                  "$ref": "#/components/schemas/BacktestResponse"
                 }
               }
             }
@@ -4517,9 +4509,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response Get Track Record Api V1 Predictions Track Record  Symbol  Get"
+                  "$ref": "#/components/schemas/TrackRecordResponse"
                 }
               }
             }
@@ -4550,7 +4540,9 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "items": {},
+                  "items": {
+                    "$ref": "#/components/schemas/PlannedOrderResponse"
+                  },
                   "type": "array",
                   "title": "Response List Planned Orders Api V1 Predictions Planned Orders Get"
                 }
@@ -9943,6 +9935,37 @@
         "type": "object",
         "title": "AlertUpdate"
       },
+      "AlphaReason": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Score"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "label",
+          "detail",
+          "score"
+        ],
+        "title": "AlphaReason"
+      },
       "AnomalyImpactResponse": {
         "properties": {
           "symbol": {
@@ -10041,6 +10064,55 @@
           "price_change_percent"
         ],
         "title": "AnomalyResponse"
+      },
+      "AssetAccuracyResponse": {
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "samples": {
+            "type": "integer",
+            "title": "Samples"
+          },
+          "avg_mape": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Mape"
+          },
+          "direction_accuracy": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Direction Accuracy"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "symbol",
+          "samples",
+          "avg_mape",
+          "direction_accuracy"
+        ],
+        "title": "AssetAccuracyResponse"
       },
       "AssetAllocation": {
         "properties": {
@@ -10290,6 +10362,107 @@
           "asset_type"
         ],
         "title": "AssetCreate"
+      },
+      "AssetCycle": {
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "asset_type": {
+            "type": "string",
+            "title": "Asset Type"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Value"
+          },
+          "dominant_regime": {
+            "type": "string",
+            "title": "Dominant Regime"
+          },
+          "regime_6phase": {
+            "type": "string",
+            "title": "Regime 6Phase"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Confidence"
+          },
+          "probabilities": {
+            "$ref": "#/components/schemas/RegimeProbabilities"
+          },
+          "drawdown_from_ath": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Drawdown From Ath"
+          },
+          "btc_correlation": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Btc Correlation"
+          },
+          "is_resilient": {
+            "type": "boolean",
+            "title": "Is Resilient"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "symbol",
+          "name",
+          "asset_type",
+          "value",
+          "dominant_regime",
+          "regime_6phase",
+          "confidence",
+          "probabilities",
+          "drawdown_from_ath",
+          "btc_correlation",
+          "is_resilient"
+        ],
+        "title": "AssetCycle"
       },
       "AssetPerformanceResponse": {
         "properties": {
@@ -10639,6 +10812,63 @@
           "weight_pct"
         ],
         "title": "AssetWeight"
+      },
+      "BacktestResponse": {
+        "properties": {
+          "assets": {
+            "items": {
+              "$ref": "#/components/schemas/AssetAccuracyResponse"
+            },
+            "type": "array",
+            "title": "Assets"
+          },
+          "overall_mape": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Overall Mape"
+          },
+          "overall_direction_accuracy": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Overall Direction Accuracy"
+          },
+          "needs_retraining": {
+            "type": "boolean",
+            "title": "Needs Retraining"
+          },
+          "days": {
+            "type": "integer",
+            "title": "Days"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "assets",
+          "overall_mape",
+          "overall_direction_accuracy",
+          "needs_retraining",
+          "days"
+        ],
+        "title": "BacktestResponse"
       },
       "BacktestResult": {
         "properties": {
@@ -11115,6 +11345,41 @@
           "files"
         ],
         "title": "Body_upload_documents_api_v1_crowdfunding__project_id__documents_post"
+      },
+      "BtcRegime": {
+        "properties": {
+          "dominant_regime": {
+            "type": "string",
+            "title": "Dominant Regime"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Confidence"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "probabilities": {
+            "$ref": "#/components/schemas/RegimeProbabilities"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "dominant_regime",
+          "confidence",
+          "description",
+          "probabilities"
+        ],
+        "title": "BtcRegime"
       },
       "CalendarSummaryResponse": {
         "properties": {
@@ -12345,6 +12610,35 @@
         "title": "CurrencyExposure",
         "description": "Part d'une devise dans le patrimoine."
       },
+      "CycleAdvice": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "title": "Action"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "priority": {
+            "type": "string",
+            "title": "Priority"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "action",
+          "title",
+          "description",
+          "priority"
+        ],
+        "title": "CycleAdvice"
+      },
       "DCAParameters": {
         "properties": {
           "total_amount": {
@@ -12609,6 +12903,188 @@
           "deleted_count"
         ],
         "title": "DeleteAllResult"
+      },
+      "DistributionDiagnostic": {
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "weight_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Weight Pct"
+          },
+          "dominant_regime": {
+            "type": "string",
+            "title": "Dominant Regime"
+          },
+          "rsi": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rsi"
+          },
+          "top_bearish_prob": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Top Bearish Prob"
+          },
+          "sell_priority": {
+            "type": "string",
+            "title": "Sell Priority"
+          },
+          "signals": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Signals"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "symbol",
+          "name",
+          "weight_pct",
+          "dominant_regime",
+          "rsi",
+          "top_bearish_prob",
+          "sell_priority",
+          "signals"
+        ],
+        "title": "DistributionDiagnostic"
+      },
+      "DivergenceLog": {
+        "properties": {
+          "is_bullish_divergence": {
+            "type": "boolean",
+            "title": "Is Bullish Divergence"
+          },
+          "price_change_7d_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Price Change 7D Pct"
+          },
+          "price_t": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Price T"
+          },
+          "price_t7": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Price T7"
+          },
+          "rsi_t": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Rsi T"
+          },
+          "rsi_t7": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Rsi T7"
+          },
+          "degraded": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Degraded"
+          },
+          "penalty": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Penalty"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "is_bullish_divergence",
+          "price_change_7d_pct",
+          "price_t",
+          "price_t7",
+          "rsi_t",
+          "rsi_t7"
+        ],
+        "title": "DivergenceLog"
       },
       "DiversificationResponse": {
         "properties": {
@@ -14458,6 +14934,166 @@
         ],
         "title": "LoginRequest"
       },
+      "MarketCycleResponse": {
+        "properties": {
+          "market_regime": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BtcRegime"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "market_signals": {
+            "items": {
+              "$ref": "#/components/schemas/MarketSignal"
+            },
+            "type": "array",
+            "title": "Market Signals"
+          },
+          "portfolio_regime": {
+            "$ref": "#/components/schemas/PortfolioRegime"
+          },
+          "per_asset": {
+            "items": {
+              "$ref": "#/components/schemas/AssetCycle"
+            },
+            "type": "array",
+            "title": "Per Asset"
+          },
+          "cycle_position": {
+            "type": "integer",
+            "title": "Cycle Position"
+          },
+          "cycle_advice": {
+            "items": {
+              "$ref": "#/components/schemas/CycleAdvice"
+            },
+            "type": "array",
+            "title": "Cycle Advice"
+          },
+          "fear_greed": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fear Greed"
+          },
+          "btc_dominance": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Btc Dominance"
+          },
+          "display_thresholds": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ]
+              },
+              "type": "object"
+            },
+            "type": "object",
+            "title": "Display Thresholds"
+          },
+          "top_bottom_estimates": {
+            "$ref": "#/components/schemas/TopBottomEstimates"
+          },
+          "distribution_diagnostic": {
+            "items": {
+              "$ref": "#/components/schemas/DistributionDiagnostic"
+            },
+            "type": "array",
+            "title": "Distribution Diagnostic"
+          },
+          "time_to_pivot": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TimeToPivot"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "market_regime",
+          "market_signals",
+          "portfolio_regime",
+          "per_asset",
+          "cycle_position",
+          "cycle_advice",
+          "fear_greed",
+          "btc_dominance",
+          "display_thresholds",
+          "top_bottom_estimates",
+          "distribution_diagnostic",
+          "time_to_pivot"
+        ],
+        "title": "MarketCycleResponse"
+      },
+      "MarketEventResponse": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "date": {
+            "type": "string",
+            "title": "Date"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "impact": {
+            "type": "string",
+            "title": "Impact"
+          },
+          "days_until": {
+            "type": "integer",
+            "title": "Days Until"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "title",
+          "date",
+          "category",
+          "description",
+          "impact",
+          "days_until"
+        ],
+        "title": "MarketEventResponse"
+      },
       "MarketRegimeResponse": {
         "properties": {
           "market": {
@@ -14531,6 +15167,54 @@
           "signals"
         ],
         "title": "MarketSentimentResponse"
+      },
+      "MarketSignal": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Value"
+          },
+          "signal": {
+            "type": "string",
+            "title": "Signal"
+          },
+          "strength": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Strength"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "name",
+          "value",
+          "signal",
+          "strength",
+          "description"
+        ],
+        "title": "MarketSignal"
       },
       "MaxDrawdown": {
         "properties": {
@@ -14809,6 +15493,51 @@
           "horizon_days"
         ],
         "title": "MonteCarloResponse"
+      },
+      "MonteCarloSummary": {
+        "properties": {
+          "expected_return": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Expected Return"
+          },
+          "prob_positive": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Prob Positive"
+          },
+          "prob_loss_10": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Prob Loss 10"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "expected_return",
+          "prob_positive",
+          "prob_loss_10"
+        ],
+        "title": "MonteCarloSummary"
       },
       "MonthlyPassiveIncome": {
         "properties": {
@@ -15374,6 +16103,51 @@
         ],
         "title": "OptimizationResponse"
       },
+      "OuParameters": {
+        "properties": {
+          "mu": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Mu"
+          },
+          "sigma": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Sigma"
+          },
+          "theta": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Theta"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "mu",
+          "sigma",
+          "theta"
+        ],
+        "title": "OuParameters"
+      },
       "PassiveIncomeResponse": {
         "properties": {
           "total_12m": {
@@ -15743,6 +16517,136 @@
         ],
         "title": "PlannedOrderCreate",
         "description": "Ordre planifié saisi depuis le frontend (ex. rééquilibrage MPT)."
+      },
+      "PlannedOrderResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "action": {
+            "type": "string",
+            "title": "Action"
+          },
+          "order_eur": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Order Eur"
+          },
+          "alpha_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alpha Score"
+          },
+          "regime": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Regime"
+          },
+          "prob_ruin_before": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prob Ruin Before"
+          },
+          "prob_ruin_after": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prob Ruin After"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "symbol",
+          "action",
+          "order_eur",
+          "alpha_score",
+          "regime",
+          "prob_ruin_before",
+          "prob_ruin_after",
+          "source",
+          "status",
+          "notes",
+          "created_at"
+        ],
+        "title": "PlannedOrderResponse"
       },
       "PlatformDistributionItem": {
         "properties": {
@@ -16712,6 +17616,24 @@
           "days_ahead"
         ],
         "title": "PortfolioPredictionSummary"
+      },
+      "PortfolioRegime": {
+        "properties": {
+          "dominant_regime": {
+            "type": "string",
+            "title": "Dominant Regime"
+          },
+          "probabilities": {
+            "$ref": "#/components/schemas/RegimeProbabilities"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "dominant_regime",
+          "probabilities"
+        ],
+        "title": "PortfolioRegime"
       },
       "PortfolioResponse": {
         "properties": {
@@ -18223,6 +19145,63 @@
         ],
         "title": "RegimeInfo"
       },
+      "RegimeProbabilities": {
+        "properties": {
+          "bullish": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Bullish"
+          },
+          "bearish": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Bearish"
+          },
+          "top": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Top"
+          },
+          "bottom": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Bottom"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "bullish",
+          "bearish",
+          "top",
+          "bottom"
+        ],
+        "title": "RegimeProbabilities"
+      },
       "RegimeResultResponse": {
         "properties": {
           "symbol": {
@@ -18977,6 +19956,138 @@
         ],
         "title": "ScorecardSummary"
       },
+      "ScoredAsset": {
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "asset_type": {
+            "type": "string",
+            "title": "Asset Type"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Score"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Value"
+          },
+          "weight_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Weight Pct"
+          },
+          "current_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Current Price"
+          },
+          "predicted_7d_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Predicted 7D Pct"
+          },
+          "prediction_source": {
+            "type": "string",
+            "title": "Prediction Source"
+          },
+          "regime": {
+            "type": "string",
+            "title": "Regime"
+          },
+          "regime_confidence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Regime Confidence"
+          },
+          "reasons": {
+            "items": {
+              "$ref": "#/components/schemas/AlphaReason"
+            },
+            "type": "array",
+            "title": "Reasons"
+          },
+          "divergence_log": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DivergenceLog"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "symbol",
+          "name",
+          "asset_type",
+          "score",
+          "value",
+          "weight_pct",
+          "current_price",
+          "predicted_7d_pct",
+          "prediction_source",
+          "regime",
+          "regime_confidence",
+          "reasons",
+          "divergence_log"
+        ],
+        "title": "ScoredAsset"
+      },
       "SeedTaxEventsResponse": {
         "properties": {
           "created": {
@@ -19022,6 +20133,307 @@
           "action"
         ],
         "title": "SignalResponse"
+      },
+      "SignalValidationResponse": {
+        "properties": {
+          "found": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Found"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "symbol": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Symbol"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          },
+          "predicted_7d_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Predicted 7D Pct"
+          },
+          "prediction_source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prediction Source"
+          },
+          "regime": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Regime"
+          },
+          "tone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tone"
+          },
+          "amount_eur": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amount Eur"
+          },
+          "current_weight_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Weight Pct"
+          },
+          "post_purchase_weight_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Post Purchase Weight Pct"
+          },
+          "weight_overflow": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weight Overflow"
+          },
+          "concentration_risk": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Concentration Risk"
+          },
+          "concentration_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Concentration Status"
+          },
+          "btc_correlation": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Btc Correlation"
+          },
+          "prob_ruin_before": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prob Ruin Before"
+          },
+          "prob_ruin_after": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prob Ruin After"
+          },
+          "risk_impact": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Risk Impact"
+          },
+          "mc_before": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MonteCarloSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mc_after": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MonteCarloSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "total_portfolio_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Portfolio Value"
+          },
+          "ecart_eur": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ecart Eur"
+          },
+          "reasons": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/AlphaReason"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reasons"
+          },
+          "divergence_log": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DivergenceLog"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "title": "SignalValidationResponse"
       },
       "SimulationCreate": {
         "properties": {
@@ -19566,6 +20978,56 @@
         ],
         "title": "StrategyCreate"
       },
+      "StrategyMapResponse": {
+        "properties": {
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/StrategyRow"
+            },
+            "type": "array",
+            "title": "Rows"
+          },
+          "total_portfolio_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Total Portfolio Value"
+          },
+          "market_regime": {
+            "type": "string",
+            "title": "Market Regime"
+          },
+          "fear_greed": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fear Greed"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/StrategySummary"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "rows",
+          "total_portfolio_value",
+          "market_regime",
+          "fear_greed",
+          "summary"
+        ],
+        "title": "StrategyMapResponse"
+      },
       "StrategyResponse": {
         "properties": {
           "id": {
@@ -19683,6 +21145,117 @@
         "title": "StrategyResponse",
         "description": "``rule_summary`` décrit la règle d'un modèle paramétré ; ``ai_reasoning``, ``market_regime`` et\n``confidence`` ne sont renseignés que sur les stratégies héritées de l'ancienne génération automatique."
       },
+      "StrategyRow": {
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "alpha_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Alpha Score"
+          },
+          "alpha_level": {
+            "type": "string",
+            "title": "Alpha Level"
+          },
+          "regime": {
+            "type": "string",
+            "title": "Regime"
+          },
+          "regime_confidence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Regime Confidence"
+          },
+          "tone": {
+            "type": "string",
+            "title": "Tone"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Value"
+          },
+          "weight_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Weight Pct"
+          },
+          "predicted_7d_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Predicted 7D Pct"
+          },
+          "is_resilient": {
+            "type": "boolean",
+            "title": "Is Resilient"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "symbol",
+          "name",
+          "alpha_score",
+          "alpha_level",
+          "regime",
+          "regime_confidence",
+          "tone",
+          "description",
+          "value",
+          "weight_pct",
+          "predicted_7d_pct",
+          "is_resilient"
+        ],
+        "title": "StrategyRow"
+      },
       "StrategyStatus": {
         "type": "string",
         "enum": [
@@ -19694,6 +21267,30 @@
         ],
         "title": "StrategyStatus",
         "description": "``PROPOSED`` : héritage de l'ancienne génération automatique, suggestion jamais acceptée ni rejetée.\nPlus aucune stratégie n'est créée dans ce statut."
+      },
+      "StrategySummary": {
+        "properties": {
+          "favorable": {
+            "type": "integer",
+            "title": "Favorable"
+          },
+          "neutral": {
+            "type": "integer",
+            "title": "Neutral"
+          },
+          "unfavorable": {
+            "type": "integer",
+            "title": "Unfavorable"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "favorable",
+          "neutral",
+          "unfavorable"
+        ],
+        "title": "StrategySummary"
       },
       "StrategyUpdate": {
         "properties": {
@@ -20243,6 +21840,47 @@
         ],
         "title": "TemplateStrategyCreate"
       },
+      "TimeToPivot": {
+        "properties": {
+          "current_phase": {
+            "type": "string",
+            "title": "Current Phase"
+          },
+          "next_phase": {
+            "type": "string",
+            "title": "Next Phase"
+          },
+          "estimated_days": {
+            "type": "integer",
+            "title": "Estimated Days"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Confidence"
+          },
+          "cycle_position": {
+            "type": "integer",
+            "title": "Cycle Position"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "current_phase",
+          "next_phase",
+          "estimated_days",
+          "confidence",
+          "cycle_position"
+        ],
+        "title": "TimeToPivot"
+      },
       "TokenResponse": {
         "properties": {
           "access_token": {
@@ -20265,6 +21903,145 @@
           "refresh_token"
         ],
         "title": "TokenResponse"
+      },
+      "TopAlphaResponse": {
+        "properties": {
+          "found": {
+            "type": "boolean",
+            "title": "Found"
+          },
+          "top_alpha": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScoredAsset"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "concentration_risk": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Concentration Risk"
+          },
+          "all_scores": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ScoredAsset"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "All Scores"
+          },
+          "total_portfolio_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Portfolio Value"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "found"
+        ],
+        "title": "TopAlphaResponse"
+      },
+      "TopBottomEstimate": {
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "current_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Current Price"
+          },
+          "current_regime": {
+            "type": "string",
+            "title": "Current Regime"
+          },
+          "cycle_position": {
+            "type": "integer",
+            "title": "Cycle Position"
+          },
+          "next_top": {
+            "$ref": "#/components/schemas/TurningPoint"
+          },
+          "next_bottom": {
+            "$ref": "#/components/schemas/TurningPoint"
+          },
+          "ou_parameters": {
+            "$ref": "#/components/schemas/OuParameters"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "symbol",
+          "current_price",
+          "current_regime",
+          "cycle_position",
+          "next_top",
+          "next_bottom",
+          "ou_parameters"
+        ],
+        "title": "TopBottomEstimate"
+      },
+      "TopBottomEstimates": {
+        "properties": {
+          "btc": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TopBottomEstimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "per_asset": {
+            "items": {
+              "$ref": "#/components/schemas/TopBottomEstimate"
+            },
+            "type": "array",
+            "title": "Per Asset"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "btc",
+          "per_asset"
+        ],
+        "title": "TopBottomEstimates"
       },
       "TopInsightResponse": {
         "properties": {
@@ -20294,6 +22071,223 @@
         ],
         "title": "TopInsightResponse",
         "description": "Premier conseil du résumé."
+      },
+      "TrackRecordEntry": {
+        "properties": {
+          "date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date"
+          },
+          "target_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Date"
+          },
+          "predicted_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Predicted Price"
+          },
+          "actual_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual Price"
+          },
+          "confidence_low": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence Low"
+          },
+          "confidence_high": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence High"
+          },
+          "mape": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mape"
+          },
+          "direction_correct": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Direction Correct"
+          },
+          "ci_covered": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ci Covered"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "date",
+          "target_date",
+          "predicted_price",
+          "actual_price",
+          "confidence_low",
+          "confidence_high",
+          "mape",
+          "direction_correct",
+          "ci_covered"
+        ],
+        "title": "TrackRecordEntry"
+      },
+      "TrackRecordResponse": {
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "records": {
+            "items": {
+              "$ref": "#/components/schemas/TrackRecordEntry"
+            },
+            "type": "array",
+            "title": "Records"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/TrackRecordSummary"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "symbol",
+          "records",
+          "summary"
+        ],
+        "title": "TrackRecordResponse"
+      },
+      "TrackRecordSummary": {
+        "properties": {
+          "total_checked": {
+            "type": "integer",
+            "title": "Total Checked"
+          },
+          "avg_mape": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Mape"
+          },
+          "direction_accuracy": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Direction Accuracy"
+          },
+          "ci_coverage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ci Coverage"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "total_checked",
+          "avg_mape",
+          "direction_accuracy",
+          "ci_coverage"
+        ],
+        "title": "TrackRecordSummary"
       },
       "TransactionCreate": {
         "properties": {
@@ -20827,6 +22821,94 @@
           "asset_type"
         ],
         "title": "TransactionWithAsset"
+      },
+      "TurningPoint": {
+        "properties": {
+          "estimated_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Estimated Price"
+          },
+          "estimated_date": {
+            "type": "string",
+            "title": "Estimated Date"
+          },
+          "estimated_days": {
+            "type": "integer",
+            "title": "Estimated Days"
+          },
+          "distance_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Distance Pct"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Confidence"
+          },
+          "method": {
+            "type": "string",
+            "title": "Method"
+          },
+          "support_level": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Support Level"
+          },
+          "resistance_level": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resistance Level"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "estimated_price",
+          "estimated_date",
+          "estimated_days",
+          "distance_pct",
+          "confidence",
+          "method"
+        ],
+        "title": "TurningPoint"
       },
       "UpcomingEvent": {
         "properties": {

@@ -3233,6 +3233,17 @@ export interface components {
             /** Notify In App */
             notify_in_app?: boolean | null;
         };
+        /** AlphaReason */
+        AlphaReason: {
+            /** Label */
+            label: string;
+            /** Detail */
+            detail: string;
+            /** Score */
+            score: number;
+        } & {
+            [key: string]: unknown;
+        };
         /**
          * AnomalyImpactResponse
          * @description Une anomalie et son effet en euros.
@@ -3271,6 +3282,19 @@ export interface components {
             detected_at: string;
             /** Price Change Percent */
             price_change_percent: number;
+        };
+        /** AssetAccuracyResponse */
+        AssetAccuracyResponse: {
+            /** Symbol */
+            symbol: string;
+            /** Samples */
+            samples: number;
+            /** Avg Mape */
+            avg_mape: number | null;
+            /** Direction Accuracy */
+            direction_accuracy: number | null;
+        } & {
+            [key: string]: unknown;
         };
         /**
          * AssetAllocation
@@ -3346,6 +3370,32 @@ export interface components {
             project_status?: string | null;
             /** Invested Amount */
             invested_amount?: number | string | null;
+        };
+        /** AssetCycle */
+        AssetCycle: {
+            /** Symbol */
+            symbol: string;
+            /** Name */
+            name: string | null;
+            /** Asset Type */
+            asset_type: string;
+            /** Value */
+            value: number;
+            /** Dominant Regime */
+            dominant_regime: string;
+            /** Regime 6Phase */
+            regime_6phase: string;
+            /** Confidence */
+            confidence: number;
+            probabilities: components["schemas"]["RegimeProbabilities"];
+            /** Drawdown From Ath */
+            drawdown_from_ath: number;
+            /** Btc Correlation */
+            btc_correlation: number | null;
+            /** Is Resilient */
+            is_resilient: boolean;
+        } & {
+            [key: string]: unknown;
         };
         /** AssetPerformanceResponse */
         AssetPerformanceResponse: {
@@ -3450,6 +3500,21 @@ export interface components {
             symbol: string;
             /** Weight Pct */
             weight_pct: number;
+        };
+        /** BacktestResponse */
+        BacktestResponse: {
+            /** Assets */
+            assets: components["schemas"]["AssetAccuracyResponse"][];
+            /** Overall Mape */
+            overall_mape: number | null;
+            /** Overall Direction Accuracy */
+            overall_direction_accuracy: number | null;
+            /** Needs Retraining */
+            needs_retraining: boolean;
+            /** Days */
+            days: number;
+        } & {
+            [key: string]: unknown;
         };
         /**
          * BacktestResult
@@ -3628,6 +3693,18 @@ export interface components {
         Body_upload_documents_api_v1_crowdfunding__project_id__documents_post: {
             /** Files */
             files: string[];
+        };
+        /** BtcRegime */
+        BtcRegime: {
+            /** Dominant Regime */
+            dominant_regime: string;
+            /** Confidence */
+            confidence: number;
+            /** Description */
+            description: string;
+            probabilities: components["schemas"]["RegimeProbabilities"];
+        } & {
+            [key: string]: unknown;
         };
         /** CalendarSummaryResponse */
         CalendarSummaryResponse: {
@@ -4075,6 +4152,19 @@ export interface components {
             /** Percentage */
             percentage: number;
         };
+        /** CycleAdvice */
+        CycleAdvice: {
+            /** Action */
+            action: string;
+            /** Title */
+            title: string;
+            /** Description */
+            description: string;
+            /** Priority */
+            priority: string;
+        } & {
+            [key: string]: unknown;
+        };
         /**
          * DCAParameters
          * @description ``frequency`` : ``weekly``, ``monthly`` ou ``quarterly``.
@@ -4193,6 +4283,48 @@ export interface components {
         DeleteAllResult: {
             /** Deleted Count */
             deleted_count: number;
+        };
+        /** DistributionDiagnostic */
+        DistributionDiagnostic: {
+            /** Symbol */
+            symbol: string;
+            /** Name */
+            name: string | null;
+            /** Weight Pct */
+            weight_pct: number;
+            /** Dominant Regime */
+            dominant_regime: string;
+            /** Rsi */
+            rsi: number | null;
+            /** Top Bearish Prob */
+            top_bearish_prob: number;
+            /** Sell Priority */
+            sell_priority: string;
+            /** Signals */
+            signals: string[];
+        } & {
+            [key: string]: unknown;
+        };
+        /** DivergenceLog */
+        DivergenceLog: {
+            /** Is Bullish Divergence */
+            is_bullish_divergence: boolean;
+            /** Price Change 7D Pct */
+            price_change_7d_pct: number;
+            /** Price T */
+            price_t: number;
+            /** Price T7 */
+            price_t7: number;
+            /** Rsi T */
+            rsi_t: number;
+            /** Rsi T7 */
+            rsi_t7: number;
+            /** Degraded */
+            degraded?: boolean | null;
+            /** Penalty */
+            penalty?: number | null;
+        } & {
+            [key: string]: unknown;
         };
         /** DiversificationResponse */
         DiversificationResponse: {
@@ -4893,6 +5025,52 @@ export interface components {
              */
             remember_me?: boolean;
         };
+        /** MarketCycleResponse */
+        MarketCycleResponse: {
+            market_regime: components["schemas"]["BtcRegime"] | null;
+            /** Market Signals */
+            market_signals: components["schemas"]["MarketSignal"][];
+            portfolio_regime: components["schemas"]["PortfolioRegime"];
+            /** Per Asset */
+            per_asset: components["schemas"]["AssetCycle"][];
+            /** Cycle Position */
+            cycle_position: number;
+            /** Cycle Advice */
+            cycle_advice: components["schemas"]["CycleAdvice"][];
+            /** Fear Greed */
+            fear_greed: number | null;
+            /** Btc Dominance */
+            btc_dominance: number | null;
+            /** Display Thresholds */
+            display_thresholds: {
+                [key: string]: {
+                    [key: string]: number;
+                };
+            };
+            top_bottom_estimates: components["schemas"]["TopBottomEstimates"];
+            /** Distribution Diagnostic */
+            distribution_diagnostic: components["schemas"]["DistributionDiagnostic"][];
+            time_to_pivot: components["schemas"]["TimeToPivot"] | null;
+        } & {
+            [key: string]: unknown;
+        };
+        /** MarketEventResponse */
+        MarketEventResponse: {
+            /** Title */
+            title: string;
+            /** Date */
+            date: string;
+            /** Category */
+            category: string;
+            /** Description */
+            description: string;
+            /** Impact */
+            impact: string;
+            /** Days Until */
+            days_until: number;
+        } & {
+            [key: string]: unknown;
+        };
         /**
          * MarketRegimeResponse
          * @description Régime du marché et des premières lignes.
@@ -4920,6 +5098,21 @@ export interface components {
             display_thresholds?: {
                 [key: string]: unknown;
             } | null;
+        };
+        /** MarketSignal */
+        MarketSignal: {
+            /** Name */
+            name: string;
+            /** Value */
+            value: number;
+            /** Signal */
+            signal: string;
+            /** Strength */
+            strength: number;
+            /** Description */
+            description: string;
+        } & {
+            [key: string]: unknown;
         };
         /**
          * MaxDrawdown
@@ -5010,6 +5203,17 @@ export interface components {
             simulations: number;
             /** Horizon Days */
             horizon_days: number;
+        };
+        /** MonteCarloSummary */
+        MonteCarloSummary: {
+            /** Expected Return */
+            expected_return: number;
+            /** Prob Positive */
+            prob_positive: number;
+            /** Prob Loss 10 */
+            prob_loss_10: number;
+        } & {
+            [key: string]: unknown;
         };
         /**
          * MonthlyPassiveIncome
@@ -5200,6 +5404,17 @@ export interface components {
             /** Sharpe Ratio */
             sharpe_ratio: number;
         };
+        /** OuParameters */
+        OuParameters: {
+            /** Mu */
+            mu: number;
+            /** Sigma */
+            sigma: number;
+            /** Theta */
+            theta: number;
+        } & {
+            [key: string]: unknown;
+        };
         /**
          * PassiveIncomeResponse
          * @description Revenus passifs projetés sur les douze prochains mois, par mois et par source.
@@ -5342,6 +5557,35 @@ export interface components {
              * @default frontend
              */
             source?: string;
+        };
+        /** PlannedOrderResponse */
+        PlannedOrderResponse: {
+            /** Id */
+            id: string;
+            /** Symbol */
+            symbol: string;
+            /** Action */
+            action: string;
+            /** Order Eur */
+            order_eur: string | number;
+            /** Alpha Score */
+            alpha_score: number | null;
+            /** Regime */
+            regime: string | null;
+            /** Prob Ruin Before */
+            prob_ruin_before: number | null;
+            /** Prob Ruin After */
+            prob_ruin_after: number | null;
+            /** Source */
+            source: string;
+            /** Status */
+            status: string;
+            /** Notes */
+            notes: string | null;
+            /** Created At */
+            created_at: string | null;
+        } & {
+            [key: string]: unknown;
         };
         /** PlatformDistributionItem */
         PlatformDistributionItem: {
@@ -5705,6 +5949,14 @@ export interface components {
             neutral_assets: number;
             /** Days Ahead */
             days_ahead: number;
+        };
+        /** PortfolioRegime */
+        PortfolioRegime: {
+            /** Dominant Regime */
+            dominant_regime: string;
+            probabilities: components["schemas"]["RegimeProbabilities"];
+        } & {
+            [key: string]: unknown;
         };
         /** PortfolioResponse */
         PortfolioResponse: {
@@ -6272,6 +6524,19 @@ export interface components {
             /** Adjustment Factor */
             adjustment_factor?: number | null;
         };
+        /** RegimeProbabilities */
+        RegimeProbabilities: {
+            /** Bullish */
+            bullish: number;
+            /** Bearish */
+            bearish: number;
+            /** Top */
+            top: number;
+            /** Bottom */
+            bottom: number;
+        } & {
+            [key: string]: unknown;
+        };
         /**
          * RegimeResultResponse
          * @description Régime détecté pour un symbole.
@@ -6517,6 +6782,36 @@ export interface components {
                 [key: string]: components["schemas"]["ScorecardSentimentStats"];
             };
         };
+        /** ScoredAsset */
+        ScoredAsset: {
+            /** Symbol */
+            symbol: string;
+            /** Name */
+            name: string | null;
+            /** Asset Type */
+            asset_type: string;
+            /** Score */
+            score: number;
+            /** Value */
+            value: number;
+            /** Weight Pct */
+            weight_pct: number;
+            /** Current Price */
+            current_price: number;
+            /** Predicted 7D Pct */
+            predicted_7d_pct: number;
+            /** Prediction Source */
+            prediction_source: string;
+            /** Regime */
+            regime: string;
+            /** Regime Confidence */
+            regime_confidence: number;
+            /** Reasons */
+            reasons: components["schemas"]["AlphaReason"][];
+            divergence_log: components["schemas"]["DivergenceLog"] | null;
+        } & {
+            [key: string]: unknown;
+        };
         /** SeedTaxEventsResponse */
         SeedTaxEventsResponse: {
             /** Created */
@@ -6534,6 +6829,56 @@ export interface components {
             message: string;
             /** Action */
             action: string;
+        };
+        /** SignalValidationResponse */
+        SignalValidationResponse: {
+            /** Found */
+            found?: boolean | null;
+            /** Reason */
+            reason?: string | null;
+            /** Symbol */
+            symbol?: string | null;
+            /** Score */
+            score?: number | null;
+            /** Predicted 7D Pct */
+            predicted_7d_pct?: number | null;
+            /** Prediction Source */
+            prediction_source?: string | null;
+            /** Regime */
+            regime?: string | null;
+            /** Tone */
+            tone?: string | null;
+            /** Amount Eur */
+            amount_eur?: number | null;
+            /** Current Weight Pct */
+            current_weight_pct?: number | null;
+            /** Post Purchase Weight Pct */
+            post_purchase_weight_pct?: number | null;
+            /** Weight Overflow */
+            weight_overflow?: boolean | null;
+            /** Concentration Risk */
+            concentration_risk?: boolean | null;
+            /** Concentration Status */
+            concentration_status?: string | null;
+            /** Btc Correlation */
+            btc_correlation?: number | null;
+            /** Prob Ruin Before */
+            prob_ruin_before?: number | null;
+            /** Prob Ruin After */
+            prob_ruin_after?: number | null;
+            /** Risk Impact */
+            risk_impact?: string | null;
+            mc_before?: components["schemas"]["MonteCarloSummary"] | null;
+            mc_after?: components["schemas"]["MonteCarloSummary"] | null;
+            /** Total Portfolio Value */
+            total_portfolio_value?: number | null;
+            /** Ecart Eur */
+            ecart_eur?: number | null;
+            /** Reasons */
+            reasons?: components["schemas"]["AlphaReason"][] | null;
+            divergence_log?: components["schemas"]["DivergenceLog"] | null;
+        } & {
+            [key: string]: unknown;
         };
         /** SimulationCreate */
         SimulationCreate: {
@@ -6722,6 +7067,20 @@ export interface components {
             /** Actions */
             actions?: components["schemas"]["StrategyActionCreate"][];
         };
+        /** StrategyMapResponse */
+        StrategyMapResponse: {
+            /** Rows */
+            rows: components["schemas"]["StrategyRow"][];
+            /** Total Portfolio Value */
+            total_portfolio_value: number;
+            /** Market Regime */
+            market_regime: string;
+            /** Fear Greed */
+            fear_greed: number | null;
+            summary: components["schemas"]["StrategySummary"];
+        } & {
+            [key: string]: unknown;
+        };
         /**
          * StrategyResponse
          * @description ``rule_summary`` décrit la règle d'un modèle paramétré ; ``ai_reasoning``, ``market_regime`` et
@@ -6774,6 +7133,35 @@ export interface components {
              */
             updated_at: string;
         };
+        /** StrategyRow */
+        StrategyRow: {
+            /** Symbol */
+            symbol: string;
+            /** Name */
+            name: string | null;
+            /** Alpha Score */
+            alpha_score: number;
+            /** Alpha Level */
+            alpha_level: string;
+            /** Regime */
+            regime: string;
+            /** Regime Confidence */
+            regime_confidence: number;
+            /** Tone */
+            tone: string;
+            /** Description */
+            description: string;
+            /** Value */
+            value: number;
+            /** Weight Pct */
+            weight_pct: number;
+            /** Predicted 7D Pct */
+            predicted_7d_pct: number;
+            /** Is Resilient */
+            is_resilient: boolean;
+        } & {
+            [key: string]: unknown;
+        };
         /**
          * StrategyStatus
          * @description ``PROPOSED`` : héritage de l'ancienne génération automatique, suggestion jamais acceptée ni rejetée.
@@ -6781,6 +7169,17 @@ export interface components {
          * @enum {string}
          */
         StrategyStatus: "PROPOSED" | "ACTIVE" | "PAUSED" | "COMPLETED" | "REJECTED";
+        /** StrategySummary */
+        StrategySummary: {
+            /** Favorable */
+            favorable: number;
+            /** Neutral */
+            neutral: number;
+            /** Unfavorable */
+            unfavorable: number;
+        } & {
+            [key: string]: unknown;
+        };
         /** StrategyUpdate */
         StrategyUpdate: {
             /** Name */
@@ -6971,6 +7370,21 @@ export interface components {
             /** Params */
             params: components["schemas"]["DcaParams"] | components["schemas"]["VcaParams"] | components["schemas"]["ProfitTakingParams"] | components["schemas"]["RebalanceParams"];
         };
+        /** TimeToPivot */
+        TimeToPivot: {
+            /** Current Phase */
+            current_phase: string;
+            /** Next Phase */
+            next_phase: string;
+            /** Estimated Days */
+            estimated_days: number;
+            /** Confidence */
+            confidence: number;
+            /** Cycle Position */
+            cycle_position: number;
+        } & {
+            [key: string]: unknown;
+        };
         /** TokenResponse */
         TokenResponse: {
             /** Access Token */
@@ -6982,6 +7396,44 @@ export interface components {
              * @default bearer
              */
             token_type?: string;
+        };
+        /** TopAlphaResponse */
+        TopAlphaResponse: {
+            /** Found */
+            found: boolean;
+            top_alpha?: components["schemas"]["ScoredAsset"] | null;
+            /** Concentration Risk */
+            concentration_risk?: boolean | null;
+            /** All Scores */
+            all_scores?: components["schemas"]["ScoredAsset"][] | null;
+            /** Total Portfolio Value */
+            total_portfolio_value?: number | null;
+        } & {
+            [key: string]: unknown;
+        };
+        /** TopBottomEstimate */
+        TopBottomEstimate: {
+            /** Symbol */
+            symbol: string;
+            /** Current Price */
+            current_price: number;
+            /** Current Regime */
+            current_regime: string;
+            /** Cycle Position */
+            cycle_position: number;
+            next_top: components["schemas"]["TurningPoint"];
+            next_bottom: components["schemas"]["TurningPoint"];
+            ou_parameters: components["schemas"]["OuParameters"];
+        } & {
+            [key: string]: unknown;
+        };
+        /** TopBottomEstimates */
+        TopBottomEstimates: {
+            btc: components["schemas"]["TopBottomEstimate"] | null;
+            /** Per Asset */
+            per_asset: components["schemas"]["TopBottomEstimate"][];
+        } & {
+            [key: string]: unknown;
         };
         /**
          * TopInsightResponse
@@ -6996,6 +7448,52 @@ export interface components {
             severity: string;
             /** Category */
             category: string;
+        };
+        /** TrackRecordEntry */
+        TrackRecordEntry: {
+            /** Date */
+            date: string | null;
+            /** Target Date */
+            target_date: string | null;
+            /** Predicted Price */
+            predicted_price: number | null;
+            /** Actual Price */
+            actual_price: number | null;
+            /** Confidence Low */
+            confidence_low: number | null;
+            /** Confidence High */
+            confidence_high: number | null;
+            /** Mape */
+            mape: number | null;
+            /** Direction Correct */
+            direction_correct: boolean | null;
+            /** Ci Covered */
+            ci_covered: boolean | null;
+        } & {
+            [key: string]: unknown;
+        };
+        /** TrackRecordResponse */
+        TrackRecordResponse: {
+            /** Symbol */
+            symbol: string;
+            /** Records */
+            records: components["schemas"]["TrackRecordEntry"][];
+            summary: components["schemas"]["TrackRecordSummary"];
+        } & {
+            [key: string]: unknown;
+        };
+        /** TrackRecordSummary */
+        TrackRecordSummary: {
+            /** Total Checked */
+            total_checked: number;
+            /** Avg Mape */
+            avg_mape: number | null;
+            /** Direction Accuracy */
+            direction_accuracy: number | null;
+            /** Ci Coverage */
+            ci_coverage: number | null;
+        } & {
+            [key: string]: unknown;
         };
         /** TransactionCreate */
         TransactionCreate: {
@@ -7158,6 +7656,27 @@ export interface components {
             asset_name: string | null;
             /** Asset Type */
             asset_type: string;
+        };
+        /** TurningPoint */
+        TurningPoint: {
+            /** Estimated Price */
+            estimated_price: number;
+            /** Estimated Date */
+            estimated_date: string;
+            /** Estimated Days */
+            estimated_days: number;
+            /** Distance Pct */
+            distance_pct: number;
+            /** Confidence */
+            confidence: number;
+            /** Method */
+            method: string;
+            /** Support Level */
+            support_level?: number | null;
+            /** Resistance Level */
+            resistance_level?: number | null;
+        } & {
+            [key: string]: unknown;
         };
         /**
          * UpcomingEvent
@@ -9911,9 +10430,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
+                    "application/json": components["schemas"]["MarketCycleResponse"];
                 };
             };
         };
@@ -9933,9 +10450,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
+                    "application/json": components["schemas"]["TopAlphaResponse"];
                 };
             };
         };
@@ -9958,9 +10473,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
+                    "application/json": components["schemas"]["SignalValidationResponse"];
                 };
             };
             /** @description Validation Error */
@@ -9989,9 +10502,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
+                    "application/json": components["schemas"]["StrategyMapResponse"];
                 };
             };
         };
@@ -10011,7 +10522,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": unknown[];
+                    "application/json": components["schemas"]["MarketEventResponse"][];
                 };
             };
         };
@@ -10033,9 +10544,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
+                    "application/json": components["schemas"]["BacktestResponse"];
                 };
             };
             /** @description Validation Error */
@@ -10068,9 +10577,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
+                    "application/json": components["schemas"]["TrackRecordResponse"];
                 };
             };
             /** @description Validation Error */
@@ -10099,7 +10606,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": unknown[];
+                    "application/json": components["schemas"]["PlannedOrderResponse"][];
                 };
             };
         };
