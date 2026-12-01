@@ -1,12 +1,8 @@
 {
   "toasts": [
     {
-      "title": "Erreur serveur",
+      "title": "Impossible de planifier l'ordre AAPL",
       "description": "boom",
-      "variant": "destructive"
-    },
-    {
-      "title": "Impossible de planifier l'ordre",
       "variant": "destructive"
     }
   ],
@@ -23,10 +19,8 @@
     "BTC",
     "BTC",
     "Prendre profits",
-    "60.3",
-    "%",
-    "40.0",
-    "%",
+    "60,3 %",
+    "40,0 %",
     "-",
     "12 780,50 €",
     "Rapprocher BTC de sa cible MPT",
@@ -34,10 +28,8 @@
     "AAPL",
     "AAPL",
     "Acheter",
-    "6.4",
-    "%",
-    "15.0",
-    "%",
+    "6,4 %",
+    "15,0 %",
     "+",
     "5 431,25 €",
     "Rapprocher AAPL de sa cible MPT",
@@ -45,10 +37,8 @@
     "ETH",
     "ETH",
     "Conserver",
-    "15.6",
-    "%",
-    "16.0",
-    "%",
+    "15,6 %",
+    "16,0 %",
     "~",
     "240,00 €",
     "Rapprocher ETH de sa cible MPT"

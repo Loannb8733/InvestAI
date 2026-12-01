@@ -1,12 +1,16 @@
 import type { UseMutationResult } from '@tanstack/react-query'
 import { Shuffle } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import type { MarketMode } from '../labels'
 import type { OptimizeData, OptimizeObjective, PlanOrderInput, RebalanceResponse, RebalancingOrder } from '../types'
 import MarkowitzCard from './MarkowitzCard'
-import MptOrdersCard, { type MarketMode } from './MptOrdersCard'
+import MptOrdersCard from './MptOrdersCard'
 
 interface OptimizationSectionProps {
   optimization: OptimizeData | undefined
+  optimizationError: string | undefined
+  windowDays: number
+  periodDays: number
   allocationByAsset: Record<string, number>
   assetCount: number
   objective: OptimizeObjective
@@ -19,7 +23,9 @@ interface OptimizationSectionProps {
   mode: MarketMode
 }
 
-function MarkowitzUnavailable() {
+const TOO_FEW_ASSETS = "L'optimisation Markowitz nécessite au moins 2 actifs dans le portefeuille."
+
+function MarkowitzUnavailable({ reason }: { reason: string }) {
   return (
     <Card elevation="raised">
       <CardHeader>
@@ -29,9 +35,7 @@ function MarkowitzUnavailable() {
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <p className="text-sm text-muted-foreground">
-          L'optimisation Markowitz nécessite au moins 2 actifs dans le portefeuille.
-        </p>
+        <p className="text-sm text-muted-foreground">{reason}</p>
       </CardContent>
     </Card>
   )
@@ -39,6 +43,9 @@ function MarkowitzUnavailable() {
 
 export default function OptimizationSection({
   optimization,
+  optimizationError,
+  windowDays,
+  periodDays,
   allocationByAsset,
   assetCount,
   objective,
@@ -50,7 +57,7 @@ export default function OptimizationSection({
   isPlanningOrder,
   mode,
 }: OptimizationSectionProps) {
-  if (!optimization && mptOrders.length === 0) return null
+  if (!optimization && !optimizationError && mptOrders.length === 0) return null
 
   return (
     <section className="space-y-3">
@@ -71,9 +78,12 @@ export default function OptimizationSection({
             objective={objective}
             onObjectiveChange={onObjectiveChange}
             rebalance={rebalance}
+            windowDays={windowDays}
+            periodDays={periodDays}
           />
         )}
-        {!optimization && assetCount < 2 && <MarkowitzUnavailable />}
+        {!optimization && optimizationError && <MarkowitzUnavailable reason={optimizationError} />}
+        {!optimization && !optimizationError && assetCount < 2 && <MarkowitzUnavailable reason={TOO_FEW_ASSETS} />}
         {mptOrders.length > 0 && (
           <MptOrdersCard
             orders={mptOrders}

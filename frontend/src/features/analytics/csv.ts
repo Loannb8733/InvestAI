@@ -1,27 +1,27 @@
+import { csvNumber } from './format'
+import { assetClass } from './labels'
 import type { AnalyticsData } from './types'
 
 const HEADERS = ['Actif', 'Type', 'Valeur (EUR)', 'Performance %', 'Poids %', 'Volatilité', 'Sharpe', 'Sortino', 'Max Drawdown', 'Rendement J']
 
-const fixed = (value: number | null | undefined) => (value == null || isNaN(value) ? '—' : value.toFixed(2))
-
 function escape(value: string) {
-  return value.includes(',') || value.includes('"') || value.includes('\n') ? `"${value.replace(/"/g, '""')}"` : value
+  return /[;"\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value
 }
 
 function analyticsCsv(assets: AnalyticsData['assets']) {
   const rows = assets.map((asset) => [
     escape(asset.symbol),
-    escape(asset.asset_type),
-    fixed(asset.current_value),
-    fixed(asset.gain_loss_percent),
-    fixed(asset.weight),
-    fixed(asset.volatility_30d),
-    fixed(asset.sharpe_ratio),
-    fixed(asset.sortino_ratio),
-    fixed(asset.max_drawdown),
-    fixed(asset.daily_return),
+    escape(assetClass(asset.asset_type)),
+    csvNumber(asset.current_value),
+    csvNumber(asset.gain_loss_percent),
+    csvNumber(asset.weight),
+    csvNumber(asset.volatility_30d),
+    csvNumber(asset.sharpe_ratio),
+    csvNumber(asset.sortino_ratio),
+    csvNumber(asset.max_drawdown),
+    csvNumber(asset.daily_return),
   ])
-  return [HEADERS.join(','), ...rows.map((row) => row.join(','))].join('\n')
+  return [HEADERS.join(';'), ...rows.map((row) => row.join(';'))].join('\n')
 }
 
 export function downloadAnalyticsCsv(assets: AnalyticsData['assets']) {

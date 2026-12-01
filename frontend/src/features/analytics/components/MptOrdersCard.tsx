@@ -3,12 +3,9 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { formatCurrency } from '@/lib/utils'
+import { percent } from '../format'
+import { actionLabel, type MarketMode } from '../labels'
 import type { PlanOrderInput, RebalancingOrder } from '../types'
-
-export interface MarketMode {
-  isBearMode: boolean
-  isBullMode: boolean
-}
 
 interface MptOrdersCardProps {
   orders: RebalancingOrder[]
@@ -16,12 +13,6 @@ interface MptOrdersCardProps {
   onPlanOrder: (order: PlanOrderInput) => void
   isPlanningOrder: boolean
   mode: MarketMode
-}
-
-function actionLabel(action: string, { isBearMode, isBullMode }: MarketMode) {
-  if (action === 'buy') return isBearMode ? 'Accumuler' : 'Acheter'
-  if (action === 'hold') return 'Conserver'
-  return isBullMode ? 'Prendre profits' : 'Vendre'
 }
 
 function ActionBadge({ action, mode }: { action: string; mode: MarketMode }) {
@@ -53,8 +44,8 @@ function OrderRow({ order, plannedSymbols, onPlanOrder, isPlanningOrder, mode }:
       <td className="p-2 text-center">
         <ActionBadge action={order.action} mode={mode} />
       </td>
-      <td className="p-2 text-right">{((order.current_weight ?? 0) * 100).toFixed(1)}%</td>
-      <td className="p-2 text-right">{((order.target_weight ?? 0) * 100).toFixed(1)}%</td>
+      <td className="p-2 text-right">{percent((order.current_weight ?? 0) * 100, 1)}</td>
+      <td className="p-2 text-right">{percent((order.target_weight ?? 0) * 100, 1)}</td>
       <td className="p-2 text-right font-mono">
         <span className={order.action === 'buy' ? 'text-gain' : order.action === 'hold' ? 'text-warning' : 'text-loss'}>
           {order.action === 'buy' ? '+' : order.action === 'hold' ? '~' : '-'}{formatCurrency(Math.abs(order.amount_eur ?? 0))}

@@ -2,8 +2,7 @@
   "options": [
     "Tous les portefeuilles",
     "Crypto",
-    "Bourse",
-    "Mes prêts"
+    "Bourse"
   ],
   "calls": [
     {
@@ -57,7 +56,8 @@
       "url": "/analytics/optimize",
       "params": {
         "objective": "max_sharpe",
-        "days": 30
+        "days": 30,
+        "portfolio_id": "p1"
       }
     },
     {

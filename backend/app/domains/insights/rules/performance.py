@@ -15,7 +15,7 @@ def sharpe_insights(sharpe: float) -> list[SmartInsight]:
                 title="Performance très faible",
                 message=(
                     f"Votre ratio de Sharpe ({sharpe:.2f}) est négatif. "
-                    "Votre portfolio sous-performe un placement sans risque."
+                    "Votre portefeuille sous-performe un placement sans risque."
                 ),
                 metric_name="sharpe_ratio",
                 current_value=sharpe,

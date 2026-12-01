@@ -82,6 +82,10 @@ def _market_exposure(
     return None, False
 
 
+def _count(n: int, singular: str, plural: str) -> str:
+    return f"{n} {plural if n > 1 else singular}"
+
+
 def _recommendations(analytics: PortfolioAnalytics) -> list[dict[str, str]]:
     conc_warn, conc_crit = adaptive_th.concentration_thresholds()
     recs: list[dict[str, str]] = []
@@ -100,7 +104,7 @@ def _recommendations(analytics: PortfolioAnalytics) -> list[dict[str, str]]:
             {
                 "type": "asset_types",
                 "severity": "medium",
-                "message": f"Seulement {len(analytics.allocation_by_type)} classe(s) d'actifs",
+                "message": f"Seulement {_count(len(analytics.allocation_by_type), 'classe', 'classes')} d'actifs",
                 "action": "Diversifiez entre crypto, actions, ETF et immobilier",
             }
         )
@@ -119,7 +123,7 @@ def _recommendations(analytics: PortfolioAnalytics) -> list[dict[str, str]]:
             {
                 "type": "asset_count",
                 "severity": "low",
-                "message": f"Seulement {analytics.asset_count} actif(s) en portefeuille",
+                "message": f"Seulement {_count(analytics.asset_count, 'actif', 'actifs')} en portefeuille",
                 "action": "Un portefeuille diversifié contient généralement 10-20 actifs",
             }
         )

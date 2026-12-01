@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { formatCurrency } from '@/lib/utils'
 import { AlertTriangle, ChevronDown, ChevronUp, Clock, TrendingDown, TrendingUp, Shield } from 'lucide-react'
+import { percent } from '../format'
 import type { StressScenario, StressTestData } from '../types'
 
 interface StressTestCardProps {
@@ -42,7 +43,7 @@ export default function StressTestCard({ scenarios, totalValue, currency, maxDra
               </div>
             </div>
             <div className="text-right shrink-0">
-              <div className="text-lg font-bold text-loss">-{maxDrawdown.value.toFixed(1)}%</div>
+              <div className="text-lg font-bold text-loss">{percent(-maxDrawdown.value, 1)}</div>
               {maxDrawdown.estimated_recovery_months > 0 && (
                 <div className="text-xs text-muted-foreground flex items-center gap-1 justify-end">
                   <Clock className="h-3 w-3" />
@@ -76,7 +77,7 @@ export default function StressTestCard({ scenarios, totalValue, currency, maxDra
                   <span className="text-xs font-medium truncate">{scenario.name}</span>
                 </div>
                 <div className={`text-sm font-bold ${isBullish ? 'text-gain' : 'text-loss'}`}>
-                  {scenario.total_loss_pct > 0 ? '+' : ''}{scenario.total_loss_pct.toFixed(1)}%
+                  {percent(scenario.total_loss_pct, 1, true)}
                 </div>
                 <div className="text-xs text-muted-foreground font-mono">
                   {formatCurrency(scenario.total_loss, currency)}
@@ -96,12 +97,12 @@ export default function StressTestCard({ scenarios, totalValue, currency, maxDra
                     <span className="text-sm font-medium">{scenario.name}</span>
                     <div className="flex items-center gap-2">
                       <span className={`text-sm font-bold ${isBullish ? 'text-gain' : 'text-loss'}`}>
-                        {scenario.total_loss_pct > 0 ? '+' : ''}{scenario.total_loss_pct.toFixed(1)}%
+                        {percent(scenario.total_loss_pct, 1, true)}
                       </span>
                       {scenario.estimated_recovery_months > 0 && (
                         <span className="text-xs text-muted-foreground flex items-center gap-0.5">
                           <Clock className="h-3 w-3" />
-                          {scenario.estimated_recovery_months}m
+                          {scenario.estimated_recovery_months} mois
                         </span>
                       )}
                     </div>
@@ -131,7 +132,7 @@ export default function StressTestCard({ scenarios, totalValue, currency, maxDra
                 <h4 className="font-medium">{active.name}</h4>
                 <p className="text-xs text-muted-foreground mt-0.5">{active.description}</p>
                 <div className="flex items-center gap-3 mt-2 text-xs text-muted-foreground">
-                  <span>Durée : {active.duration_days}j</span>
+                  <span>Durée : {active.duration_days} jours</span>
                   {active.estimated_recovery_months > 0 && (
                     <span className="flex items-center gap-1">
                       <Clock className="h-3 w-3" />
@@ -179,7 +180,7 @@ export default function StressTestCard({ scenarios, totalValue, currency, maxDra
                     <div className="flex items-center gap-3 shrink-0">
                       <span className="text-muted-foreground">{formatCurrency(asset.current_value, currency)}</span>
                       <span className={`font-mono font-medium ${asset.shock_pct > 0 ? 'text-gain' : 'text-loss'}`}>
-                        {asset.shock_pct > 0 ? '+' : ''}{asset.shock_pct.toFixed(1)}%
+                        {percent(asset.shock_pct, 1, true)}
                       </span>
                       <span className={`font-mono w-20 text-right ${asset.loss > 0 ? 'text-gain' : 'text-loss'}`}>
                         {formatCurrency(asset.loss, currency)}

@@ -124,7 +124,11 @@ class AnalyticsCore:
         min_value: float = DUST_VALUE,
     ) -> list[Asset]:
         if portfolio_id:
-            result = await db.execute(select(Asset).where(Asset.portfolio_id == portfolio_id, Asset.quantity > 0))
+            result = await db.execute(
+                select(Asset)
+                .join(Portfolio, Asset.portfolio_id == Portfolio.id)
+                .where(Asset.portfolio_id == portfolio_id, Portfolio.user_id == user_id, Asset.quantity > 0)
+            )
         else:
             portfolios = (await db.execute(select(Portfolio).where(Portfolio.user_id == user_id))).scalars().all()
             pids = [p.id for p in portfolios]

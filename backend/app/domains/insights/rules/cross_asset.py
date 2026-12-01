@@ -26,20 +26,20 @@ def _beta_heavy(data: CorrelationData, sp500: dict[str, float]) -> list[SmartIns
             severity=InsightSeverity.WARNING,
             title="Portefeuille Beta-Heavy",
             message=(
-                f"Votre portefeuille est correle a {data.portfolio_beta:.0%} "
-                f"avec le S&P 500. Les actifs les plus exposes : {listed}. "
-                "Un choc macroeconomique (hausse des taux, recession) impactera "
-                "l'ensemble de vos positions simultanement."
+                f"Votre portefeuille est corrélé à {data.portfolio_beta:.0%} "
+                f"avec le S&P 500. Les actifs les plus exposés : {listed}. "
+                "Un choc macroéconomique (hausse des taux, récession) touchera "
+                "l'ensemble de vos positions simultanément."
             ),
             metric_name="portfolio_beta",
             current_value=data.portfolio_beta,
             target_value=0.50,
-            potential_improvement="Diversifier avec des actifs decorrelés (or, obligations, immobilier)",
+            potential_improvement="Diversifier avec des actifs décorrélés (or, obligations, immobilier)",
             actions=[
                 {
                     "type": "buy",
                     "symbol": "PAXG",
-                    "reason": "Or tokenise — decorrelation historique avec les marches actions",
+                    "reason": "Or tokenisé — décorrélation historique avec les marchés actions",
                 }
             ],
         )
@@ -58,12 +58,12 @@ def _hidden_tech(nasdaq: dict[str, float], top_holdings: list[dict[str, Any]]) -
         SmartInsight(
             category=InsightCategory.RISK,
             severity=InsightSeverity.WARNING,
-            title="Correlation cachee Tech/Crypto",
+            title="Corrélation cachée Tech/Crypto",
             message=(
-                f"Attention : {listed} sont correles a plus de 70% avec le Nasdaq. "
-                "Un choc sur les taux d'interet ou une rotation sectorielle "
-                "impactera ces positions et vos eventuelles expositions tech "
-                "simultanement."
+                f"Attention : {listed} sont corrélés à plus de 70% avec le Nasdaq. "
+                "Un choc sur les taux d'intérêt ou une rotation sectorielle "
+                "touchera ces positions et vos éventuelles expositions tech "
+                "simultanément."
             ),
             metric_name="nasdaq_correlation",
             current_value=max(corr for _, corr in exposed),
@@ -82,10 +82,10 @@ def _gold_hedge(gold: dict[str, float]) -> list[SmartInsight]:
             severity=InsightSeverity.INFO,
             title="Or : couverture naturelle active",
             message=(
-                f"L'or (PAXG/XAU) affiche une correlation moyenne de "
-                f"{average:.0%} avec vos positions, confirmant son role "
-                "de couverture. En regime baissier, cette decorrelation "
-                "stabilise la volatilite globale de votre portefeuille."
+                f"L'or (PAXG/XAU) affiche une corrélation moyenne de "
+                f"{average:.0%} avec vos positions, confirmant son rôle "
+                "de couverture. En régime baissier, cette décorrélation "
+                "stabilise la volatilité globale de votre portefeuille."
             ),
             metric_name="gold_avg_correlation",
             current_value=average,
@@ -103,18 +103,18 @@ def _vix_alert(data: CorrelationData, market_regime: MarketRegime | None) -> lis
         SmartInsight(
             category=InsightCategory.RISK,
             severity=InsightSeverity.CRITICAL,
-            title="Alerte VIX + Beta eleve",
+            title="Alerte VIX + bêta élevé",
             message=(
-                f"Le VIX est a {levels[0]:.0f} (stress eleve) et votre "
+                f"Le VIX est à {levels[0]:.0f} (stress élevé) et votre "
                 f"portefeuille est Beta-Heavy ({data.portfolio_beta:.0%} "
-                "correle au S&P500). Risque d'impact severe. "
-                "Envisagez de renforcer vos couvertures ou reduire "
-                "l'exposition aux actifs les plus correles."
+                "corrélé au S&P 500). Risque d'impact sévère. "
+                "Envisagez de renforcer vos couvertures ou de réduire "
+                "l'exposition aux actifs les plus corrélés."
             ),
             metric_name="vix",
             current_value=levels[0],
             actions=[
-                {"type": "hold", "symbol": "PORTFOLIO", "reason": "Reduire l'exposition beta en periode de stress"}
+                {"type": "hold", "symbol": "PORTFOLIO", "reason": "Réduire l'exposition bêta en période de stress"}
             ],
         )
     ]

@@ -1062,7 +1062,7 @@ export interface paths {
         };
         /**
          * Get Xirr
-         * @description TRI annualisé (XIRR) en %, dans la devise préférée de l'utilisateur.
+         * @description TRI annualisé (XIRR) en %, dans la devise préférée de l'utilisateur, du compte ou d'un portefeuille.
          */
         get: operations["get_xirr_api_v1_analytics_xirr_get"];
         put?: never;
@@ -1084,7 +1084,8 @@ export interface paths {
         put?: never;
         /**
          * Get Rebalance Orders
-         * @description Ordres de rééquilibrage vers une allocation cible, dont les poids doivent sommer à 100 % (± 1).
+         * @description Ordres de rééquilibrage du compte ou d'un portefeuille vers une allocation cible, dont les poids doivent
+         *     sommer à 100 % (± 1).
          */
         post: operations["get_rebalance_orders_api_v1_analytics_rebalance_post"];
         delete?: never;
@@ -1102,7 +1103,8 @@ export interface paths {
         };
         /**
          * Optimize Portfolio
-         * @description Optimisation de Markowitz : pondérations au Sharpe maximal ou à la volatilité minimale.
+         * @description Optimisation de Markowitz du compte ou d'un portefeuille : pondérations au Sharpe maximal ou à la
+         *     volatilité minimale.
          */
         get: operations["optimize_portfolio_api_v1_analytics_optimize_get"];
         put?: never;
@@ -9470,8 +9472,8 @@ export interface operations {
     get_correlation_matrix_api_v1_analytics_correlation_get: {
         parameters: {
             query?: {
-                portfolio_id?: string | null;
                 days?: number;
+                portfolio_id?: string | null;
             };
             header?: never;
             path?: never;
@@ -9502,8 +9504,8 @@ export interface operations {
     get_diversification_analysis_api_v1_analytics_diversification_get: {
         parameters: {
             query?: {
-                portfolio_id?: string | null;
                 days?: number;
+                portfolio_id?: string | null;
             };
             header?: never;
             path?: never;
@@ -9566,9 +9568,9 @@ export interface operations {
     get_stress_test_api_v1_analytics_stress_test_get: {
         parameters: {
             query?: {
-                portfolio_id?: string | null;
                 /** @description Comma-separated scenario IDs to filter */
                 scenario_ids?: string | null;
+                portfolio_id?: string | null;
             };
             header?: never;
             path?: never;
@@ -9633,13 +9635,13 @@ export interface operations {
             query?: {
                 horizon?: number;
                 simulations?: number;
-                portfolio_id?: string | null;
                 /** @description Annual withdrawal rate (%) — proportional mode */
                 annual_withdrawal_rate?: number;
                 /** @description Annual TER/expense ratio (%) */
                 ter_percentage?: number;
                 /** @description Fixed monthly withdrawal (€) — absolute mode, overrides rate */
                 monthly_withdrawal?: number;
+                portfolio_id?: string | null;
             };
             header?: never;
             path?: never;
@@ -9669,7 +9671,9 @@ export interface operations {
     };
     get_xirr_api_v1_analytics_xirr_get: {
         parameters: {
-            query?: never;
+            query?: {
+                portfolio_id?: string | null;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -9685,11 +9689,22 @@ export interface operations {
                     "application/json": components["schemas"]["XIRRResponse"];
                 };
             };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
         };
     };
     get_rebalance_orders_api_v1_analytics_rebalance_post: {
         parameters: {
-            query?: never;
+            query?: {
+                portfolio_id?: string | null;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -9727,6 +9742,7 @@ export interface operations {
             query?: {
                 objective?: string;
                 days?: number;
+                portfolio_id?: string | null;
             };
             header?: never;
             path?: never;

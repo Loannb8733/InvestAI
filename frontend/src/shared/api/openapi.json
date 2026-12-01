@@ -3399,22 +3399,6 @@
         ],
         "parameters": [
           {
-            "name": "portfolio_id",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Portfolio Id"
-            }
-          },
-          {
             "name": "days",
             "in": "query",
             "required": false,
@@ -3424,6 +3408,23 @@
               "minimum": 0,
               "default": 60,
               "title": "Days"
+            }
+          },
+          {
+            "name": "portfolio_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Portfolio Id"
             }
           }
         ],
@@ -3465,22 +3466,6 @@
         ],
         "parameters": [
           {
-            "name": "portfolio_id",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Portfolio Id"
-            }
-          },
-          {
             "name": "days",
             "in": "query",
             "required": false,
@@ -3490,6 +3475,23 @@
               "minimum": 0,
               "default": 60,
               "title": "Days"
+            }
+          },
+          {
+            "name": "portfolio_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Portfolio Id"
             }
           }
         ],
@@ -3548,7 +3550,8 @@
             "schema": {
               "anyOf": [
                 {
-                  "type": "string"
+                  "type": "string",
+                  "format": "uuid"
                 },
                 {
                   "type": "null"
@@ -3597,22 +3600,6 @@
         ],
         "parameters": [
           {
-            "name": "portfolio_id",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Portfolio Id"
-            }
-          },
-          {
             "name": "scenario_ids",
             "in": "query",
             "required": false,
@@ -3629,6 +3616,23 @@
               "title": "Scenario Ids"
             },
             "description": "Comma-separated scenario IDs to filter"
+          },
+          {
+            "name": "portfolio_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Portfolio Id"
+            }
           }
         ],
         "responses": {
@@ -3688,7 +3692,8 @@
             "schema": {
               "anyOf": [
                 {
-                  "type": "string"
+                  "type": "string",
+                  "format": "uuid"
                 },
                 {
                   "type": "null"
@@ -3761,22 +3766,6 @@
             }
           },
           {
-            "name": "portfolio_id",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Portfolio Id"
-            }
-          },
-          {
             "name": "annual_withdrawal_rate",
             "in": "query",
             "required": false,
@@ -3817,6 +3806,23 @@
               "title": "Monthly Withdrawal"
             },
             "description": "Fixed monthly withdrawal (€) — absolute mode, overrides rate"
+          },
+          {
+            "name": "portfolio_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Portfolio Id"
+            }
           }
         ],
         "responses": {
@@ -3849,8 +3855,32 @@
           "Analytics"
         ],
         "summary": "Get Xirr",
-        "description": "TRI annualisé (XIRR) en %, dans la devise préférée de l'utilisateur.",
+        "description": "TRI annualisé (XIRR) en %, dans la devise préférée de l'utilisateur, du compte ou d'un portefeuille.",
         "operationId": "get_xirr_api_v1_analytics_xirr_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "portfolio_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Portfolio Id"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -3861,13 +3891,18 @@
                 }
               }
             }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
           }
-        },
-        "security": [
-          {
-            "HTTPBearer": []
-          }
-        ]
+        }
       }
     },
     "/api/v1/analytics/rebalance": {
@@ -3876,21 +3911,45 @@
           "Analytics"
         ],
         "summary": "Get Rebalance Orders",
-        "description": "Ordres de rééquilibrage vers une allocation cible, dont les poids doivent sommer à 100 % (± 1).",
+        "description": "Ordres de rééquilibrage du compte ou d'un portefeuille vers une allocation cible, dont les poids doivent\nsommer à 100 % (± 1).",
         "operationId": "get_rebalance_orders_api_v1_analytics_rebalance_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "portfolio_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Portfolio Id"
+            }
+          }
+        ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
+                "type": "object",
                 "additionalProperties": {
                   "type": "number"
                 },
-                "type": "object",
                 "title": "Target Weights"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
           "200": {
@@ -3913,12 +3972,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "HTTPBearer": []
-          }
-        ]
+        }
       }
     },
     "/api/v1/analytics/optimize": {
@@ -3927,7 +3981,7 @@
           "Analytics"
         ],
         "summary": "Optimize Portfolio",
-        "description": "Optimisation de Markowitz : pondérations au Sharpe maximal ou à la volatilité minimale.",
+        "description": "Optimisation de Markowitz du compte ou d'un portefeuille : pondérations au Sharpe maximal ou à la\nvolatilité minimale.",
         "operationId": "optimize_portfolio_api_v1_analytics_optimize_get",
         "security": [
           {
@@ -3956,6 +4010,23 @@
               "minimum": 30,
               "default": 90,
               "title": "Days"
+            }
+          },
+          {
+            "name": "portfolio_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Portfolio Id"
             }
           }
         ],
