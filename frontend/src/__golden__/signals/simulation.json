@@ -1,0 +1,56 @@
+{
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/predictions/top-alpha"
+    },
+    {
+      "method": "GET",
+      "url": "/predictions/strategy-map"
+    },
+    {
+      "method": "GET",
+      "url": "/predictions/planned-orders"
+    },
+    {
+      "method": "GET",
+      "url": "/predictions/validate-signal",
+      "params": {
+        "symbol": "SOL",
+        "amount_eur": 250
+      }
+    }
+  ],
+  "toasts": [],
+  "dialog": [
+    "Simulation d'un achat hypothétique",
+    "— SOL",
+    "Effet d'un montant que vous fixez sur la probabilité de ruine à 90 jours (Monte Carlo) et sur la concentration.",
+    "Montant (€)",
+    "Simuler",
+    "Prob. de ruine actuelle",
+    "0",
+    "%",
+    "P(+):",
+    "8.5",
+    "%",
+    "Avec",
+    "250,00 €",
+    "0",
+    "%",
+    "P(+):",
+    "8.9",
+    "%",
+    "Probabilité de ruine",
+    "Stable",
+    "Poids de",
+    "AAPL",
+    "après l'achat simulé",
+    "6.5",
+    "% (",
+    "SÉCURISÉE",
+    ")",
+    "Simulation statistique sur l'historique de volatilité, sans valeur prédictive : information générale, pas un conseil en investissement.",
+    "Fermer"
+  ]
+}

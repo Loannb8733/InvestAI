@@ -1,0 +1,17 @@
+{
+  "disabled": true,
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/predictions/top-alpha"
+    },
+    {
+      "method": "GET",
+      "url": "/predictions/strategy-map"
+    },
+    {
+      "method": "GET",
+      "url": "/predictions/planned-orders"
+    }
+  ]
+}

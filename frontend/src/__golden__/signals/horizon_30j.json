@@ -1,0 +1,60 @@
+{
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/predictions/portfolio",
+      "params": {
+        "days": 30
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/predictions/backtest",
+      "params": {
+        "days": 30
+      }
+    }
+  ],
+  "text": [
+    "Analyse exploratoire",
+    "Ces projections sont basées sur des modèles statistiques appliqués aux prix historiques. Elles ne constituent pas des conseils d'investissement. Les marchés crypto sont hautement imprévisibles — aucun modèle ne peut prédire l'avenir de manière fiable.",
+    "Cycle & contexte",
+    "Cycle",
+    "6",
+    "Projections",
+    "Signaux Alpha",
+    "Alpha",
+    "Anomalies",
+    "Confiance :",
+    "Indicative",
+    "30j — Tendance",
+    "Prévision portefeuille",
+    "30",
+    "j",
+    "4.18",
+    "%",
+    "63 600,00 €",
+    "→",
+    "66 259,20 €",
+    "4",
+    "haussier",
+    "0",
+    "neutre",
+    "3",
+    "baissier",
+    "Projections par actif",
+    "Cliquez sur un actif pour voir la projection visuelle",
+    "Actif",
+    "Variation",
+    "Signal",
+    "Fiabilité",
+    "BTC",
+    "+",
+    "6.0",
+    "%",
+    "Haussier",
+    "Pas encore mesurée",
+    "ETH",
+    "+"
+  ]
+}
