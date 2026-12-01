@@ -96,7 +96,7 @@ class TestAnalyseDuRisque:
 
     def test_le_drawdown_declenche_a_quinze_puis_vingt_cinq_pour_cent(self):
         assert titres(risk_insights(0.0, 0.0, 0.18)) == ["Drawdown important"]
-        assert titres(risk_insights(0.0, 0.0, 0.30)) == ["Drawdown severe"]
+        assert titres(risk_insights(0.0, 0.0, 0.30)) == ["Drawdown sévère"]
 
     def test_les_trois_metriques_s_accumulent(self):
         # Un portefeuille en mauvaise posture reçoit les trois alertes, pas la
