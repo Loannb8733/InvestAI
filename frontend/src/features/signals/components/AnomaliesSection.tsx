@@ -3,11 +3,14 @@ import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
 import EmptyState from '@/components/ui/empty-state'
 import { formatCurrency } from '@/lib/utils'
+import { anomalyType } from '@/features/analytics/labels'
+import { percent } from '@/shared/lib/numberFormat'
 import { AlertTriangle, CheckCircle2, Flame } from 'lucide-react'
 import { useAnomaliesImpact } from '../queries'
 import type { AnomalyImpact } from '../types'
 
 const SEVERITY_BADGE: Record<string, string> = { high: 'border-loss text-loss', medium: 'border-warning text-warning' }
+const SEVERITY_LABEL: Record<string, string> = { high: 'Élevée', medium: 'Moyenne', low: 'Faible' }
 
 function AnomaliesSkeleton() {
   return (
@@ -34,10 +37,10 @@ function AnomalyItem({ anomaly }: { anomaly: AnomalyImpact }) {
         <div className="flex items-center gap-2">
           <span className="font-semibold">{anomaly.symbol}</span>
           <Badge variant="outline" className={SEVERITY_BADGE[anomaly.severity] ?? 'border-accent text-accent'}>
-            {anomaly.severity}
+            {SEVERITY_LABEL[anomaly.severity] ?? anomaly.severity}
           </Badge>
           <Badge variant="secondary" className="text-xs">
-            {anomaly.anomaly_type}
+            {anomalyType(anomaly.anomaly_type)}
           </Badge>
         </div>
         <div className="text-right">
@@ -45,7 +48,7 @@ function AnomalyItem({ anomaly }: { anomaly: AnomalyImpact }) {
             {impact >= 0 ? '+' : ''}{formatCurrency(impact)}
           </div>
           <div className="text-xs text-muted-foreground">
-            {change >= 0 ? '+' : ''}{change.toFixed(1)}%
+            {percent(change, 1, true)}
           </div>
         </div>
       </div>

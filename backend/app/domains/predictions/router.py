@@ -193,7 +193,7 @@ async def validate_signal(
 
     result = await validate_top_alpha(session, str(user.id), alpha_data, symbol, amount_eur)
     chat_id = _telegram_chat(user)
-    if chat_id:
+    if chat_id and result.get("found") is not False:
         background_tasks.add_task(send_signal_report, chat_id=chat_id, user_id=str(user.id), result=result)
     return result
 

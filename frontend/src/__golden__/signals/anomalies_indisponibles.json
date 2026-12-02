@@ -1,11 +1,5 @@
 {
-  "toasts": [
-    {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    }
-  ],
+  "toasts": [],
   "text": [
     "Analyse exploratoire",
     "Ces projections sont basées sur des modèles statistiques appliqués aux prix historiques. Elles ne constituent pas des conseils d'investissement. Les marchés crypto sont hautement imprévisibles — aucun modèle ne peut prédire l'avenir de manière fiable.",

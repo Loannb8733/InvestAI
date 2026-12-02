@@ -10,7 +10,7 @@ import { ResponsivePie } from '@nivo/pie'
 import { ResponsiveRadar } from '@nivo/radar'
 import { useNivoTheme } from '@/components/charts/nivo-theme'
 import { HelpCircle } from 'lucide-react'
-import { decimal } from '../format'
+import { decimal } from '@/shared/lib/numberFormat'
 import { assetClass } from '../labels'
 import type { AnalyticsData } from '../types'
 

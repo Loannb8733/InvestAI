@@ -36,6 +36,7 @@ GET_ROUTES = [
     ("top_alpha", "/api/v1/predictions/top-alpha"),
     ("validate_signal", "/api/v1/predictions/validate-signal"),
     ("validate_signal_eth_buy", "/api/v1/predictions/validate-signal?symbol=ETH&amount_eur=250"),
+    ("validate_signal_sol_buy", "/api/v1/predictions/validate-signal?symbol=sol&amount_eur=250"),
     ("validate_signal_negative_amount", "/api/v1/predictions/validate-signal?symbol=ETH&amount_eur=-5"),
     ("validate_signal_unknown_symbol", "/api/v1/predictions/validate-signal?symbol=XRP"),
     ("strategy_map", "/api/v1/predictions/strategy-map"),

@@ -109,7 +109,7 @@ export const CycleGauge = React.memo(({ position }: { position: number }) => {
           {phase.label}
         </text>
         <text x={cx} y={cy + 14} textAnchor="middle" fill="currentColor" fontSize="10" className="fill-muted-foreground">
-          Position: {clampedPos}
+          Position : {clampedPos}
         </text>
         <text x={cx} y="10" textAnchor="middle" fontSize="7" className="fill-muted-foreground">Creux</text>
         <text x="112" y={cy + 3} textAnchor="start" fontSize="7" className="fill-muted-foreground">Expansion</text>

@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Zap } from 'lucide-react'
 import { counted } from '@/lib/utils'
-import { percent } from '../format'
+import { percent } from '@/shared/lib/numberFormat'
 import type { MonteCarloData } from '../types'
 
 interface MonteCarloCardProps {

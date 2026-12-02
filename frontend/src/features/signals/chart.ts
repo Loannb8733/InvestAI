@@ -1,11 +1,27 @@
 import { formatCurrency } from '@/lib/utils'
-import type { AssetPrediction, ChartPoint } from './types'
+import type { AssetPrediction, ChartPoint, TrackRecord } from './types'
 
 function dateLabel(value: string) {
   return new Date(value).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
 }
 
-export function chartPoints(prediction: AssetPrediction | undefined, showReality: boolean): ChartPoint[] {
+function realityPoints(records: TrackRecord['records']): ChartPoint[] {
+  return records
+    .filter((r): r is typeof r & { target_date: string; actual_price: number } => r.target_date != null && r.actual_price != null)
+    .sort((a, b) => a.target_date.localeCompare(b.target_date))
+    .map((r) => ({
+      date: dateLabel(r.target_date),
+      actual: r.actual_price,
+      predicted_past: r.predicted_price ?? undefined,
+      isToday: false,
+    }))
+}
+
+export function chartPoints(
+  prediction: AssetPrediction | undefined,
+  showReality: boolean,
+  records: TrackRecord['records'] = []
+): ChartPoint[] {
   if (!prediction?.predictions) return []
   const today: ChartPoint = {
     date: 'Auj.',
@@ -22,7 +38,7 @@ export function chartPoints(prediction: AssetPrediction | undefined, showReality
     confidence_high: p.confidence_high,
     isToday: false,
   }))
-  return [today, ...future]
+  return [...(showReality ? realityPoints(records) : []), today, ...future]
 }
 
 export function showsSupportResistance(prediction: AssetPrediction | undefined, points: ChartPoint[]) {

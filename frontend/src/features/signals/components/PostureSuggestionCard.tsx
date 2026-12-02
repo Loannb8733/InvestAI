@@ -1,5 +1,6 @@
 import { Badge } from '@/components/ui/badge'
 import { Lightbulb } from 'lucide-react'
+import { percent } from '@/shared/lib/numberFormat'
 import type { MarketCycle } from '../types'
 
 interface Posture {
@@ -62,7 +63,7 @@ export default function PostureSuggestionCard({ marketCycle }: { marketCycle: Ma
           </span>
           {posture.title}
           <Badge variant="secondary" className="text-xs">
-            Confiance {(confidence * 100).toFixed(0)} %
+            Confiance {percent(confidence * 100, 0)}
           </Badge>
         </p>
         <p className="text-xs text-muted-foreground mt-1">

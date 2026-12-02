@@ -4,13 +4,14 @@ import { formatCurrency } from '@/lib/utils'
 import { formatPrice } from '../chart'
 import type { AssetPrediction, ChartPoint } from '../types'
 
-type SeriesKey = 'price' | 'actual' | 'confidence_high' | 'confidence_low'
+type SeriesKey = 'price' | 'actual' | 'predicted_past' | 'confidence_high' | 'confidence_low'
 
 const SERIES_LABELS: Record<string, string> = {
   confidence_high: 'Borne haute',
   confidence_low: 'Borne basse',
   price: 'Prix prédit',
   actual: 'Prix réel',
+  predicted_past: 'Prédiction passée',
 }
 
 interface ProjectionChartProps {
@@ -40,6 +41,7 @@ export default function ProjectionChart({ prediction, points, showSupportResista
   const cBand = color('--chart-5')
   const cPrice = color('--chart-5')
   const cActual = color('--chart-3')
+  const cPast = color('--muted-foreground')
   const cSupport = color('--chart-4')
   const cResistance = color('--chart-3')
   const { yMin, yMax } = yBounds(points)
@@ -50,7 +52,7 @@ export default function ProjectionChart({ prediction, points, showSupportResista
     seriesFor('confidence_high'),
     seriesFor('confidence_low'),
     seriesFor('price'),
-    ...(showReality ? [seriesFor('actual')] : []),
+    ...(showReality ? [seriesFor('actual'), seriesFor('predicted_past')] : []),
   ]
 
   const BandLayer = ({ xScale, yScale }: CommonCustomLayerProps<LineSeries>) => {
@@ -66,13 +68,14 @@ export default function ProjectionChart({ prediction, points, showSupportResista
   const LinesLayer = ({ xScale, yScale }: CommonCustomLayerProps<LineSeries>) => {
     const sx = xScale as (v: string) => number
     const sy = yScale as (v: number) => number
-    const path = (key: 'price' | 'actual') =>
+    const path = (key: 'price' | 'actual' | 'predicted_past') =>
       valued(key).map((d, i) => `${i === 0 ? 'M' : 'L'}${sx(d.date)},${sy(d[key] as number)}`).join(' ')
     return (
       <>
         <path d={path('price')} fill="none" stroke={cPrice} strokeWidth={2} strokeDasharray="6 3" />
         {showReality && (
           <>
+            <path d={path('predicted_past')} fill="none" stroke={cPast} strokeWidth={1.5} strokeDasharray="4 3" />
             <path d={path('actual')} fill="none" stroke={cActual} strokeWidth={2.5} />
             {valued('actual').map((d) => (
               <circle key={d.date} cx={sx(d.date)} cy={sy(d.actual as number)} r={3} fill={cActual} />

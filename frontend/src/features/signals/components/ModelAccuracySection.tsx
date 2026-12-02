@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
 import { ChevronDown, Gauge, Loader2 } from 'lucide-react'
+import { percent } from '@/shared/lib/numberFormat'
 import type { AccuracyReport, AssetAccuracyRow } from '../types'
 
 const MIN_SAMPLES = 10
@@ -21,9 +22,9 @@ function honestSummary(direction: number | null, nVerified: number): string {
     return "Les prédictions directionnelles de ce portefeuille sont proches du hasard — à utiliser comme contexte, pas comme signal."
   }
   if (direction >= 60) {
-    return `Le modèle a correctement anticipé la direction dans ${direction.toFixed(0)} % des cas sur l'historique vérifié — un résultat encourageant, à interpréter avec mesure : l'historique passé ne préjuge pas des performances futures.`
+    return `Le modèle a correctement anticipé la direction dans ${percent(direction, 0)} des cas sur l'historique vérifié — un résultat encourageant, à interpréter avec mesure : l'historique passé ne préjuge pas des performances futures.`
   }
-  return `Avec ${direction.toFixed(0)} % de directions correctes, le modèle fait légèrement mieux que le hasard — prudence dans l'interprétation.`
+  return `Avec ${percent(direction, 0)} de directions correctes, le modèle fait légèrement mieux que le hasard — prudence dans l'interprétation.`
 }
 
 function AccuracyRow({ row }: { row: AssetAccuracyRow }) {
@@ -39,10 +40,10 @@ function AccuracyRow({ row }: { row: AssetAccuracyRow }) {
         )}
       </td>
       <td className={`py-2 px-2 text-right tabular-nums font-medium ${insufficient ? 'text-muted-foreground' : directionColor(row.hitRate)}`}>
-        {row.hitRate != null ? `${row.hitRate.toFixed(0)} %` : '—'}
+        {percent(row.hitRate, 0)}
       </td>
       <td className="py-2 px-2 text-right tabular-nums">
-        {row.mape != null ? `${row.mape.toFixed(1)} %` : '—'}
+        {percent(row.mape, 1)}
       </td>
       <td className="py-2 px-2 text-right tabular-nums">
         {row.skillScore != null ? row.skillScore.toFixed(0) : '—'}
@@ -62,13 +63,13 @@ function AccuracyDetail({ report }: { report: AccuracyReport }) {
           <span>
             MAPE global :{' '}
             <span className="font-medium">
-              {report.overallMape != null ? `${report.overallMape.toFixed(1)} %` : '—'}
+              {percent(report.overallMape, 1)}
             </span>
           </span>
           <span>
             Direction correcte :{' '}
             <span className={`font-medium ${directionColor(report.overallDirection)}`}>
-              {report.overallDirection != null ? `${report.overallDirection.toFixed(0)} %` : '—'}
+              {percent(report.overallDirection, 0)}
             </span>
           </span>
           <span>

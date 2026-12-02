@@ -4,7 +4,7 @@ import { Globe } from 'lucide-react'
 import { useMarketEvents } from '../queries'
 
 export default function MarketEventsCard() {
-  const { data: events } = useMarketEvents()
+  const { data: events, isError } = useMarketEvents()
 
   return (
     <Card elevation="raised">
@@ -16,7 +16,11 @@ export default function MarketEventsCard() {
         <CardDescription>Échéances crypto, macro et fiscales susceptibles d'influencer le marché</CardDescription>
       </CardHeader>
       <CardContent>
-        {events && events.length > 0 ? (
+        {isError ? (
+          <p className="text-sm text-muted-foreground text-center py-6">
+            Impossible de charger les événements de marché
+          </p>
+        ) : events && events.length > 0 ? (
           <div className="relative">
             <div className="absolute left-4 top-0 bottom-0 w-0.5 bg-muted" />
             <div className="space-y-4">

@@ -1,6 +1,5 @@
 import type { InternalAxiosRequestConfig } from 'axios'
 import { ok, type Handler } from './fakeServer'
-import ANOMALIES from './signals/anomalies.json'
 import ANOMALIES_IMPACT from './signals/anomaliesImpact.json'
 import BACKTEST from './signals/backtest.json'
 import BACKTEST_30 from './signals/backtest30.json'
@@ -31,7 +30,6 @@ export function signalsRoutes(): Record<string, Handler> {
   return {
     'GET /predictions/portfolio': byHorizon(PORTFOLIO, PORTFOLIO_30),
     'GET /predictions/backtest': byHorizon(BACKTEST, BACKTEST_30),
-    'GET /predictions/anomalies': ok(ANOMALIES),
     'GET /predictions/sentiment': ok(SENTIMENT),
     'GET /predictions/market-cycle': ok(MARKET_CYCLE),
     'GET /predictions/events': ok(EVENTS),

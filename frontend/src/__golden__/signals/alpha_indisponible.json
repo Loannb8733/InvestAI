@@ -1,26 +1,5 @@
 {
-  "toasts": [
-    {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    },
-    {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    },
-    {
-      "variant": "destructive",
-      "title": "Erreur de chargement",
-      "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
-    },
-    {
-      "variant": "destructive",
-      "title": "Erreur de chargement",
-      "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
-    }
-  ],
+  "toasts": [],
   "text": [
     "Analyse exploratoire",
     "Ces projections sont basées sur des modèles statistiques appliqués aux prix historiques. Elles ne constituent pas des conseils d'investissement. Les marchés crypto sont hautement imprévisibles — aucun modèle ne peut prédire l'avenir de manière fiable.",
@@ -31,7 +10,9 @@
     "Signaux Alpha",
     "Alpha",
     "Anomalies",
-    "Aucun actif risqué détecté",
-    "L'analyse Alpha nécessite des positions en cryptomonnaies, actions ou ETF. Les stablecoins et le cash sont exclus."
+    "Impossible de charger les signaux alpha",
+    "Le serveur n'a pas répondu. Réessayez dans un instant.",
+    "Réessayer",
+    "Impossible de charger la lecture Alpha × Cycle"
   ]
 }

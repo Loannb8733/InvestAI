@@ -2,6 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Badge } from '@/components/ui/badge'
 import { Brain, Layers, Target } from 'lucide-react'
 import { BAR_COLOR, REGIME_BADGE, REGIME_LABEL, TEXT_COLOR, sortedProbabilities } from '../regimes'
+import { percent } from '@/shared/lib/numberFormat'
 import type { MarketCycle } from '../types'
 
 const SIGNAL_BOX: Record<string, string> = {
@@ -35,8 +36,8 @@ export function MarketIndicatorsCard({ signals }: { signals: MarketCycle['market
                 <div className="flex-1 h-1.5 rounded-full bg-muted overflow-hidden">
                   <div className={`h-full rounded-full ${BAR_COLOR[sig.signal] || 'bg-gray-400'}`} style={{ width: `${(sig.strength * 100).toFixed(0)}%` }} />
                 </div>
-                <span className="text-[10px] text-muted-foreground w-8 text-right">
-                  {(sig.strength * 100).toFixed(0)}%
+                <span className="text-[10px] text-muted-foreground w-10 text-right">
+                  {percent(sig.strength * 100, 0)}
                 </span>
               </div>
               <p className="text-[10px] text-muted-foreground leading-tight">{sig.description}</p>
@@ -85,7 +86,7 @@ export function AssetRegimesCard({ assets }: { assets: MarketCycle['per_asset'] 
                     </Badge>
                   </td>
                   <td className="py-2 px-3 text-center text-xs">
-                    {(asset.confidence * 100).toFixed(0)}%
+                    {percent(asset.confidence * 100, 0)}
                   </td>
                   <td className="py-2 px-3">
                     <div className="flex h-2 rounded-full overflow-hidden bg-muted w-32">
@@ -94,7 +95,7 @@ export function AssetRegimesCard({ assets }: { assets: MarketCycle['per_asset'] 
                           key={phase}
                           className={BAR_COLOR[phase] || 'bg-gray-400'}
                           style={{ width: `${(prob * 100).toFixed(0)}%` }}
-                          title={`${phase}: ${(prob * 100).toFixed(0)}%`}
+                          title={`${REGIME_LABEL[phase] || phase} : ${percent(prob * 100, 0)}`}
                         />
                       ))}
                     </div>

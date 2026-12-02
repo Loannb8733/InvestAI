@@ -9,6 +9,7 @@ import {
 import { formatCurrency } from '@/lib/utils'
 import { AlertTriangle, ArrowDown, ArrowUp, Target } from 'lucide-react'
 import { REGIME_LABEL } from '../regimes'
+import { decimal, percent } from '@/shared/lib/numberFormat'
 import type { TopBottomEstimates } from '../types'
 
 type Estimate = TopBottomEstimates['per_asset'][number]
@@ -47,8 +48,8 @@ function TargetCell({ point, tone, sign }: { point: TurningPoint; tone: 'accent'
       <div className="flex flex-col items-center gap-0.5">
         <span className={`text-sm font-bold ${text} tabular-nums`}>{formatCurrency(point.estimated_price)}</span>
         <div className="flex items-center gap-2">
-          <span className="text-[10px] text-muted-foreground">{shortDate(point.estimated_date)} (~{point.estimated_days}j)</span>
-          <span className={`text-[10px] font-medium ${text}`}>{sign}{point.distance_pct.toFixed(1)}%</span>
+          <span className="text-[10px] text-muted-foreground">{shortDate(point.estimated_date)} (~{point.estimated_days} j)</span>
+          <span className={`text-[10px] font-medium ${text}`}>{percent(sign === '-' ? -point.distance_pct : point.distance_pct, 1, true)}</span>
         </div>
         <div className="w-20 h-1 rounded-full bg-muted overflow-hidden mt-0.5">
           <div className={`h-full rounded-full ${bg}`} style={{ width: `${Math.min(100, point.distance_pct * 3)}%` }} />
@@ -71,13 +72,13 @@ function ConfidenceCell({ estimate }: { estimate: Estimate }) {
                 <div className={`h-full rounded-full ${tone.bg}`} style={{ width: `${(confidence * 100).toFixed(0)}%` }} />
               </div>
               <span className={`text-[10px] font-medium ${tone.text}`}>
-                {(confidence * 100).toFixed(0)}%
+                {percent(confidence * 100, 0)}
               </span>
             </div>
           </TooltipTrigger>
           <TooltipContent className="max-w-xs">
             <p className="text-xs">
-              Confiance basée sur : clarté du régime, significativité du theta OU ({estimate.ou_parameters.theta.toFixed(3)}), et quantité de données historiques
+              Confiance basée sur : clarté du régime, significativité du theta OU ({decimal(estimate.ou_parameters.theta, 3)}), et quantité de données historiques
             </p>
           </TooltipContent>
         </Tooltip>

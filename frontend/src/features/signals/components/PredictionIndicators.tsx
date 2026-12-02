@@ -5,6 +5,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip'
+import { percent as asPercent } from '@/shared/lib/numberFormat'
 
 interface ReliabilityScoreProps {
   reliabilityScore: number | null | undefined
@@ -60,11 +61,11 @@ export const ReliabilityScore = React.memo(({
         <TooltipContent className="max-w-xs">
           <p className="text-xs font-medium mb-1">{confidenceLabel(modelConfidence)}</p>
           <p className="text-xs">
-            Direction juste : {hitRate.toFixed(0)}% sur {hitRateN} prévisions passées vérifiées
+            Direction juste : {asPercent(hitRate, 0)} sur {hitRateN} prévisions passées vérifiées
             {hitRateSignificant ? ' (significatif)' : ' (non significatif)'}
           </p>
           <p className="text-xs text-muted-foreground mt-1">
-            Mesuré contre le cours réel à la date cible. Skill du backtest interne : {skillScore.toFixed(0)}%.
+            Mesuré contre le cours réel à la date cible. Skill du backtest interne : {asPercent(skillScore, 0)}.
           </p>
         </TooltipContent>
       </Tooltip>
@@ -91,7 +92,7 @@ export const VariationBar = React.memo(({ percent }: { percent: number }) => {
         <div className="absolute left-1/2 top-0 w-px h-full bg-muted-foreground/30" />
       </div>
       <span className={`text-sm font-bold tabular-nums ${isPositive ? 'text-gain' : 'text-loss'}`}>
-        {isPositive ? '+' : ''}{percent.toFixed(1)}%
+        {asPercent(percent, 1, true)}
       </span>
     </div>
   )

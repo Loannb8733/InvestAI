@@ -12,14 +12,12 @@ MC_HORIZON_DAYS = 90
 MC_SIMULATIONS = 2000
 
 
-def _target(alpha_data: dict[str, Any], symbol: str | None) -> dict[str, Any]:
-    top: dict[str, Any] = alpha_data["top_alpha"]
-    if symbol:
-        all_scores = alpha_data.get("all_scores", [])
-        matched = next((s for s in all_scores if s["symbol"] == symbol), None)
-        if matched:
-            top = matched
-    return top
+def _target(alpha_data: dict[str, Any], symbol: str | None) -> dict[str, Any] | None:
+    if not symbol:
+        top: dict[str, Any] = alpha_data["top_alpha"]
+        return top
+    wanted = symbol.upper()
+    return next((s for s in alpha_data.get("all_scores", []) if s["symbol"].upper() == wanted), None)
 
 
 def _strategy_row(strategy_data: dict[str, Any], symbol: str) -> tuple[str, str]:
@@ -85,6 +83,11 @@ async def validate_top_alpha(
     avant et après, poids post-achat et concentration. Aucun montant n'est proposé et aucun achat n'est validé ni
     recommandé ; sans montant, seul l'état actuel est simulé."""
     top = _target(alpha_data, symbol)
+    if top is None:
+        return {
+            "found": False,
+            "reason": f"Aucun score alpha pour {symbol} : la simulation porte sur les actifs classés.",
+        }
     symbol = top["symbol"]
     total_value = alpha_data.get("total_portfolio_value", 0)
     concentration_risk = alpha_data.get("concentration_risk", False)

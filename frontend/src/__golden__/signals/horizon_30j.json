@@ -31,8 +31,7 @@
     "Prévision portefeuille",
     "30",
     "j",
-    "4.18",
-    "%",
+    "4,18 %",
     "63 600,00 €",
     "→",
     "66 259,20 €",
@@ -49,12 +48,13 @@
     "Signal",
     "Fiabilité",
     "BTC",
-    "+",
-    "6.0",
-    "%",
+    "+6,0 %",
     "Haussier",
     "Pas encore mesurée",
     "ETH",
-    "+"
+    "+28,2 %",
+    "Haussier",
+    "Pas encore mesurée",
+    "SOL"
   ]
 }

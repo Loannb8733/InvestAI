@@ -1,6 +1,6 @@
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
 import { formatCurrency } from '@/lib/utils'
-import { percent } from '../format'
+import { percent } from '@/shared/lib/numberFormat'
 import type { RebalanceResponse } from '../types'
 
 export default function RebalanceOrders({ result }: { result: RebalanceResponse }) {

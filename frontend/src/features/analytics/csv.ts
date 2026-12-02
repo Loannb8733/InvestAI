@@ -1,4 +1,4 @@
-import { csvNumber } from './format'
+import { csvNumber } from '@/shared/lib/numberFormat'
 import { assetClass } from './labels'
 import type { AnalyticsData } from './types'
 

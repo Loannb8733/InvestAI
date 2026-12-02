@@ -5,6 +5,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip'
+import { percent } from '@/shared/lib/numberFormat'
 import type { ModelAccuracy } from '../types'
 
 const LEVEL_LABEL = { high: 'Haute', medium: 'Modérée', low: 'Indicative' }
@@ -26,8 +27,8 @@ export default function ConfidenceBadge({ accuracy }: { accuracy: ModelAccuracy 
             <>
               <p className="text-xs font-medium">Précision historique du modèle</p>
               <p className="text-xs mt-1">
-                Direction correcte : {accuracy.hitRate.toFixed(0)} %
-                {accuracy.mape != null && <> · MAPE : {accuracy.mape.toFixed(1)} %</>}
+                Direction correcte : {percent(accuracy.hitRate, 0)}
+                {accuracy.mape != null && <> · MAPE : {percent(accuracy.mape, 1)}</>}
                 {accuracy.source === 'predictions' && <> (moyenne par actif)</>}
               </p>
               {accuracy.level === 'low' && (

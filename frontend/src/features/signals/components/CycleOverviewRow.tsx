@@ -2,6 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Activity, BarChart3, Repeat } from 'lucide-react'
 import { REGIME_BADGE, REGIME_LABEL } from '../regimes'
+import { percent } from '@/shared/lib/numberFormat'
 import type { MarketCycle } from '../types'
 import { CycleGauge } from './Gauges'
 import ProbabilityBars from './ProbabilityBars'
@@ -34,12 +35,12 @@ export default function CycleOverviewRow({ marketCycle }: { marketCycle: MarketC
           <div className="flex justify-center gap-3 mt-2">
             {marketCycle.fear_greed != null && (
               <span className="text-xs text-muted-foreground">
-                Fear & Greed: <span className="font-medium">{marketCycle.fear_greed}</span>
+                Fear & Greed : <span className="font-medium">{marketCycle.fear_greed}</span>
               </span>
             )}
             {marketCycle.btc_dominance != null && (
               <span className="text-xs text-muted-foreground">
-                BTC Dom: <span className="font-medium">{marketCycle.btc_dominance}%</span>
+                Dominance BTC : <span className="font-medium">{percent(marketCycle.btc_dominance, 1)}</span>
               </span>
             )}
           </div>
@@ -59,7 +60,7 @@ export default function CycleOverviewRow({ marketCycle }: { marketCycle: MarketC
               <div className="flex items-center gap-2">
                 <RegimeBadge regime={marketCycle.market_regime.dominant_regime} />
                 <span className="text-xs text-muted-foreground">
-                  Confiance: {(marketCycle.market_regime.confidence * 100).toFixed(0)}%
+                  Confiance : {percent(marketCycle.market_regime.confidence * 100, 0)}
                 </span>
               </div>
               <ProbabilityBars probabilities={marketCycle.market_regime.probabilities} />

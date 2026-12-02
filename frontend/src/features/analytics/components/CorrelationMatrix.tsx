@@ -7,7 +7,7 @@ import {
 } from '@/components/ui/tooltip'
 import { HelpCircle } from 'lucide-react'
 import { type DisplayThresholds, DEFAULT_DISPLAY_THRESHOLDS } from '@/types'
-import { decimal } from '../format'
+import { decimal } from '@/shared/lib/numberFormat'
 import type { Correlation } from '../types'
 
 interface CorrelationMatrixProps {
