@@ -1,0 +1,17 @@
+{
+  "calls": [
+    {
+      "method": "DELETE",
+      "url": "/strategies/id4"
+    },
+    {
+      "method": "GET",
+      "url": "/strategies"
+    }
+  ],
+  "toasts": [
+    {
+      "title": "Stratégie supprimée"
+    }
+  ]
+}

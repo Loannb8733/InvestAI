@@ -1,0 +1,20 @@
+{
+  "calls": [
+    {
+      "method": "PATCH",
+      "url": "/predictions/planned-orders/po0",
+      "body": {
+        "status": "cancelled"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/predictions/planned-orders"
+    }
+  ],
+  "toasts": [
+    {
+      "title": "Ordre annulé"
+    }
+  ]
+}

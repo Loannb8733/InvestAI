@@ -1,0 +1,69 @@
+{
+  "calls": [
+    {
+      "method": "POST",
+      "url": "/strategies/simulate",
+      "body": {
+        "params": {
+          "template": "dca",
+          "assets": [
+            {
+              "symbol": "XRP",
+              "weight_pct": 100
+            }
+          ],
+          "amount_per_period": 50,
+          "frequency": "monthly",
+          "periods": 2,
+          "start_date": "2026-11-01"
+        },
+        "backtest_start": "2026-01-15"
+      }
+    }
+  ],
+  "toasts": [],
+  "dialog": [
+    "Simulateur de stratégies",
+    "Modèle",
+    "Achat périodique (DCA)",
+    "Un budget fixe à chaque échéance, réparti entre les actifs que vous choisissez.",
+    "Budget par échéance (€)",
+    "Actif 1",
+    "Part (%) 1",
+    "Ajouter un actif",
+    "Fréquence",
+    "Chaque mois",
+    "Nombre d’échéances",
+    "Première échéance",
+    "Simuler sur l’historique depuis (facultatif)",
+    "Prise de profits par paliers sur 0,2 XYZ : 25 % à 60 000,00 €, 50 % à 90 000,00 € (75 % de la quantité au total).",
+    "Échéance",
+    "Opération",
+    "Actif",
+    "Montant",
+    "Détail",
+    "Cours ≥ 60 000,00 €",
+    "Vente",
+    "XYZ",
+    "3 000,00 €",
+    "Palier 1 : si le cours atteint 60 000,00 €, vendre 25 % de la quantité indiquée, soit 0,05 XYZ (≈ 3 000,00 €)",
+    "Cours ≥ 90 000,00 €",
+    "Vente",
+    "XYZ",
+    "9 000,00 €",
+    "Palier 2 : si le cours atteint 90 000,00 €, vendre 50 % de la quantité indiquée, soit 0,1 XYZ (≈ 9 000,00 €)",
+    "Total des achats prévus :",
+    "0,00 €",
+    "· ventes :",
+    "12 000,00 €",
+    "Simulation sur l’historique",
+    "Simulation passée indisponible :",
+    "Pas d'historique de prix enregistré pour XYZ",
+    "Simulation calculée uniquement à partir des paramètres que vous avez saisis. Ce n'est pas un conseil en investissement ni une recommandation personnalisée : InvestAI ne choisit ni les actifs, ni les montants, ni le moment d'agir. Les performances passées ne préjugent pas des performances futures.",
+    "Nom de la stratégie",
+    "Annuler",
+    "Calculer l’aperçu",
+    "Enregistrer la stratégie",
+    "Fermer"
+  ]
+}

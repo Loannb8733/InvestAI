@@ -1,0 +1,20 @@
+{
+  "calls": [
+    {
+      "method": "PATCH",
+      "url": "/predictions/planned-orders/po1",
+      "body": {
+        "status": "executed"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/predictions/planned-orders"
+    }
+  ],
+  "toasts": [
+    {
+      "title": "Ordre marqué comme exécuté"
+    }
+  ]
+}

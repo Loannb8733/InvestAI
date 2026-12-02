@@ -1,0 +1,20 @@
+{
+  "calls": [
+    {
+      "method": "PATCH",
+      "url": "/strategies/actions/id17",
+      "body": {
+        "amount": 55
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/strategies"
+    }
+  ],
+  "toasts": [
+    {
+      "title": "Montant mis à jour"
+    }
+  ]
+}

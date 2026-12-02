@@ -1,0 +1,91 @@
+{
+  "calls": [
+    {
+      "method": "POST",
+      "url": "/strategies/simulate",
+      "body": {
+        "params": {
+          "template": "profit_taking",
+          "symbol": "BTC",
+          "quantity": 0.2,
+          "tiers": [
+            {
+              "price": 60000,
+              "sell_pct": 25
+            },
+            {
+              "price": 80000,
+              "sell_pct": 50
+            }
+          ]
+        },
+        "backtest_start": null
+      }
+    }
+  ],
+  "toasts": [],
+  "dialog": [
+    "Simulateur de stratégies",
+    "Modèle",
+    "Prise de profits par paliers",
+    "Vendre une part de la quantité que vous indiquez à chaque seuil de prix que vous fixez.",
+    "Actif",
+    "Quantité concernée",
+    "Prix de déclenchement (€) 1",
+    "Part à vendre (%) 1",
+    "Prix de déclenchement (€) 2",
+    "Part à vendre (%) 2",
+    "Ajouter un palier",
+    "Simuler sur l’historique depuis (facultatif)",
+    "Prise de profits par paliers sur 0,2 BTC : 25 % à 60 000,00 €, 50 % à 90 000,00 € (75 % de la quantité au total).",
+    "Échéance",
+    "Opération",
+    "Actif",
+    "Montant",
+    "Détail",
+    "Cours ≥ 60 000,00 €",
+    "Vente",
+    "BTC",
+    "3 000,00 €",
+    "Palier 1 : si le cours atteint 60 000,00 €, vendre 25 % de la quantité indiquée, soit 0,05 BTC (≈ 3 000,00 €)",
+    "Cours ≥ 90 000,00 €",
+    "Vente",
+    "BTC",
+    "9 000,00 €",
+    "Palier 2 : si le cours atteint 90 000,00 €, vendre 50 % de la quantité indiquée, soit 0,1 BTC (≈ 9 000,00 €)",
+    "Total des achats prévus :",
+    "0,00 €",
+    "· ventes :",
+    "12 000,00 €",
+    "Simulation sur l’historique",
+    "Si cette règle avait été appliquée du",
+    "1 oct. 2025",
+    "au",
+    "17 oct. 2026",
+    "(",
+    "1",
+    "sur",
+    "2",
+    "échéances) :",
+    "Valeur de départ",
+    "9 039,14 €",
+    "Ventes",
+    "3 002,39 €",
+    "Valeur finale",
+    "8 623,14 €",
+    "Résultat",
+    "2 586,40 €",
+    "(28.61 %)",
+    "Référence «",
+    "Conserver toute la quantité",
+    "» :",
+    "11 497,52 €",
+    "Simulation passée : ce que la règle aurait donné sur l'historique de prix enregistré, aux clôtures journalières, sans frais ni fiscalité. Elle n'a aucune valeur prédictive.",
+    "Simulation calculée uniquement à partir des paramètres que vous avez saisis. Ce n'est pas un conseil en investissement ni une recommandation personnalisée : InvestAI ne choisit ni les actifs, ni les montants, ni le moment d'agir. Les performances passées ne préjugent pas des performances futures.",
+    "Nom de la stratégie",
+    "Annuler",
+    "Calculer l’aperçu",
+    "Enregistrer la stratégie",
+    "Fermer"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "disabled": true,
+  "dialog": [
+    "Stratégie libre",
+    "Nom de la stratégie",
+    "Description / Règles",
+    "Actions prévues",
+    "Ajouter",
+    "Action",
+    "1",
+    "Type",
+    "DCA",
+    "Symbole",
+    "Montant",
+    "Devise",
+    "EUR",
+    "Raison / Note",
+    "Annuler",
+    "Créer la stratégie",
+    "Fermer"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "calls": [
+    {
+      "method": "POST",
+      "url": "/strategies",
+      "body": {
+        "name": "Renfort mensuel",
+        "description": "Renforcer BTC chaque mois",
+        "actions": [
+          {
+            "action": "DCA",
+            "symbol": "BTC",
+            "amount": 100,
+            "currency": "EUR",
+            "reason": "Accumuler"
+          },
+          {
+            "action": "HOLD",
+            "currency": "EUR"
+          }
+        ]
+      }
+    }
+  ],
+  "toasts": [
+    {
+      "title": "Stratégie créée"
+    }
+  ],
+  "open": false
+}

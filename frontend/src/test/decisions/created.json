@@ -1,0 +1,45 @@
+{
+  "actions": [
+    {
+      "action": "BUY",
+      "amount": 100.0,
+      "created_at": "2026-10-17T12:00:00Z",
+      "currency": "EUR",
+      "executed_at": null,
+      "id": "id0",
+      "reason": "DCA",
+      "scheduled_at": null,
+      "status": "PENDING",
+      "strategy_id": "id1",
+      "symbol": "BTC"
+    },
+    {
+      "action": "SELL",
+      "amount": 0.5,
+      "created_at": "2026-10-17T12:00:00Z",
+      "currency": "EUR",
+      "executed_at": null,
+      "id": "id2",
+      "reason": null,
+      "scheduled_at": null,
+      "status": "PENDING",
+      "strategy_id": "id1",
+      "symbol": "ETH"
+    }
+  ],
+  "ai_reasoning": null,
+  "confidence": null,
+  "created_at": "2026-10-17T12:00:00Z",
+  "description": "Achat mensuel",
+  "id": "id1",
+  "market_regime": null,
+  "name": "Renfort BTC",
+  "params": {
+    "frequency": "monthly"
+  },
+  "rule_summary": null,
+  "source": "USER",
+  "status": "ACTIVE",
+  "updated_at": "2026-10-17T12:00:00Z",
+  "user_id": "id3"
+}

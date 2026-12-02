@@ -1,0 +1,28 @@
+{
+  "calls": [
+    {
+      "method": "POST",
+      "url": "/strategies/from-template",
+      "body": {
+        "name": "VCA SOL",
+        "params": {
+          "template": "vca",
+          "symbol": "SOL",
+          "target_increment": 40,
+          "max_per_period": null,
+          "allow_sell": false,
+          "frequency": "monthly",
+          "periods": 4,
+          "start_date": "2026-11-01"
+        }
+      }
+    }
+  ],
+  "toasts": [
+    {
+      "title": "Stratégie programmée",
+      "description": "Son échéancier apparaît dans vos stratégies actives."
+    }
+  ],
+  "open": false
+}
