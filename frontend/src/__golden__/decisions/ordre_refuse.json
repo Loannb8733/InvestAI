@@ -1,0 +1,23 @@
+{
+  "calls": [
+    {
+      "method": "PATCH",
+      "url": "/predictions/planned-orders/po1",
+      "body": {
+        "status": "executed"
+      }
+    }
+  ],
+  "toasts": [
+    {
+      "title": "Erreur serveur",
+      "description": "boom",
+      "variant": "destructive"
+    },
+    {
+      "variant": "destructive",
+      "title": "Erreur",
+      "description": "Impossible de mettre à jour l'ordre."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "calls": [
+    {
+      "method": "PATCH",
+      "url": "/strategies/id21/reject"
+    },
+    {
+      "method": "GET",
+      "url": "/strategies"
+    }
+  ],
+  "toasts": []
+}

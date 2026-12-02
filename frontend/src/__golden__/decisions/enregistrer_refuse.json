@@ -1,0 +1,10 @@
+{
+  "toasts": [
+    {
+      "title": "Erreur serveur",
+      "description": "boom",
+      "variant": "destructive"
+    }
+  ],
+  "alert": "boom"
+}

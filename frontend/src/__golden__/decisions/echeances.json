@@ -1,0 +1,29 @@
+{
+  "done": [
+    {
+      "method": "PATCH",
+      "url": "/strategies/actions/id15",
+      "body": {
+        "status": "EXECUTED"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/strategies"
+    }
+  ],
+  "skipped": [
+    {
+      "method": "PATCH",
+      "url": "/strategies/actions/id17",
+      "body": {
+        "status": "SKIPPED"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/strategies"
+    }
+  ],
+  "toasts": []
+}

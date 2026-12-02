@@ -1,0 +1,23 @@
+{
+  "toasts": [
+    {
+      "title": "Erreur serveur",
+      "description": "boom",
+      "variant": "destructive"
+    }
+  ],
+  "text": [
+    "Les suggestions viennent des piliers",
+    "Risque & Performance",
+    "(rééquilibrage) et",
+    "Marché & Signaux",
+    "(alpha) — ici, on les planifie et on mesure ce qu'elles ont donné.",
+    "Ordres planifiés",
+    "Ordres en attente issus du rééquilibrage et des signaux — marquez-les exécutés une fois passés sur votre exchange, ou annulez-les.",
+    "Erreur lors du chargement des ordres planifiés",
+    "Stratégies programmées",
+    "Choisissez une règle et ses paramètres : le simulateur calcule l'échéancier qui en découle. Simulation, pas un conseil en investissement.",
+    "Stratégie libre",
+    "Simuler une stratégie"
+  ]
+}

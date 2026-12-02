@@ -1,0 +1,50 @@
+{
+  "calls": [
+    {
+      "method": "POST",
+      "url": "/strategies/simulate",
+      "body": {
+        "params": {
+          "template": "dca",
+          "assets": [
+            {
+              "symbol": "BTC",
+              "weight_pct": 70
+            }
+          ],
+          "amount_per_period": 50,
+          "frequency": "monthly",
+          "periods": 2,
+          "start_date": "2026-11-01"
+        },
+        "backtest_start": null
+      }
+    }
+  ],
+  "toasts": [
+    {
+      "title": "Erreur de validation",
+      "description": "Données invalides. Vérifiez les champs.",
+      "variant": "destructive"
+    }
+  ],
+  "dialog": [
+    "Simulateur de stratégies",
+    "Modèle",
+    "Achat périodique (DCA)",
+    "Un budget fixe à chaque échéance, réparti entre les actifs que vous choisissez.",
+    "Budget par échéance (€)",
+    "Actif 1",
+    "Part (%) 1",
+    "Ajouter un actif",
+    "Fréquence",
+    "Chaque mois",
+    "Nombre d’échéances",
+    "Première échéance",
+    "Simuler sur l’historique depuis (facultatif)",
+    "Les pourcentages doivent totaliser 100 % (actuellement 70 %)",
+    "Annuler",
+    "Calculer l’aperçu",
+    "Fermer"
+  ]
+}
