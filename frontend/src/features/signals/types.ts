@@ -19,6 +19,7 @@ export interface ChartPoint {
   confidence_low?: number
   confidence_high?: number
   actual?: number
+  predicted_past?: number
   isToday: boolean
 }
 

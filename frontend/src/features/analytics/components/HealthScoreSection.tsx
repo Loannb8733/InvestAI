@@ -18,7 +18,7 @@ import {
   TrendingUp,
   Zap,
 } from 'lucide-react'
-import { decimal, percent } from '../format'
+import { decimal, percent } from '@/shared/lib/numberFormat'
 import { actionLabel, actionTarget, healthStatus, insightCategory } from '../labels'
 import type { PortfolioHealth } from '../types'
 

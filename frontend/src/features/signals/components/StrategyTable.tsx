@@ -4,7 +4,8 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { formatCurrency } from '@/lib/utils'
-import { Lightbulb, Shield, Target } from 'lucide-react'
+import { percent } from '@/shared/lib/numberFormat'
+import { AlertTriangle, Lightbulb, Shield, Target } from 'lucide-react'
 import { usePlannedOrders, useStrategyMap } from '../queries'
 import type { StrategyRow } from '../types'
 import SimulationDialog from './SimulationDialog'
@@ -33,6 +34,8 @@ const TONE_STYLES: Record<string, string> = {
   neutre: 'bg-gray-500/10 text-gray-700 dark:text-gray-300 border border-gray-500/30',
   défavorable: 'bg-loss/10 text-loss border border-loss/30',
 }
+
+const ALPHA_LEVELS: Record<string, string> = { high: 'élevé', medium: 'moyen', low: 'faible' }
 
 const TONE_LABELS: Record<string, string> = {
   favorable: 'Configuration favorable',
@@ -97,14 +100,14 @@ function StrategyLine({ row, planned, onSimulate }: { row: StrategyRow; planned:
             {planned && <Badge variant="outline" className="text-[10px] px-1.5 py-0">Ordre planifié</Badge>}
           </div>
           <div className="text-xs text-muted-foreground">
-            {formatCurrency(row.value)} · {row.weight_pct}%
+            {formatCurrency(row.value)} · {percent(row.weight_pct, 1)}
           </div>
         </div>
       </td>
       <td className="py-3 px-3 text-center">
         <div className="flex flex-col items-center gap-0.5">
           <span className="text-sm font-bold tabular-nums">{row.alpha_score.toFixed(0)}</span>
-          <span className="text-[10px] text-muted-foreground capitalize">{row.alpha_level}</span>
+          <span className="text-[10px] text-muted-foreground capitalize">{ALPHA_LEVELS[row.alpha_level] ?? row.alpha_level}</span>
         </div>
       </td>
       <td className="py-3 px-3 text-center">
@@ -128,11 +131,21 @@ function StrategyLine({ row, planned, onSimulate }: { row: StrategyRow; planned:
 }
 
 export default function StrategyTable() {
-  const { data, isLoading } = useStrategyMap()
+  const { data, isLoading, isError } = useStrategyMap()
   const { data: plannedOrders } = usePlannedOrders()
   const [simulationRow, setSimulationRow] = useState<StrategyRow | null>(null)
 
   if (isLoading) return <StrategyTableSkeleton />
+  if (isError) {
+    return (
+      <Card className="border-warning/20">
+        <CardContent className="py-6 text-center">
+          <AlertTriangle className="h-8 w-8 mx-auto text-warning mb-2" />
+          <p className="text-sm text-muted-foreground">Impossible de charger la lecture Alpha × Cycle</p>
+        </CardContent>
+      </Card>
+    )
+  }
   if (!data || data.rows.length === 0) return null
 
   const planned = new Set((plannedOrders ?? []).filter((o) => o.status === 'pending').map((o) => o.symbol))

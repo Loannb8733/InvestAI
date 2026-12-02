@@ -1,6 +1,7 @@
 import { Badge } from '@/components/ui/badge'
 import { Activity, ArrowDown, ArrowUp, Brain, Droplets, Layers } from 'lucide-react'
 import { BAR_COLOR, REGIME_BADGE, REGIME_LABEL, sortedProbabilities } from '../regimes'
+import { percent } from '@/shared/lib/numberFormat'
 import type { AssetPrediction } from '../types'
 
 type Explanation = NonNullable<AssetPrediction['explanations']>[number]
@@ -56,17 +57,17 @@ export function RegimeInfoPanel({ info }: { info: RegimeInfo }) {
           {REGIME_LABEL[info.dominant_regime] || info.dominant_regime}
         </Badge>
         <span className="text-xs text-muted-foreground">
-          Confiance: {(info.confidence * 100).toFixed(0)}%
+          Confiance : {percent(info.confidence * 100, 0)}
         </span>
         {info.timeframe_alignment && (
           <Badge variant={info.timeframe_alignment === 'aligned' ? 'outline' : 'destructive'} className="text-xs gap-1">
             <Layers className="h-3 w-3" />
-            {info.timeframe_alignment === 'aligned' ? 'Daily/Weekly alignés' : 'Daily/Weekly divergents'}
+            {info.timeframe_alignment === 'aligned' ? 'Quotidien et hebdomadaire alignés' : 'Quotidien et hebdomadaire divergents'}
           </Badge>
         )}
         {info.weekly_regime && info.weekly_regime !== info.dominant_regime && (
           <span className="text-xs text-muted-foreground">
-            Weekly: {REGIME_LABEL[info.weekly_regime] || info.weekly_regime}
+            Hebdomadaire : {REGIME_LABEL[info.weekly_regime] || info.weekly_regime}
           </span>
         )}
       </div>
@@ -79,7 +80,7 @@ export function RegimeInfoPanel({ info }: { info: RegimeInfo }) {
               <div className="flex-1 h-1.5 rounded-full bg-muted overflow-hidden">
                 <div className={`h-full rounded-full ${BAR_COLOR[regime] || 'bg-gray-400'}`} style={{ width: `${(prob * 100).toFixed(0)}%` }} />
               </div>
-              <span className="text-xs text-muted-foreground w-10 text-right">{(prob * 100).toFixed(0)}%</span>
+              <span className="text-xs text-muted-foreground w-12 text-right">{percent(prob * 100, 0)}</span>
             </div>
           ))}
         </div>

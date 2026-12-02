@@ -14,7 +14,7 @@ import {
   TrendingUp,
   Zap,
 } from 'lucide-react'
-import { decimal, percent } from '../format'
+import { decimal, percent } from '@/shared/lib/numberFormat'
 import type { BetaData, Diversification, PerformanceSummary } from '../types'
 
 interface BetaCardProps {

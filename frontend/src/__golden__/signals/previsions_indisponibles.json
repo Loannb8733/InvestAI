@@ -1,16 +1,5 @@
 {
-  "toasts": [
-    {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    },
-    {
-      "variant": "destructive",
-      "title": "Erreur de chargement",
-      "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
-    }
-  ],
+  "toasts": [],
   "text": [
     "Analyse exploratoire",
     "Ces projections sont basées sur des modèles statistiques appliqués aux prix historiques. Elles ne constituent pas des conseils d'investissement. Les marchés crypto sont hautement imprévisibles — aucun modèle ne peut prédire l'avenir de manière fiable.",
@@ -23,21 +12,8 @@
     "Confiance :",
     "Indicative",
     "7j — Court terme",
-    "Prévision portefeuille",
-    "7",
-    "j",
-    "Aucune donnée",
-    "Précision du modèle (backtest",
-    "7",
-    "j) :",
-    "MAPE",
-    "1.5",
-    "%",
-    "·",
-    "direction correcte",
-    "33",
-    "%",
-    "Pas encore de projection",
-    "Ajoute des actifs à ton portefeuille pour que l'analyse statistique puisse dessiner les scénarios à venir."
+    "Impossible de charger les projections",
+    "Le serveur n'a pas répondu. Réessayez dans un instant.",
+    "Réessayer"
   ]
 }

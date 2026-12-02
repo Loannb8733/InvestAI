@@ -1,5 +1,6 @@
 import { Badge } from '@/components/ui/badge'
 import { formatCurrency } from '@/lib/utils'
+import { percent } from '@/shared/lib/numberFormat'
 import { CheckCircle, History, Loader2, XCircle } from 'lucide-react'
 import { useTrackRecord } from '../queries'
 import type { TrackRecord } from '../types'
@@ -49,7 +50,7 @@ function RecordsTable({ records }: { records: TrackRecord['records'] }) {
                 {r.actual_price != null ? formatCurrency(r.actual_price) : '—'}
               </td>
               <td className={`py-1.5 px-2 text-[10px] text-right tabular-nums ${mapeTone(r.mape)}`}>
-                {r.mape != null ? `${r.mape.toFixed(1)}%` : '—'}
+                {percent(r.mape, 1)}
               </td>
               <td className="py-1.5 px-2 text-center">
                 {r.direction_correct == null ? (
@@ -89,7 +90,6 @@ export default function TrackRecordPanel({ symbol }: { symbol: string }) {
   }
 
   const s = data.summary
-  const percent = (value: number | null | undefined, digits: number) => (value != null ? `${value.toFixed(digits)}%` : 'N/A')
 
   return (
     <div className="mt-4 p-4 rounded-lg bg-muted/30 border">

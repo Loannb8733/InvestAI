@@ -96,13 +96,6 @@ describe('Marché & Signaux — cycle et contexte', () => {
     await pause(300)
     await golden('evenements_indisponibles', { toasts, text: visibleText(container) })
   })
-
-  it('signale des anomalies de prix indisponibles', async () => {
-    routes['GET /predictions/anomalies'] = failure
-    const container = await open()
-    await pause(300)
-    await golden('anomalies_prix_indisponibles', { toasts, text: visibleText(container) })
-  })
 })
 
 describe('Marché & Signaux — projections', () => {

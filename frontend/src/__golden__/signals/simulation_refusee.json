@@ -1,11 +1,5 @@
 {
-  "toasts": [
-    {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    }
-  ],
+  "toasts": [],
   "dialog": [
     "Simulation d'un achat hypothétique",
     "— SOL",

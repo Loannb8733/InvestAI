@@ -12,6 +12,8 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Skeleton } from '@/components/ui/skeleton'
 import { formatCurrency } from '@/lib/utils'
+import { clientErrorMessage } from '@/shared/api/errors'
+import { percent } from '@/shared/lib/numberFormat'
 import { AlertTriangle, Shield } from 'lucide-react'
 import { useSignalSimulation } from '../queries'
 import type { SignalValidation, StrategyRow } from '../types'
@@ -24,13 +26,13 @@ function SimulationResult({ result }: { result: SignalValidation }) {
       <div className="grid grid-cols-2 gap-3">
         <div className="p-3 rounded-lg border text-center">
           <p className="text-xs text-muted-foreground mb-1">Prob. de ruine actuelle</p>
-          <p className="text-2xl font-serif font-medium tabular-nums">{result.prob_ruin_before}%</p>
-          <p className="text-xs text-muted-foreground">P(+): {result.mc_before?.prob_positive?.toFixed(1)}%</p>
+          <p className="text-2xl font-serif font-medium tabular-nums">{percent(result.prob_ruin_before, 1)}</p>
+          <p className="text-xs text-muted-foreground">P(+) : {percent(result.mc_before?.prob_positive, 1)}</p>
         </div>
         <div className="p-3 rounded-lg border text-center">
           <p className="text-xs text-muted-foreground mb-1">Avec {formatCurrency(result.amount_eur)}</p>
-          <p className="text-2xl font-serif font-medium tabular-nums">{result.prob_ruin_after}%</p>
-          <p className="text-xs text-muted-foreground">P(+): {result.mc_after?.prob_positive?.toFixed(1)}%</p>
+          <p className="text-2xl font-serif font-medium tabular-nums">{percent(result.prob_ruin_after, 1)}</p>
+          <p className="text-xs text-muted-foreground">P(+) : {percent(result.mc_after?.prob_positive, 1)}</p>
         </div>
       </div>
 
@@ -42,7 +44,7 @@ function SimulationResult({ result }: { result: SignalValidation }) {
       <div className="flex items-center justify-between text-sm">
         <span>Poids de {result.symbol} après l'achat simulé</span>
         <span className={`font-mono font-medium ${STATUS_COLOR[result.concentration_status ?? ''] ?? 'text-muted-foreground'}`}>
-          {result.post_purchase_weight_pct}% ({result.concentration_status})
+          {percent(result.post_purchase_weight_pct, 1)} ({result.concentration_status})
         </span>
       </div>
 
@@ -71,7 +73,9 @@ function SimulationOutcome({ simulation }: { simulation: ReturnType<typeof useSi
     return (
       <div className="py-4 text-center">
         <AlertTriangle className="h-8 w-8 mx-auto text-loss mb-2" />
-        <p className="text-sm text-muted-foreground">La simulation a échoué. Réessayez dans un instant.</p>
+        <p className="text-sm text-muted-foreground">
+          {clientErrorMessage(simulation.error) ?? 'La simulation a échoué. Réessayez dans un instant.'}
+        </p>
       </div>
     )
   }

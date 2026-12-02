@@ -3,7 +3,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { formatCurrency } from '@/lib/utils'
-import { percent } from '../format'
+import { percent } from '@/shared/lib/numberFormat'
 import { actionLabel, type MarketMode } from '../labels'
 import type { PlanOrderInput, RebalancingOrder } from '../types'
 

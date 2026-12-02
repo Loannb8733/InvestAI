@@ -1,3 +1,4 @@
+import { percent } from '@/shared/lib/numberFormat'
 import { BAR_COLOR, REGIME_LABEL, sortedProbabilities } from '../regimes'
 
 export default function ProbabilityBars({ probabilities }: { probabilities: Record<string, unknown> }) {
@@ -11,7 +12,7 @@ export default function ProbabilityBars({ probabilities }: { probabilities: Reco
           <div className="flex-1 h-1.5 rounded-full bg-muted overflow-hidden">
             <div className={`h-full rounded-full ${BAR_COLOR[phase] || 'bg-gray-400'}`} style={{ width: `${(prob * 100).toFixed(1)}%` }} />
           </div>
-          <span className="text-xs text-muted-foreground w-10 text-right">{(prob * 100).toFixed(1)}%</span>
+          <span className="text-xs text-muted-foreground w-12 text-right">{percent(prob * 100, 1)}</span>
         </div>
       ))}
     </div>

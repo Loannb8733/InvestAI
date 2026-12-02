@@ -1,6 +1,7 @@
 import { Card, CardContent } from '@/components/ui/card'
 import { formatCurrency } from '@/lib/utils'
 import { ArrowDown, ArrowUp, BarChart3 } from 'lucide-react'
+import { percent } from '@/shared/lib/numberFormat'
 import type { PredictionSummary } from '../types'
 
 function TrendBar({ summary }: { summary: PredictionSummary }) {
@@ -30,7 +31,7 @@ export default function PortfolioForecastCard({ summary, daysAhead }: { summary:
             <div className="text-center">
               <div className={`text-4xl font-serif font-medium flex items-center justify-center gap-2 ${summary.expected_change_percent >= 0 ? 'text-gain' : 'text-loss'}`}>
                 {summary.expected_change_percent >= 0 ? <ArrowUp className="h-7 w-7" /> : <ArrowDown className="h-7 w-7" />}
-                {Math.abs(summary.expected_change_percent).toFixed(2)}%
+                {percent(Math.abs(summary.expected_change_percent), 2)}
               </div>
               <p className="text-sm text-muted-foreground mt-1">
                 {formatCurrency(summary.total_current_value)} → {formatCurrency(summary.total_predicted_value)}

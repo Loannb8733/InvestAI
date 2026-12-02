@@ -2,6 +2,7 @@ import React from 'react'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { ArrowRight, Clock, Flame } from 'lucide-react'
+import { decimal, percent } from '@/shared/lib/numberFormat'
 import type { MarketCycle } from '../types'
 
 const PHASE_BADGE: Record<string, string> = {
@@ -55,7 +56,7 @@ function PivotCard({ pivot }: { pivot: NonNullable<MarketCycle['time_to_pivot']>
           <div className="text-center">
             <div className="w-12 h-12 rounded-full border-2 flex items-center justify-center" style={{ borderColor: color }}>
               <span className="text-xs font-bold" style={{ color }}>
-                {(pivot.confidence * 100).toFixed(0)}%
+                {percent(pivot.confidence * 100, 0)}
               </span>
             </div>
             <span className="text-[10px] text-muted-foreground">Confiance</span>
@@ -89,9 +90,9 @@ function DiagnosticCard({ diagnostic }: { diagnostic: MarketCycle['distribution_
                 </div>
                 <div className="flex items-center gap-2 text-xs text-muted-foreground">
                   {diag.rsi !== null && (
-                    <span>RSI: <span className={diag.rsi > 70 ? 'text-loss font-medium' : ''}>{diag.rsi}</span></span>
+                    <span>RSI : <span className={diag.rsi > 70 ? 'text-loss font-medium' : ''}>{decimal(diag.rsi, 1)}</span></span>
                   )}
-                  <span>Poids: {diag.weight_pct}%</span>
+                  <span>Poids : {percent(diag.weight_pct, 1)}</span>
                 </div>
               </div>
               <div className="flex flex-wrap gap-1">

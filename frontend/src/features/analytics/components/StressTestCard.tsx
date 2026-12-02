@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { formatCurrency } from '@/lib/utils'
 import { AlertTriangle, ChevronDown, ChevronUp, Clock, TrendingDown, TrendingUp, Shield } from 'lucide-react'
-import { percent } from '../format'
+import { percent } from '@/shared/lib/numberFormat'
 import type { StressScenario, StressTestData } from '../types'
 
 interface StressTestCardProps {

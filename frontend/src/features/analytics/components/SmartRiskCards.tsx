@@ -2,7 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Badge } from '@/components/ui/badge'
 import { formatCurrency } from '@/lib/utils'
 import { Flame, GitBranch } from 'lucide-react'
-import { percent } from '../format'
+import { percent } from '@/shared/lib/numberFormat'
 import { anomalyType } from '../labels'
 import type { AnomalyImpact, MetricsSummary } from '../types'
 

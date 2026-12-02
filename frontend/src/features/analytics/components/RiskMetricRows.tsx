@@ -18,7 +18,7 @@ import {
   TrendingDown,
   Zap,
 } from 'lucide-react'
-import { decimal, percent } from '../format'
+import { decimal, percent } from '@/shared/lib/numberFormat'
 import type { AnalyticsData, Diversification } from '../types'
 
 const metricExplanations: Record<string, { title: string; description: string }> = {

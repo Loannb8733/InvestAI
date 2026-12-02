@@ -67,7 +67,6 @@ export const queryKeys = {
       [...queryKeys.predictions.all, 'asset', symbol, ...(type ? [type] : []), ...(days !== undefined ? [days] : [])] as const,
     portfolio: (days?: number) =>
       [...queryKeys.predictions.all, 'portfolio', ...(days !== undefined ? [days] : [])] as const,
-    anomalies: ['predictions', 'anomalies'] as const,
     marketSentiment: ['predictions', 'marketSentiment'] as const,
     marketEvents: ['predictions', 'marketEvents'] as const,
     marketCycle: ['predictions', 'marketCycle'] as const,

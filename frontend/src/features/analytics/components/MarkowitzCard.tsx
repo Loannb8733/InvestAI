@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { serverMessage } from '@/shared/api/errors'
-import { decimal, percent } from '../format'
+import { decimal, percent } from '@/shared/lib/numberFormat'
 import type { OptimizeData, OptimizeObjective, RebalanceResponse } from '../types'
 import RebalanceOrders from './RebalanceOrders'
 

@@ -70,6 +70,18 @@ describe('graphique de projection', () => {
     expect(points).toHaveLength(2)
   })
 
+  it('place les prévisions passées vérifiées avant le cours du jour en mode réalité', () => {
+    const records = [
+      { date: null, target_date: '2026-03-20', predicted_price: 49000, actual_price: 50500, confidence_low: null, confidence_high: null, mape: 3, direction_correct: true, ci_covered: true },
+      { date: null, target_date: '2026-03-10', predicted_price: 47000, actual_price: 48000, confidence_low: null, confidence_high: null, mape: 2, direction_correct: true, ci_covered: true },
+      { date: null, target_date: null, predicted_price: 1, actual_price: null, confidence_low: null, confidence_high: null, mape: null, direction_correct: null, ci_covered: null },
+    ]
+    const points = chartPoints(prediction(), true, records)
+    expect(points.map((p) => p.actual)).toEqual([48000, 50500, 50000, undefined])
+    expect(points[0].predicted_past).toBe(47000)
+    expect(chartPoints(prediction(), false, records)[0].date).toBe('Auj.')
+  })
+
   it('formate les prix de toutes les grandeurs', () => {
     expect(formatPrice(0)).toBe('0')
     expect(formatPrice(50000)).toBeTruthy()
