@@ -18,12 +18,13 @@ from app.domains.strategies.repository import (
     list_actions,
     list_user_strategies,
 )
+from app.domains.strategies.responses import ActionUpdateResponse, StrategyPerformanceResponse
 from app.domains.strategies.schemas import (
     SimulationRequest,
-    SimulationResponse,
     StrategyActionUpdate,
     StrategyCreate,
     StrategyResponse,
+    StrategySimulationResponse,
     StrategyUpdate,
     TemplateStrategyCreate,
 )
@@ -180,17 +181,17 @@ async def delete_strategy(request: Request, strategy_id: UUID, user: CurrentUser
     await session.commit()
 
 
-@router.post("/simulate", response_model=SimulationResponse)
+@router.post("/simulate", response_model=StrategySimulationResponse)
 @limiter.limit("20/minute")
 async def simulate_strategy(
     request: Request, data: SimulationRequest, user: CurrentUser, session: Session
-) -> SimulationResponse:
+) -> StrategySimulationResponse:
     """Aperçu d'un modèle paramétré, sans rien enregistrer : échéancier et montants qui découlent des seuls
     paramètres saisis, et, si ``backtest_start`` est fourni, la règle rejouée sur l'historique de prix."""
     schedule = build_schedule(data.params)
     total_buy, total_sell, deferred = schedule_totals(schedule)
     backtest = await run_backtest(session, data.params, data.backtest_start) if data.backtest_start else None
-    return SimulationResponse(
+    return StrategySimulationResponse(
         template=data.params.template,
         rule_summary=describe_rule(data.params),
         schedule=schedule,
@@ -240,7 +241,7 @@ async def reject_strategy(request: Request, strategy_id: UUID, user: CurrentUser
     return await _set_status(session, strategy, StrategyStatus.REJECTED)
 
 
-@router.get("/{strategy_id}/performance", response_model=dict)
+@router.get("/{strategy_id}/performance", response_model=StrategyPerformanceResponse)
 @limiter.limit("30/minute")
 async def get_strategy_performance(
     request: Request, strategy_id: UUID, user: CurrentUser, session: Session
@@ -259,7 +260,7 @@ async def get_strategy_performance(
     }
 
 
-@router.patch("/actions/{action_id}", response_model=dict)
+@router.patch("/actions/{action_id}", response_model=ActionUpdateResponse)
 @limiter.limit("20/minute")
 async def update_action_status(
     request: Request, action_id: UUID, data: StrategyActionUpdate, user: CurrentUser, session: Session

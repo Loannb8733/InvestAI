@@ -105,16 +105,6 @@ export const predictionsApi = {
     return response.data
   },
 
-  getPlannedOrders: async () => {
-    const response = await api.get('/predictions/planned-orders')
-    return response.data
-  },
-
-  updatePlannedOrder: async (id: string, status: string) => {
-    const response = await api.patch(`/predictions/planned-orders/${id}`, { status })
-    return response.data
-  },
-
 }
 
 // Alerts API
@@ -671,48 +661,6 @@ export const crowdfundingApi = {
     const response = await api.get(`/crowdfunding/${projectId}/stress-test`, {
       params: { delay_months: delayMonths },
     })
-    return response.data
-  },
-}
-
-// Strategies API
-export const strategiesApi = {
-  list: async () => {
-    const response = await api.get('/strategies')
-    return response.data
-  },
-
-  create: async (data: { name: string; description?: string; params?: Record<string, unknown>; actions?: { action: string; symbol?: string; amount?: number; currency?: string; reason?: string }[] }) => {
-    const response = await api.post('/strategies', data)
-    return response.data
-  },
-
-  update: async (id: string, data: { name?: string; description?: string; status?: string; params?: Record<string, unknown> }) => {
-    const response = await api.patch(`/strategies/${id}`, data)
-    return response.data
-  },
-
-  delete: async (id: string) => {
-    await api.delete(`/strategies/${id}`)
-  },
-
-  accept: async (id: string) => {
-    const response = await api.patch(`/strategies/${id}/accept`)
-    return response.data
-  },
-
-  reject: async (id: string) => {
-    const response = await api.patch(`/strategies/${id}/reject`)
-    return response.data
-  },
-
-  updateAction: async (actionId: string, data: { status?: string; amount?: number }) => {
-    const response = await api.patch(`/strategies/actions/${actionId}`, data)
-    return response.data
-  },
-
-  getPerformance: async (id: string) => {
-    const response = await api.get(`/strategies/${id}/performance`)
     return response.data
   },
 }

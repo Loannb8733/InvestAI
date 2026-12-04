@@ -4647,9 +4647,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response Update Planned Order Api V1 Predictions Planned Orders  Order Id  Patch"
+                  "$ref": "#/components/schemas/PlannedOrderStatusResponse"
                 }
               }
             }
@@ -6751,7 +6749,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/app__domains__planning__simulations__schemas__SimulationResponse"
+                    "$ref": "#/components/schemas/SimulationResponse"
                   },
                   "title": "Response List Simulations Api V1 Simulations Get"
                 }
@@ -6797,7 +6795,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__domains__planning__simulations__schemas__SimulationResponse"
+                  "$ref": "#/components/schemas/SimulationResponse"
                 }
               }
             }
@@ -6845,7 +6843,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__domains__planning__simulations__schemas__SimulationResponse"
+                  "$ref": "#/components/schemas/SimulationResponse"
                 }
               }
             }
@@ -8798,7 +8796,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__domains__strategies__schemas__SimulationResponse"
+                  "$ref": "#/components/schemas/StrategySimulationResponse"
                 }
               }
             }
@@ -8995,9 +8993,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response Get Strategy Performance Api V1 Strategies  Strategy Id  Performance Get"
+                  "$ref": "#/components/schemas/StrategyPerformanceResponse"
                 }
               }
             }
@@ -9056,9 +9052,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response Update Action Status Api V1 Strategies Actions  Action Id  Patch"
+                  "$ref": "#/components/schemas/ActionUpdateResponse"
                 }
               }
             }
@@ -9427,6 +9421,40 @@
           "SKIPPED"
         ],
         "title": "ActionStatus"
+      },
+      "ActionUpdateResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "amount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amount"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "amount"
+        ],
+        "title": "ActionUpdateResponse"
       },
       "ActiveAlert": {
         "properties": {
@@ -15650,6 +15678,42 @@
         "title": "MunitionsResponse",
         "description": "Capacité de déploiement."
       },
+      "NonEvaluableAction": {
+        "properties": {
+          "action_id": {
+            "type": "string",
+            "title": "Action Id"
+          },
+          "symbol": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Symbol"
+          },
+          "action": {
+            "type": "string",
+            "title": "Action"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "action_id",
+          "symbol",
+          "action",
+          "reason"
+        ],
+        "title": "NonEvaluableAction"
+      },
       "NoteCreate": {
         "properties": {
           "title": {
@@ -16301,6 +16365,122 @@
         "title": "PaymentType",
         "description": "Nature d'un versement ; REFERRAL est un bonus de plateforme, ni intérêt ni capital."
       },
+      "PerformanceLine": {
+        "properties": {
+          "action_id": {
+            "type": "string",
+            "title": "Action Id"
+          },
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "action": {
+            "type": "string",
+            "title": "Action"
+          },
+          "direction": {
+            "type": "string",
+            "title": "Direction"
+          },
+          "amount_eur": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Amount Eur"
+          },
+          "executed_at": {
+            "type": "string",
+            "title": "Executed At"
+          },
+          "price_at_execution": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Price At Execution"
+          },
+          "price_at_execution_date": {
+            "type": "string",
+            "title": "Price At Execution Date"
+          },
+          "current_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Current Price"
+          },
+          "current_price_date": {
+            "type": "string",
+            "title": "Current Price Date"
+          },
+          "pnl_eur": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Pnl Eur"
+          },
+          "pnl_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Pnl Pct"
+          },
+          "baseline_eur": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Baseline Eur"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "action_id",
+          "symbol",
+          "action",
+          "direction",
+          "amount_eur",
+          "executed_at",
+          "price_at_execution",
+          "price_at_execution_date",
+          "current_price",
+          "current_price_date",
+          "pnl_eur",
+          "pnl_pct",
+          "baseline_eur"
+        ],
+        "title": "PerformanceLine"
+      },
       "PerformanceSummaryItem": {
         "properties": {
           "symbol": {
@@ -16647,6 +16827,25 @@
           "created_at"
         ],
         "title": "PlannedOrderResponse"
+      },
+      "PlannedOrderStatusResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "status"
+        ],
+        "title": "PlannedOrderStatusResponse"
       },
       "PlatformDistributionItem": {
         "properties": {
@@ -20519,6 +20718,67 @@
         "title": "SimulationRequest",
         "description": "``backtest_start`` : date à partir de laquelle rejouer la règle sur l'historique de prix (optionnelle)."
       },
+      "SimulationResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "simulation_type": {
+            "type": "string",
+            "title": "Simulation Type"
+          },
+          "parameters": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Parameters"
+          },
+          "results": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Results"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "description",
+          "simulation_type",
+          "parameters",
+          "results",
+          "created_at"
+        ],
+        "title": "SimulationResponse"
+      },
       "SimulationType": {
         "type": "string",
         "enum": [
@@ -21028,6 +21288,127 @@
         ],
         "title": "StrategyMapResponse"
       },
+      "StrategyPerformanceResponse": {
+        "properties": {
+          "strategy_id": {
+            "type": "string",
+            "title": "Strategy Id"
+          },
+          "strategy_name": {
+            "type": "string",
+            "title": "Strategy Name"
+          },
+          "strategy_status": {
+            "type": "string",
+            "title": "Strategy Status"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/PerformanceLine"
+            },
+            "type": "array",
+            "title": "Lines"
+          },
+          "non_evaluable": {
+            "items": {
+              "$ref": "#/components/schemas/NonEvaluableAction"
+            },
+            "type": "array",
+            "title": "Non Evaluable"
+          },
+          "total_impact_eur": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Total Impact Eur"
+          },
+          "baseline_no_action_eur": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Baseline No Action Eur"
+          },
+          "vs_baseline_eur": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Vs Baseline Eur"
+          },
+          "executed_count": {
+            "type": "integer",
+            "title": "Executed Count"
+          },
+          "skipped_count": {
+            "type": "integer",
+            "title": "Skipped Count"
+          },
+          "pending_count": {
+            "type": "integer",
+            "title": "Pending Count"
+          },
+          "non_evaluable_count": {
+            "type": "integer",
+            "title": "Non Evaluable Count"
+          },
+          "follow_rate_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Follow Rate Pct"
+          },
+          "evaluated_count": {
+            "type": "integer",
+            "title": "Evaluated Count"
+          },
+          "sell_note": {
+            "type": "string",
+            "title": "Sell Note"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "strategy_id",
+          "strategy_name",
+          "strategy_status",
+          "lines",
+          "non_evaluable",
+          "total_impact_eur",
+          "baseline_no_action_eur",
+          "vs_baseline_eur",
+          "executed_count",
+          "skipped_count",
+          "pending_count",
+          "non_evaluable_count",
+          "follow_rate_pct",
+          "evaluated_count",
+          "sell_note"
+        ],
+        "title": "StrategyPerformanceResponse"
+      },
       "StrategyResponse": {
         "properties": {
           "id": {
@@ -21255,6 +21636,62 @@
           "is_resilient"
         ],
         "title": "StrategyRow"
+      },
+      "StrategySimulationResponse": {
+        "properties": {
+          "template": {
+            "type": "string",
+            "title": "Template"
+          },
+          "rule_summary": {
+            "type": "string",
+            "title": "Rule Summary"
+          },
+          "schedule": {
+            "items": {
+              "$ref": "#/components/schemas/ScheduleLine"
+            },
+            "type": "array",
+            "title": "Schedule"
+          },
+          "total_buy_eur": {
+            "type": "number",
+            "title": "Total Buy Eur"
+          },
+          "total_sell_eur": {
+            "type": "number",
+            "title": "Total Sell Eur"
+          },
+          "has_amounts_at_execution": {
+            "type": "boolean",
+            "title": "Has Amounts At Execution"
+          },
+          "backtest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BacktestResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "template",
+          "rule_summary",
+          "schedule",
+          "total_buy_eur",
+          "total_sell_eur",
+          "has_amounts_at_execution",
+          "disclaimer"
+        ],
+        "title": "StrategySimulationResponse"
       },
       "StrategyStatus": {
         "type": "string",
@@ -23337,123 +23774,6 @@
           "description"
         ],
         "title": "XIRRResponse"
-      },
-      "app__domains__planning__simulations__schemas__SimulationResponse": {
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Id"
-          },
-          "name": {
-            "type": "string",
-            "title": "Name"
-          },
-          "description": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Description"
-          },
-          "simulation_type": {
-            "type": "string",
-            "title": "Simulation Type"
-          },
-          "parameters": {
-            "additionalProperties": true,
-            "type": "object",
-            "title": "Parameters"
-          },
-          "results": {
-            "anyOf": [
-              {
-                "additionalProperties": true,
-                "type": "object"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Results"
-          },
-          "created_at": {
-            "type": "string",
-            "format": "date-time",
-            "title": "Created At"
-          }
-        },
-        "type": "object",
-        "required": [
-          "id",
-          "name",
-          "description",
-          "simulation_type",
-          "parameters",
-          "results",
-          "created_at"
-        ],
-        "title": "SimulationResponse"
-      },
-      "app__domains__strategies__schemas__SimulationResponse": {
-        "properties": {
-          "template": {
-            "type": "string",
-            "title": "Template"
-          },
-          "rule_summary": {
-            "type": "string",
-            "title": "Rule Summary"
-          },
-          "schedule": {
-            "items": {
-              "$ref": "#/components/schemas/ScheduleLine"
-            },
-            "type": "array",
-            "title": "Schedule"
-          },
-          "total_buy_eur": {
-            "type": "number",
-            "title": "Total Buy Eur"
-          },
-          "total_sell_eur": {
-            "type": "number",
-            "title": "Total Sell Eur"
-          },
-          "has_amounts_at_execution": {
-            "type": "boolean",
-            "title": "Has Amounts At Execution"
-          },
-          "backtest": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/BacktestResult"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "disclaimer": {
-            "type": "string",
-            "title": "Disclaimer"
-          }
-        },
-        "type": "object",
-        "required": [
-          "template",
-          "rule_summary",
-          "schedule",
-          "total_buy_eur",
-          "total_sell_eur",
-          "has_amounts_at_execution",
-          "disclaimer"
-        ],
-        "title": "SimulationResponse"
       }
     },
     "securitySchemes": {

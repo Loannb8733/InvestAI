@@ -22,6 +22,7 @@ from app.domains.predictions.responses import (
     BacktestResponse,
     MarketEventResponse,
     PlannedOrderResponse,
+    PlannedOrderStatusResponse,
     SignalValidationResponse,
     StrategyMapResponse,
     TopAlphaResponse,
@@ -250,7 +251,7 @@ async def create_planned_order(
     return await create_pending(session, user.id, data)
 
 
-@router.patch("/planned-orders/{order_id}", response_model=dict)
+@router.patch("/planned-orders/{order_id}", response_model=PlannedOrderStatusResponse)
 async def update_planned_order(
     order_id: UUID, body: dict[Any, Any], user: CurrentUser, session: Session
 ) -> dict[str, Any]:

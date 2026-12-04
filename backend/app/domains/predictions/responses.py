@@ -75,6 +75,11 @@ class PlannedOrderResponse(Open):
     created_at: str | None
 
 
+class PlannedOrderStatusResponse(Open):
+    id: str
+    status: str
+
+
 class AlphaReason(Open):
     label: str
     detail: str

@@ -18,11 +18,7 @@ comments	frontend/src/components/dashboard/DashboardMetricsRow.tsx
 comments	frontend/src/components/dashboard/DashboardMunitionsCard.tsx
 comments	frontend/src/components/dashboard/DashboardPnlCard.tsx
 comments	frontend/src/components/dashboard/IASummaryWidget.tsx
-comments	frontend/src/components/intelligence/DecisionsPillar.tsx
 comments	frontend/src/components/intelligence/RegimeHeader.tsx
-comments	frontend/src/components/intelligence/decisions/PlannedOrdersSection.tsx
-comments	frontend/src/components/intelligence/decisions/StrategiesSection.tsx
-comments	frontend/src/components/intelligence/decisions/StrategyPerformancePanel.tsx
 comments	frontend/src/components/layout/FilDArianeProvider.tsx
 comments	frontend/src/components/layout/Layout.tsx
 comments	frontend/src/components/layout/NavRail.tsx
@@ -88,7 +84,6 @@ comments	frontend/src/types/simulations.ts
 too-long	backend/app/core/redis_client.py
 too-long	frontend/src/components/crowdfunding/PaymentTimeline.tsx
 too-long	frontend/src/components/dashboard/IASummaryWidget.tsx
-too-long	frontend/src/components/intelligence/decisions/StrategiesSection.tsx
 too-long	frontend/src/components/reports/RebalancingTab.tsx
 too-long	frontend/src/components/simulations/DcaTab.tsx
 too-long	frontend/src/components/simulations/FireTab.tsx
