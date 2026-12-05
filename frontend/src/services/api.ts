@@ -107,62 +107,6 @@ export const predictionsApi = {
 
 }
 
-// Alerts API
-export const alertsApi = {
-  listConditions: async () => {
-    const response = await api.get('/alerts/conditions')
-    return response.data
-  },
-
-  getSummary: async () => {
-    const response = await api.get('/alerts/summary')
-    return response.data
-  },
-
-  list: async (activeOnly: boolean = false) => {
-    const response = await api.get('/alerts', { params: { active_only: activeOnly } })
-    return response.data
-  },
-
-  create: async (data: {
-    asset_id: string | null // null pour les alertes de portefeuille
-    name: string
-    condition: string
-    threshold: number
-    currency?: string
-    notify_email?: boolean
-    notify_in_app?: boolean
-  }) => {
-    const response = await api.post('/alerts', data)
-    return response.data
-  },
-
-  get: async (id: string) => {
-    const response = await api.get(`/alerts/${id}`)
-    return response.data
-  },
-
-  update: async (id: string, data: {
-    name?: string
-    threshold?: number
-    is_active?: boolean
-    notify_email?: boolean
-    notify_in_app?: boolean
-  }) => {
-    const response = await api.patch(`/alerts/${id}`, data)
-    return response.data
-  },
-
-  delete: async (id: string) => {
-    await api.delete(`/alerts/${id}`)
-  },
-
-  checkAlerts: async () => {
-    const response = await api.post('/alerts/check')
-    return response.data
-  },
-}
-
 // Reports API
 export interface RebalancingDriftCategory {
   category: string
@@ -481,10 +425,6 @@ export const notificationsApi = {
     return response.data
   },
 
-  sendTelegramTest: async () => {
-    const response = await api.post('/notifications/telegram/test')
-    return response.data
-  },
 }
 
 // Profile API (user self-service)
