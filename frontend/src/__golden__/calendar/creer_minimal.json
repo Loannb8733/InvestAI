@@ -6,7 +6,7 @@
       "body": {
         "title": "Rappel",
         "event_type": "other",
-        "event_date": "2026-10-30T08:00",
+        "event_date": "2026-10-30T08:00:00.000Z",
         "is_recurring": false,
         "currency": "EUR"
       }

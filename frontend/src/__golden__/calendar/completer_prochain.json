@@ -1,13 +1,9 @@
 {
-  "name": null,
+  "name": "Marquer comme complété",
   "calls": [
     {
       "method": "POST",
       "url": "/calendar/id0/complete"
-    },
-    {
-      "method": "GET",
-      "url": "/calendar/event-types"
     },
     {
       "method": "GET",
@@ -30,10 +26,6 @@
     {
       "method": "GET",
       "url": "/calendar/passive-income"
-    },
-    {
-      "method": "GET",
-      "url": "/predictions/events"
     }
   ],
   "toasts": [

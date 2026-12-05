@@ -11,22 +11,22 @@
   },
   {
     "color": "#8b5cf6",
-    "label": "Interet",
+    "label": "Intérêt",
     "value": "interest"
   },
   {
     "color": "#ef4444",
-    "label": "Echeance",
+    "label": "Échéance",
     "value": "payment_due"
   },
   {
     "color": "#f59e0b",
-    "label": "Reequilibrage",
+    "label": "Rééquilibrage",
     "value": "rebalance"
   },
   {
     "color": "#ec4899",
-    "label": "Echeance fiscale",
+    "label": "Échéance fiscale",
     "value": "tax_deadline"
   },
   {

@@ -7,3 +7,4 @@ export type EventCreate = Schema<'EventCreate'>
 export type MarketEvent = Schema<'MarketEventResponse'>
 export type CalendarSummary = Schema<'CalendarSummaryResponse'>
 export type PassiveIncome = Schema<'PassiveIncomeResponse'>
+export type EventUpdate = Schema<'EventUpdate'>

@@ -7,8 +7,9 @@
         "title": "Dividende Apple",
         "description": "T4",
         "event_type": "dividend",
-        "event_date": "2026-11-15T09:00",
+        "event_date": "2026-11-15T09:00:00.000Z",
         "is_recurring": false,
+        "recurrence_rule": null,
         "amount": 13,
         "currency": "USD"
       }

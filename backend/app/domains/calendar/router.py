@@ -29,10 +29,10 @@ Session = Annotated[AsyncSession, Depends(get_session)]
 EVENT_TYPES = (
     EventTypeInfo(value="dividend", label="Dividende", color="#22c55e"),
     EventTypeInfo(value="rent", label="Loyer", color="#3b82f6"),
-    EventTypeInfo(value="interest", label="Interet", color="#8b5cf6"),
-    EventTypeInfo(value="payment_due", label="Echeance", color="#ef4444"),
-    EventTypeInfo(value="rebalance", label="Reequilibrage", color="#f59e0b"),
-    EventTypeInfo(value="tax_deadline", label="Echeance fiscale", color="#ec4899"),
+    EventTypeInfo(value="interest", label="Intérêt", color="#8b5cf6"),
+    EventTypeInfo(value="payment_due", label="Échéance", color="#ef4444"),
+    EventTypeInfo(value="rebalance", label="Rééquilibrage", color="#f59e0b"),
+    EventTypeInfo(value="tax_deadline", label="Échéance fiscale", color="#ec4899"),
     EventTypeInfo(value="reminder", label="Rappel", color="#6b7280"),
     EventTypeInfo(value="other", label="Autre", color="#71717a"),
 )

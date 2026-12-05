@@ -118,7 +118,7 @@ describe('Calendrier — création', () => {
   it('signale une création refusée par la validation', async () => {
     routes['POST /calendar'] = () => ({ status: CREATE_EMPTY_TITLE.status, data: CREATE_EMPTY_TITLE.body })
     await form()
-    type('Titre *', ' ')
+    type('Titre *', 'Rappel')
     type('Date *', '2026-10-30T08:00')
     submit(/^Créer$/)
     await until(() => toasts.length > 0)
