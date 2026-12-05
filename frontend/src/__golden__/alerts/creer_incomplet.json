@@ -1,0 +1,10 @@
+{
+  "calls": [],
+  "toasts": [
+    {
+      "title": "Veuillez remplir tous les champs obligatoires",
+      "variant": "destructive"
+    }
+  ],
+  "open": true
+}

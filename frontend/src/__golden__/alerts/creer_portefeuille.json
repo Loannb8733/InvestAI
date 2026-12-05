@@ -1,0 +1,37 @@
+{
+  "fields": [
+    "Créer une alerte",
+    "Configurez une alerte pour être notifié des variations de prix",
+    "Nom de l'alerte",
+    "Condition",
+    "Repli du portefeuille (drawdown)",
+    "· portefeuille",
+    "Seuil",
+    "%",
+    "Notification email",
+    "Notification in-app",
+    "Annuler",
+    "Créer",
+    "Fermer"
+  ],
+  "calls": [
+    {
+      "method": "POST",
+      "url": "/alerts",
+      "body": {
+        "asset_id": null,
+        "name": "Repli",
+        "condition": "portfolio_drawdown",
+        "threshold": 15,
+        "currency": "EUR",
+        "notify_email": true,
+        "notify_in_app": true
+      }
+    }
+  ],
+  "toasts": [
+    {
+      "title": "Alerte créée avec succès"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "toasts": [
+    {
+      "title": "Erreur serveur",
+      "description": "boom",
+      "variant": "destructive"
+    },
+    {
+      "title": "Erreur lors de la création de l'alerte",
+      "variant": "destructive"
+    }
+  ],
+  "open": true
+}

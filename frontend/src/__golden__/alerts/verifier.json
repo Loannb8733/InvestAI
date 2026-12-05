@@ -1,0 +1,121 @@
+{
+  "calls": [
+    {
+      "method": "POST",
+      "url": "/alerts/check"
+    },
+    {
+      "method": "GET",
+      "url": "/alerts",
+      "params": {
+        "active_only": false
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/alerts/conditions"
+    },
+    {
+      "method": "GET",
+      "url": "/alerts/summary"
+    },
+    {
+      "method": "GET",
+      "url": "/alerts/summary"
+    }
+  ],
+  "toasts": [
+    {
+      "title": "7 alerte(s) déclenchée(s)"
+    }
+  ],
+  "text": [
+    "Total alertes",
+    "11",
+    "Alertes configurées",
+    "Actives",
+    "11",
+    "Alertes en surveillance",
+    "Aujourd'hui",
+    "7",
+    "Déclenchées aujourd'hui",
+    "Total déclenché",
+    "7",
+    "Nombre total de déclenchements",
+    "Mes alertes",
+    "Gérez vos alertes de prix et de performance",
+    "Nom",
+    "Actif",
+    "Condition",
+    "Seuil",
+    "Déclenchements",
+    "Statut",
+    "Actions",
+    "Dérive",
+    "Dérive d'allocation",
+    "10,00 €",
+    "0",
+    "x",
+    "Active",
+    "Concentration",
+    "Concentration excessive (HHI)",
+    "0,30 €",
+    "1",
+    "x",
+    "Active",
+    "Repli",
+    "Repli du portefeuille (drawdown)",
+    "5,00 €",
+    "0",
+    "x",
+    "Active",
+    "BTC risque",
+    "Pic de volatilité",
+    "Auto (>20%)",
+    "0",
+    "x",
+    "Active",
+    "ETH rentable",
+    "Retour au break-even",
+    "Auto (BE)",
+    "1",
+    "x",
+    "Active",
+    "DOGE jour",
+    "Baisse journalière de X%",
+    "5%",
+    "1",
+    "x",
+    "Active",
+    "BTC jour",
+    "Hausse journalière de X%",
+    "3%",
+    "1",
+    "x",
+    "Active",
+    "ARB -20",
+    "Baisse de X%",
+    "20%",
+    "1",
+    "x",
+    "Active",
+    "SOL +10",
+    "Hausse de X%",
+    "10%",
+    "1",
+    "x",
+    "Active",
+    "ETH bas",
+    "Prix inférieur à",
+    "2 000,00 €",
+    "0",
+    "x",
+    "Active",
+    "BTC haut",
+    "Prix supérieur à",
+    "50 000,00 €",
+    "1",
+    "x",
+    "Active"
+  ]
+}

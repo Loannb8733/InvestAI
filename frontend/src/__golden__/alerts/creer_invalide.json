@@ -1,0 +1,14 @@
+{
+  "toasts": [
+    {
+      "title": "Erreur de validation",
+      "description": "Données invalides. Vérifiez les champs.",
+      "variant": "destructive"
+    },
+    {
+      "title": "Erreur lors de la création de l'alerte",
+      "variant": "destructive"
+    }
+  ],
+  "open": true
+}

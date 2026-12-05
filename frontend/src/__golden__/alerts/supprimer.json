@@ -1,0 +1,40 @@
+{
+  "question": [
+    "Supprimer cette alerte ?",
+    "Vous êtes sur le point de supprimer l'alerte",
+    "ETH bas",
+    ". Cette action est irréversible.",
+    "Annuler",
+    "Supprimer"
+  ],
+  "calls": [
+    {
+      "method": "DELETE",
+      "url": "/alerts/id3"
+    },
+    {
+      "method": "GET",
+      "url": "/alerts",
+      "params": {
+        "active_only": false
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/alerts/conditions"
+    },
+    {
+      "method": "GET",
+      "url": "/alerts/summary"
+    },
+    {
+      "method": "GET",
+      "url": "/alerts/summary"
+    }
+  ],
+  "toasts": [
+    {
+      "title": "Alerte supprimée"
+    }
+  ]
+}

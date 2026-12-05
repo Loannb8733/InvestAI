@@ -1,0 +1,18 @@
+{
+  "dialog": [
+    "Créer une alerte",
+    "Configurez une alerte pour être notifié des variations de prix",
+    "Nom de l'alerte",
+    "Condition",
+    "Sélectionner une condition",
+    "Actif",
+    "Sélectionner un actif",
+    "Seuil",
+    "EUR",
+    "Notification email",
+    "Notification in-app",
+    "Annuler",
+    "Créer",
+    "Fermer"
+  ]
+}
