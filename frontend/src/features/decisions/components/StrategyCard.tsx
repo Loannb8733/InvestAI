@@ -94,6 +94,12 @@ export default function StrategyCard({ strategy, ...handlers }: { strategy: Stra
         <StrategyHeader strategy={strategy} expanded={expanded} onToggle={() => setExpanded(!expanded)} {...handlers} />
       </CardHeader>
 
+      {expanded && actions.length === 0 && (
+        <CardContent className="pt-0">
+          <p className="text-sm text-muted-foreground">Aucune action dans cette stratégie.</p>
+        </CardContent>
+      )}
+
       {expanded && actions.length > 0 && (
         <CardContent className="pt-0">
           {strategy.source === 'AI' && (

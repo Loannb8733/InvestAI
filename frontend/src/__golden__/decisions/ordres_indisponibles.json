@@ -1,11 +1,5 @@
 {
-  "toasts": [
-    {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    }
-  ],
+  "toasts": [],
   "text": [
     "Les suggestions viennent des piliers",
     "Risque & Performance",

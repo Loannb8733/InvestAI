@@ -1,4 +1,5 @@
-import { formatCurrency, formatDate } from '@/lib/utils'
+import { counted, formatCurrency, formatDate } from '@/lib/utils'
+import { percent } from '@/shared/lib/numberFormat'
 import { Badge } from '@/components/ui/badge'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { History, Info } from 'lucide-react'
@@ -36,7 +37,7 @@ function BacktestSummary({ backtest, template }: { backtest: SimulationBacktest;
           <dt className="text-xs text-muted-foreground">Résultat</dt>
           <dd className={`font-medium ${pnlClass}`}>
             {eur(backtest.pnl_eur)}
-            {backtest.pnl_pct != null && ` (${backtest.pnl_pct.toFixed(2)} %)`}
+            {backtest.pnl_pct != null && ` (${percent(backtest.pnl_pct, 2, true)})`}
           </dd>
         </div>
       </dl>
@@ -46,7 +47,7 @@ function BacktestSummary({ backtest, template }: { backtest: SimulationBacktest;
         </p>
       )}
       {(backtest.missing_prices ?? 0) > 0 && (
-        <p className="text-xs text-muted-foreground">{backtest.missing_prices} prix manquant(s) : achats non simulés.</p>
+        <p className="text-xs text-muted-foreground">{counted(backtest.missing_prices ?? 0, 'prix manquant', 'prix manquants')} : achats non simulés.</p>
       )}
       <p className="text-xs text-muted-foreground italic">{backtest.note}</p>
     </div>

@@ -1,14 +1,9 @@
 {
   "toasts": [
     {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    },
-    {
       "variant": "destructive",
-      "title": "Erreur",
-      "description": "Impossible de créer la stratégie."
+      "title": "Stratégie non créée",
+      "description": "Le serveur n’a pas répondu. Réessayez dans un instant."
     }
   ],
   "open": true

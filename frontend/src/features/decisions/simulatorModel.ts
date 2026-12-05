@@ -108,8 +108,12 @@ export function toParams(form: SimulatorForm): TemplateParams {
   }
 }
 
+export const RETRY_LATER = 'Le serveur n’a pas répondu. Réessayez dans un instant.'
+
 export function apiError(error: unknown): string {
-  const detail = (error as { response?: { data?: { detail?: unknown } } })?.response?.data?.detail
+  const response = (error as { response?: { status?: number; data?: { detail?: unknown } } })?.response
+  if (response?.status === undefined || response.status >= 500) return RETRY_LATER
+  const detail = response.data?.detail
   if (typeof detail === 'string') return detail
   if (Array.isArray(detail) && detail.length > 0) {
     const first = detail[0] as { msg?: string }
@@ -118,4 +122,10 @@ export function apiError(error: unknown): string {
   return 'Paramètres invalides : vérifiez les champs.'
 }
 
-export const ACTION_LABELS: Record<string, string> = { BUY: 'Achat', SELL: 'Vente', REVIEW: 'Revue' }
+export const ACTION_LABELS: Record<string, string> = {
+  BUY: 'Achat',
+  SELL: 'Vente',
+  REVIEW: 'Revue',
+  HOLD: 'CONSERVER',
+  SWAP: 'ÉCHANGER',
+}

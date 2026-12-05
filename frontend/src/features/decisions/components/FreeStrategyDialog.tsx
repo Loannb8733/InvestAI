@@ -7,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Textarea } from '@/components/ui/textarea'
 import { Loader2, Plus, X } from 'lucide-react'
 import { useCreateStrategy } from '../mutations'
+import { ACTION_LABELS } from '../simulatorModel'
 
 interface FormAction {
   action: string
@@ -29,6 +30,7 @@ interface ActionFieldsProps {
 }
 
 function ActionFields({ index, value, removable, onChange, onRemove }: ActionFieldsProps) {
+  const id = (field: keyof FormAction) => `decisions-action-${index}-${field}`
   return (
     <div className="p-3 rounded-lg border border-border bg-muted/20 space-y-3">
       <div className="flex items-center justify-between">
@@ -41,28 +43,28 @@ function ActionFields({ index, value, removable, onChange, onRemove }: ActionFie
       </div>
       <div className="grid grid-cols-2 gap-3">
         <div className="space-y-1">
-          <Label className="text-xs">Type</Label>
+          <Label htmlFor={id('action')} className="text-xs">Type</Label>
           <Select value={value.action} onValueChange={(v) => onChange('action', v)}>
-            <SelectTrigger>
+            <SelectTrigger id={id('action')}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              {ACTION_TYPES.map((t) => <SelectItem key={t} value={t}>{t}</SelectItem>)}
+              {ACTION_TYPES.map((t) => <SelectItem key={t} value={t}>{ACTION_LABELS[t] ?? t}</SelectItem>)}
             </SelectContent>
           </Select>
         </div>
         <div className="space-y-1">
-          <Label className="text-xs">Symbole</Label>
-          <Input value={value.symbol} onChange={(e) => onChange('symbol', e.target.value.toUpperCase())} placeholder="BTC, ETH, SOL..." />
+          <Label htmlFor={id('symbol')} className="text-xs">Symbole</Label>
+          <Input id={id('symbol')} value={value.symbol} onChange={(e) => onChange('symbol', e.target.value.toUpperCase())} placeholder="BTC, ETH, SOL..." />
         </div>
         <div className="space-y-1">
-          <Label className="text-xs">Montant</Label>
-          <Input type="number" step="0.01" min="0" value={value.amount} onChange={(e) => onChange('amount', e.target.value)} placeholder="100" />
+          <Label htmlFor={id('amount')} className="text-xs">Montant</Label>
+          <Input id={id('amount')} type="number" step="0.01" min="0" value={value.amount} onChange={(e) => onChange('amount', e.target.value)} placeholder="100" />
         </div>
         <div className="space-y-1">
-          <Label className="text-xs">Devise</Label>
+          <Label htmlFor={id('currency')} className="text-xs">Devise</Label>
           <Select value={value.currency} onValueChange={(v) => onChange('currency', v)}>
-            <SelectTrigger>
+            <SelectTrigger id={id('currency')}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -72,8 +74,8 @@ function ActionFields({ index, value, removable, onChange, onRemove }: ActionFie
         </div>
       </div>
       <div className="space-y-1">
-        <Label className="text-xs">Raison / Note</Label>
-        <Input value={value.reason} onChange={(e) => onChange('reason', e.target.value)} placeholder="Ex: Accumuler pendant le bear market" />
+        <Label htmlFor={id('reason')} className="text-xs">Raison / Note</Label>
+        <Input id={id('reason')} value={value.reason} onChange={(e) => onChange('reason', e.target.value)} placeholder="Ex: Accumuler pendant le bear market" />
       </div>
     </div>
   )
