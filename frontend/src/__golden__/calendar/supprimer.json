@@ -1,17 +1,18 @@
 {
   "question": [
-    [
-      "Supprimer cet événement ?"
-    ]
+    "Supprimer l'événement",
+    "Voulez-vous supprimer l'événement",
+    "Point hebdo",
+    "?",
+    "Il sera retiré du calendrier et des revenus attendus.",
+    "Cette action est irréversible.",
+    "Annuler",
+    "Supprimer"
   ],
   "calls": [
     {
       "method": "DELETE",
       "url": "/calendar/id3"
-    },
-    {
-      "method": "GET",
-      "url": "/calendar/event-types"
     },
     {
       "method": "GET",
@@ -34,10 +35,6 @@
     {
       "method": "GET",
       "url": "/calendar/passive-income"
-    },
-    {
-      "method": "GET",
-      "url": "/predictions/events"
     }
   ],
   "toasts": [

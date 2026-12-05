@@ -2,9 +2,9 @@ import { Check, Edit, Landmark, RefreshCw, Trash2 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import { formatCurrency } from '@/lib/utils'
 import { eventColor, formatEventDate, isOverdue } from '../format'
 import type { CalendarEvent, EventTypeInfo } from '../types'
+import EventAmount from './EventAmount'
 import EventTypeIcon from './EventTypeIcon'
 
 type Props = {
@@ -27,6 +27,11 @@ function EventBadges({ event, overdue }: { event: CalendarEvent; overdue: boolea
         <Badge variant="outline" className="text-xs">
           <RefreshCw className="h-3 w-3 mr-1" />
           Récurrent
+        </Badge>
+      )}
+      {event.is_completed && (
+        <Badge variant="secondary" className="text-xs">
+          Complété
         </Badge>
       )}
       {overdue && (
@@ -63,14 +68,18 @@ export default function EventCard({ event, typeInfo, onComplete, onEdit, onDelet
             </div>
           </div>
           <div className="flex items-center gap-4">
-            {event.amount && (
-              <div className="text-right">
-                <p className="font-medium text-gain">+{formatCurrency(event.amount, event.currency)}</p>
-                <Badge style={{ backgroundColor: typeInfo?.color }} className="text-white text-xs">
-                  {typeInfo?.label}
+            <div className="text-right">
+              {event.amount !== null && (
+                <p className="font-medium text-gain">
+                  <EventAmount amount={event.amount} currency={event.currency} />
+                </p>
+              )}
+              {typeInfo && (
+                <Badge style={{ backgroundColor: typeInfo.color }} className="text-white text-xs">
+                  {typeInfo.label}
                 </Badge>
-              </div>
-            )}
+              )}
+            </div>
             <div className="flex gap-1">
               {!event.is_completed && (
                 <Button size="icon" variant="outline" onClick={onComplete} aria-label="Marquer comme complété">

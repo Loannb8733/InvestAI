@@ -6,10 +6,6 @@
     },
     {
       "method": "GET",
-      "url": "/calendar/event-types"
-    },
-    {
-      "method": "GET",
       "url": "/calendar",
       "params": {
         "show_completed": false
@@ -29,10 +25,6 @@
     {
       "method": "GET",
       "url": "/calendar/passive-income"
-    },
-    {
-      "method": "GET",
-      "url": "/predictions/events"
     }
   ],
   "toasts": [

@@ -1,14 +1,9 @@
 {
   "toasts": [
     {
-      "title": "Erreur de validation",
-      "description": "Données invalides. Vérifiez les champs.",
-      "variant": "destructive"
-    },
-    {
       "variant": "destructive",
-      "title": "Erreur",
-      "description": "Impossible de créer l'événement."
+      "title": "Événement non créé",
+      "description": "String should have at least 1 character"
     }
   ],
   "open": true

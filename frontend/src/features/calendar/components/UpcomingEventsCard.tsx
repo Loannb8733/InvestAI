@@ -1,9 +1,9 @@
 import { Check, Clock } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { formatCurrency } from '@/lib/utils'
 import { formatEventDate } from '../format'
 import type { CalendarEvent, EventTypeInfo } from '../types'
+import EventAmount from './EventAmount'
 import EventTypeIcon from './EventTypeIcon'
 
 type Props = {
@@ -39,10 +39,12 @@ export default function UpcomingEventsCard({ events, typeOf, onComplete }: Props
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  {event.amount && (
-                    <span className="font-medium text-gain">+{formatCurrency(event.amount, event.currency)}</span>
+                  {event.amount !== null && (
+                    <span className="font-medium text-gain">
+                      <EventAmount amount={event.amount} currency={event.currency} />
+                    </span>
                   )}
-                  <Button size="sm" variant="outline" onClick={() => onComplete(event.id)}>
+                  <Button size="sm" variant="outline" onClick={() => onComplete(event.id)} aria-label="Marquer comme complété">
                     <Check className="h-4 w-4" />
                   </Button>
                 </div>

@@ -1,7 +1,7 @@
 import { TrendingUp } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { formatCurrency } from '@/lib/utils'
-import { formatMonthLabel, unconvertedNote } from '../format'
+import { formatMonthLabel } from '../format'
 import type { PassiveIncome } from '../types'
 
 function MonthlyBars({ monthly }: { monthly: PassiveIncome['monthly'] }) {
@@ -25,7 +25,6 @@ function MonthlyBars({ monthly }: { monthly: PassiveIncome['monthly'] }) {
 }
 
 export default function PassiveIncomeCard({ income }: { income: PassiveIncome }) {
-  const unconverted = income.unconverted_currencies ?? []
   return (
     <Card elevation="raised">
       <CardHeader>
@@ -52,7 +51,6 @@ export default function PassiveIncomeCard({ income }: { income: PassiveIncome })
             dividende, loyer ou intérêt, ou synchronisez vos projets crowdfunding.
           </p>
         )}
-        {unconverted.length > 0 && <p className="text-xs text-muted-foreground mt-2">{unconvertedNote(unconverted)}</p>}
       </CardContent>
     </Card>
   )

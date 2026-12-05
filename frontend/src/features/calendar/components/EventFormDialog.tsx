@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { toEventPayload } from '../form'
+import { formError, toEventPayload, type Choices } from '../form'
 import { useCreateEvent, useUpdateEvent } from '../mutations'
 import type { CalendarEvent, EventTypeCode, EventTypeInfo } from '../types'
 import EventFormFields from './EventFormFields'
@@ -15,28 +15,35 @@ type Props = {
 }
 
 function EventForm({ event, eventTypes, onClose }: Omit<Props, 'open'>) {
-  const [eventType, setEventType] = useState<EventTypeCode>((event?.event_type as EventTypeCode | undefined) || 'other')
-  const [currency, setCurrency] = useState(event?.currency || 'EUR')
+  const [choices, setChoices] = useState<Choices>({
+    eventType: (event?.event_type as EventTypeCode | undefined) ?? 'other',
+    currency: event?.currency ?? 'EUR',
+    recurring: event?.is_recurring ?? false,
+  })
+  const [error, setError] = useState<string>()
   const create = useCreateEvent(onClose)
   const update = useUpdateEvent(onClose)
   const pending = create.isPending || update.isPending
 
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    const body = toEventPayload(new FormData(e.currentTarget), eventType, currency)
+    const form = new FormData(e.currentTarget)
+    const problem = formError(form)
+    setError(problem)
+    if (problem) return
+    const body = toEventPayload(form, choices, event !== null)
     if (event) update.mutate({ id: event.id, body })
     else create.mutate(body)
   }
 
   return (
-    <form onSubmit={submit}>
+    <form onSubmit={submit} noValidate>
       <EventFormFields
         event={event}
         eventTypes={eventTypes}
-        eventType={eventType}
-        onEventType={setEventType}
-        currency={currency}
-        onCurrency={setCurrency}
+        choices={choices}
+        onChoices={(next) => setChoices((current) => ({ ...current, ...next }))}
+        error={error}
       />
       <DialogFooter>
         <Button type="button" variant="outline" onClick={onClose}>

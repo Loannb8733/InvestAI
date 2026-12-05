@@ -1,14 +1,9 @@
 {
   "toasts": [
     {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    },
-    {
       "variant": "destructive",
-      "title": "Erreur",
-      "description": "Impossible de supprimer l'événement."
+      "title": "Événement non supprimé",
+      "description": "Le serveur n’a pas répondu. Réessayez dans un instant."
     }
   ]
 }

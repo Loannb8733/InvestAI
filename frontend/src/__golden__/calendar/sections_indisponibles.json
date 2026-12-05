@@ -1,61 +1,11 @@
 {
-  "toasts": [
-    {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    },
-    {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    },
-    {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    },
-    {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    },
-    {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    },
-    {
-      "variant": "destructive",
-      "title": "Erreur de chargement",
-      "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
-    },
-    {
-      "variant": "destructive",
-      "title": "Erreur de chargement",
-      "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
-    },
-    {
-      "variant": "destructive",
-      "title": "Erreur de chargement",
-      "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
-    },
-    {
-      "variant": "destructive",
-      "title": "Erreur de chargement",
-      "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
-    },
-    {
-      "variant": "destructive",
-      "title": "Erreur de chargement",
-      "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
-    }
-  ],
+  "toasts": [],
   "text": [
     "Calendrier",
     "Gérez vos échéances et événements financiers.",
     "Ajouter les échéances fiscales FR",
     "Nouvel événement",
+    "Indisponible pour le moment : résumé, revenus passifs, prochains événements, événements marché, types d'événements (création impossible).",
     "Afficher les complétés",
     "Revenus uniquement",
     "Intérêts septembre",
@@ -75,7 +25,7 @@
     "sam. 10 oct. 2026",
     "Échéance nulle",
     "mar. 20 oct. 2026",
-    "0",
+    "0,00 €",
     "Sans fuseau",
     "dim. 25 oct. 2026",
     "Dividende AAPL",

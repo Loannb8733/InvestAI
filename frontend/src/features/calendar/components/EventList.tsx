@@ -9,8 +9,8 @@ type Props = {
   typeOf: (type: string) => EventTypeInfo | undefined
   onComplete: (id: string) => void
   onEdit: (event: CalendarEvent) => void
-  onDelete: (id: string) => void
-  onCreate: () => void
+  onDelete: (event: CalendarEvent) => void
+  onCreate: (() => void) | undefined
 }
 
 export default function EventList({ events, typeOf, onComplete, onEdit, onDelete, onCreate }: Props) {
@@ -21,10 +21,12 @@ export default function EventList({ events, typeOf, onComplete, onEdit, onDelete
         title="Aucun événement"
         description="Ajoutez des événements pour suivre vos dividendes, loyers et échéances."
         action={
-          <Button onClick={onCreate}>
-            <Plus className="h-4 w-4 mr-2" />
-            Créer un événement
-          </Button>
+          onCreate && (
+            <Button onClick={onCreate}>
+              <Plus className="h-4 w-4 mr-2" />
+              Créer un événement
+            </Button>
+          )
         }
       />
     )
@@ -38,9 +40,7 @@ export default function EventList({ events, typeOf, onComplete, onEdit, onDelete
           typeInfo={typeOf(event.event_type)}
           onComplete={() => onComplete(event.id)}
           onEdit={() => onEdit(event)}
-          onDelete={() => {
-            if (confirm('Supprimer cet événement ?')) onDelete(event.id)
-          }}
+          onDelete={() => onDelete(event)}
         />
       ))}
     </div>

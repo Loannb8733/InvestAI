@@ -7,10 +7,10 @@
     "Autre",
     "Dividende",
     "Loyer",
-    "Interet",
-    "Echeance",
-    "Reequilibrage",
-    "Echeance fiscale",
+    "Intérêt",
+    "Échéance",
+    "Rééquilibrage",
+    "Échéance fiscale",
     "Rappel",
     "Autre",
     "Date *",
@@ -44,9 +44,9 @@
       "Sélectionnez une fréquence"
     ],
     "labelled": [
-      0,
-      0,
-      0
+      1,
+      1,
+      1
     ]
   }
 }

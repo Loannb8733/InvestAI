@@ -60,6 +60,10 @@ async function act(change: () => void, ready: () => boolean) {
 
 const card = (title: string) => screen.getAllByText(title).at(-1)?.closest('.py-4') as HTMLElement
 const upcoming = (title: string) => within(screen.getByText('Prochains événements (30 jours)').closest('[class*="rounded"]') as HTMLElement).getByText(title).closest('.border') as HTMLElement
+const remove = async (title: string) => {
+  fireEvent.click(within(card(title)).getByRole('button', { name: "Supprimer l'événement" }))
+  return screen.findByRole('alertdialog')
+}
 const eventsList = () => {
   const text = visibleText(document.body)
   return text.slice(text.indexOf('Revenus uniquement') + 1)
@@ -155,26 +159,28 @@ describe('Calendrier — gestion', () => {
   })
 
   it('demande confirmation puis supprime un événement', async () => {
-    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true)
     await open()
-    const target = within(card('Point hebdo')).getByRole('button', { name: "Supprimer l'événement" })
-    const requests = await act(() => fireEvent.click(target), () => writes().length > 0 && toasts.length > 0)
-    await golden('supprimer', { question: confirm.mock.calls, calls: requests, toasts })
+    const confirm = await remove('Point hebdo')
+    const question = visibleText(confirm)
+    const requests = await act(
+      () => fireEvent.click(within(confirm).getByRole('button', { name: 'Supprimer' })),
+      () => writes().length > 0 && toasts.length > 0,
+    )
+    await golden('supprimer', { question, calls: requests, toasts })
   })
 
   it('ne supprime rien si la confirmation est refusée', async () => {
-    vi.spyOn(window, 'confirm').mockReturnValue(false)
     await open()
-    fireEvent.click(within(card('Point hebdo')).getByRole('button', { name: "Supprimer l'événement" }))
-    await pause(300)
+    const confirm = await remove('Point hebdo')
+    fireEvent.click(within(confirm).getByRole('button', { name: 'Annuler' }))
+    await until(() => screen.queryByRole('alertdialog') === null)
     expect(writes()).toEqual([])
   })
 
   it('signale une suppression refusée', async () => {
-    vi.spyOn(window, 'confirm').mockReturnValue(true)
     routes['DELETE /calendar/id3'] = failure
     await open()
-    fireEvent.click(within(card('Point hebdo')).getByRole('button', { name: "Supprimer l'événement" }))
+    fireEvent.click(within(await remove('Point hebdo')).getByRole('button', { name: 'Supprimer' }))
     await until(() => toasts.length > 0)
     await pause(200)
     await golden('suppression_refusee', { toasts })

@@ -1,8 +1,7 @@
 {
   "toasts": [
     {
-      "title": "Aucune échéance à ajouter",
-      "description": "Dates indicatives — vérifiez sur impots.gouv.fr."
+      "title": "Aucune échéance à ajouter : elles existent déjà ou sont passées."
     }
   ]
 }

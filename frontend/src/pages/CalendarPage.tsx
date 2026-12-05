@@ -20,24 +20,34 @@ import {
   useUpcomingEvents,
 } from '@/features/calendar/queries'
 import type { CalendarEvent } from '@/features/calendar/types'
+import ConfirmDeleteDialog from '@/features/portfolio/components/ConfirmDeleteDialog'
 
 export default function CalendarPage() {
   const [isCreating, setIsCreating] = useState(false)
   const [editing, setEditing] = useState<CalendarEvent | null>(null)
+  const [toDelete, setToDelete] = useState<CalendarEvent | null>(null)
   const [showCompleted, setShowCompleted] = useState(false)
   const [incomeOnly, setIncomeOnly] = useState(false)
 
-  const { data: eventTypes } = useEventTypes()
+  const types = useEventTypes()
   const events = useCalendarEvents(showCompleted, incomeOnly)
-  const { data: upcoming } = useUpcomingEvents()
-  const { data: summary } = useCalendarSummary()
-  const { data: passiveIncome } = usePassiveIncome()
-  const { data: marketEvents } = useMarketEvents()
+  const upcoming = useUpcomingEvents()
+  const summary = useCalendarSummary()
+  const passiveIncome = usePassiveIncome()
+  const marketEvents = useMarketEvents()
   const complete = useCompleteEvent()
   const seedTax = useSeedTaxEvents()
   const remove = useDeleteEvent()
 
-  const typeOf = (type: string) => eventTypes?.find((t) => t.value === type)
+  const typeOf = (type: string) => types.data?.find((t) => t.value === type)
+  const create = types.isError ? undefined : () => setIsCreating(true)
+  const unavailable = [
+    summary.isError && 'résumé',
+    passiveIncome.isError && 'revenus passifs',
+    upcoming.isError && 'prochains événements',
+    marketEvents.isError && 'événements marché',
+    types.isError && "types d'événements (création impossible)",
+  ].filter((name): name is string => typeof name === 'string')
   const closeForm = () => {
     setIsCreating(false)
     setEditing(null)
@@ -65,17 +75,24 @@ export default function CalendarPage() {
             {seedTax.isPending ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Landmark className="h-4 w-4 mr-2" />}
             Ajouter les échéances fiscales FR
           </Button>
-          <Button onClick={() => setIsCreating(true)}>
+          <Button onClick={create} disabled={!create}>
             <Plus className="h-4 w-4 mr-2" />
             Nouvel événement
           </Button>
         </div>
       </div>
 
-      {summary && <CalendarSummaryCards summary={summary} />}
-      {passiveIncome && <PassiveIncomeCard income={passiveIncome} />}
-      {marketEvents && marketEvents.length > 0 && <MarketEventsCard events={marketEvents} />}
-      {upcoming && upcoming.length > 0 && <UpcomingEventsCard events={upcoming} typeOf={typeOf} onComplete={complete.mutate} />}
+      {unavailable.length > 0 && (
+        <p role="status" className="text-sm text-muted-foreground">
+          {`Indisponible pour le moment : ${unavailable.join(', ')}.`}
+        </p>
+      )}
+      {summary.data && <CalendarSummaryCards summary={summary.data} />}
+      {passiveIncome.data && <PassiveIncomeCard income={passiveIncome.data} />}
+      {marketEvents.data && marketEvents.data.length > 0 && <MarketEventsCard events={marketEvents.data} />}
+      {upcoming.data && upcoming.data.length > 0 && (
+        <UpcomingEventsCard events={upcoming.data} typeOf={typeOf} onComplete={complete.mutate} />
+      )}
 
       <CalendarFilters
         showCompleted={showCompleted}
@@ -89,11 +106,20 @@ export default function CalendarPage() {
         typeOf={typeOf}
         onComplete={complete.mutate}
         onEdit={setEditing}
-        onDelete={remove.mutate}
-        onCreate={() => setIsCreating(true)}
+        onDelete={setToDelete}
+        onCreate={create}
       />
 
-      <EventFormDialog open={isCreating || editing !== null} event={editing} eventTypes={eventTypes} onClose={closeForm} />
+      <EventFormDialog open={isCreating || editing !== null} event={editing} eventTypes={types.data} onClose={closeForm} />
+      <ConfirmDeleteDialog
+        title="Supprimer l'événement"
+        subject={toDelete?.title ?? null}
+        question="Voulez-vous supprimer l'événement"
+        consequence="Il sera retiré du calendrier et des revenus attendus."
+        pending={remove.isPending}
+        onConfirm={() => toDelete && remove.mutate(toDelete.id, { onSettled: () => setToDelete(null) })}
+        onCancel={() => setToDelete(null)}
+      />
     </div>
   )
 }
