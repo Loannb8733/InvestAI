@@ -72,7 +72,7 @@ async function freeStrategy() {
   fill('100', '100')
   fill('Ex: Accumuler pendant le bear market', 'Accumuler')
   fireEvent.click(within(dialog()).getByRole('button', { name: /Ajouter/ }))
-  chooseOption(within(dialog()).getAllByRole('combobox')[2], 'HOLD')
+  chooseOption(within(dialog()).getAllByRole('combobox')[2], 'CONSERVER')
 }
 
 beforeAll(() => {

@@ -3,10 +3,11 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
 import EmptyState from '@/components/ui/empty-state'
+import { usePlannedOrders } from '@/features/signals/queries'
+import { REGIME_LABEL } from '@/features/signals/regimes'
 import { formatCurrency } from '@/lib/utils'
 import { AlertTriangle, CalendarClock, Check, Loader2, X } from 'lucide-react'
 import { useUpdatePlannedOrder } from '../mutations'
-import { usePlannedOrderQueue } from '../queries'
 import type { PlannedOrder, PlannedOrderStatus } from '../types'
 
 const ACTION_STYLES: Record<string, string> = {
@@ -63,7 +64,7 @@ function OrderRow({ order, busy, pending, onDecide }: OrderRowProps) {
         {order.alpha_score != null && (
           <div className="text-[10px] text-muted-foreground mt-0.5">
             Alpha {Number(order.alpha_score).toFixed(0)}
-            {order.regime ? ` · ${order.regime}` : ''}
+            {order.regime ? ` · ${REGIME_LABEL[order.regime] ?? order.regime}` : ''}
           </div>
         )}
       </td>
@@ -129,7 +130,7 @@ function OrdersTable({ orders }: { orders: PlannedOrder[] }) {
 }
 
 export default function PlannedOrdersSection() {
-  const { data: orders, isLoading, isError } = usePlannedOrderQueue()
+  const { data: orders, isLoading, isError } = usePlannedOrders()
 
   return (
     <Card elevation="raised">

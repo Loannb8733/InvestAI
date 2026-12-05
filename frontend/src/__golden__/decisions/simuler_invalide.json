@@ -21,13 +21,7 @@
       }
     }
   ],
-  "toasts": [
-    {
-      "title": "Erreur de validation",
-      "description": "Données invalides. Vérifiez les champs.",
-      "variant": "destructive"
-    }
-  ],
+  "toasts": [],
   "dialog": [
     "Simulateur de stratégies",
     "Modèle",

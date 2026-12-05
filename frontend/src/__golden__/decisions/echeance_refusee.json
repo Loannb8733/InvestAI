@@ -1,9 +1,9 @@
 {
   "toasts": [
     {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
+      "variant": "destructive",
+      "title": "Échéance non mise à jour",
+      "description": "Le serveur n’a pas répondu. Réessayez dans un instant."
     }
   ]
 }

@@ -2,9 +2,11 @@ import { useState } from 'react'
 import EmptyState from '@/components/ui/empty-state'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { CalendarClock, Calculator, History, Loader2, Plus } from 'lucide-react'
+import ConfirmDeleteDialog from '@/features/portfolio/components/ConfirmDeleteDialog'
+import { AlertTriangle, CalendarClock, Calculator, History, Loader2, Plus } from 'lucide-react'
 import { useDecideAction, useDeleteStrategy, useRejectStrategy, useUpdateActionAmount } from '../mutations'
 import { useStrategies } from '../queries'
+import { RETRY_LATER } from '../simulatorModel'
 import type { Strategy } from '../types'
 import FreeStrategyDialog from './FreeStrategyDialog'
 import StrategyCard, { type StrategyHandlers } from './StrategyCard'
@@ -12,14 +14,13 @@ import StrategySimulator from './StrategySimulator'
 
 const ARCHIVED = ['COMPLETED', 'REJECTED', 'PAUSED']
 
-function useHandlers(): StrategyHandlers {
+function useHandlers(onDelete: (id: string) => void): StrategyHandlers {
   const reject = useRejectStrategy()
-  const remove = useDeleteStrategy()
   const decide = useDecideAction()
   const amount = useUpdateActionAmount()
   return {
     onReject: (id) => reject.mutate(id),
-    onDelete: (id) => remove.mutate(id),
+    onDelete,
     onDecide: (actionId, status) => decide.mutate({ actionId, status }),
     onUpdateAmount: (actionId, value) => amount.mutate({ actionId, amount: value }),
   }
@@ -32,8 +33,11 @@ function Cards({ strategies, handlers }: { strategies: Strategy[]; handlers: Str
 export default function StrategiesSection() {
   const [createOpen, setCreateOpen] = useState(false)
   const [simulatorOpen, setSimulatorOpen] = useState(false)
-  const { data: strategies = [], isLoading } = useStrategies()
-  const handlers = useHandlers()
+  const [toDelete, setToDelete] = useState<Strategy | null>(null)
+  const { data: strategies = [], isLoading, isError } = useStrategies()
+  const remove = useDeleteStrategy()
+  const handlers = useHandlers((id) => setToDelete(strategies.find((s) => s.id === id) ?? null))
+  const confirmDelete = (id: string) => remove.mutate(id, { onSettled: () => setToDelete(null) })
 
   const proposed = strategies.filter((s) => s.status === 'PROPOSED')
   const active = strategies.filter((s) => s.status === 'ACTIVE')
@@ -92,7 +96,11 @@ export default function StrategiesSection() {
         </div>
       )}
 
-      {!isLoading && strategies.length === 0 && (
+      {isError && (
+        <EmptyState variant="error" icon={AlertTriangle} title="Impossible de charger les stratégies" description={RETRY_LATER} />
+      )}
+
+      {!isLoading && !isError && strategies.length === 0 && (
         <EmptyState
           icon={CalendarClock}
           title="Aucune stratégie programmée"
@@ -115,6 +123,15 @@ export default function StrategiesSection() {
 
       <StrategySimulator open={simulatorOpen} onOpenChange={setSimulatorOpen} />
       <FreeStrategyDialog open={createOpen} onOpenChange={setCreateOpen} />
+      <ConfirmDeleteDialog
+        title="Supprimer la stratégie"
+        subject={toDelete?.name ?? null}
+        question="Voulez-vous supprimer la stratégie"
+        consequence="Son échéancier et le suivi de ses actions seront effacés."
+        pending={remove.isPending}
+        onConfirm={() => toDelete && confirmDelete(toDelete.id)}
+        onCancel={() => setToDelete(null)}
+      />
     </div>
   )
 }

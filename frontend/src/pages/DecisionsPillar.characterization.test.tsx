@@ -1,5 +1,5 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
-import { fireEvent, screen } from '@testing-library/react'
+import { fireEvent, screen, within } from '@testing-library/react'
 import DecisionsPillar from '@/features/decisions/components/DecisionsPillar'
 import { http } from '@/shared/api/http'
 import { NOW, decisionsRoutes } from '@/test/decisionsFixtures'
@@ -157,7 +157,9 @@ describe('Décisions — stratégies', () => {
 
   it('supprime une stratégie programmée', async () => {
     await open()
-    const requests = await act(() => fireEvent.click(button('Supprimer la stratégie Vide')), () => writes().length > 0)
+    fireEvent.click(button('Supprimer la stratégie Vide'))
+    const confirm = await screen.findByRole('alertdialog')
+    const requests = await act(() => fireEvent.click(within(confirm).getByRole('button', { name: 'Supprimer' })), () => writes().length > 0)
     await golden('supprimer', { calls: requests, toasts })
   })
 

@@ -1,10 +1,4 @@
 {
-  "toasts": [
-    {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    }
-  ],
-  "alert": "boom"
+  "toasts": [],
+  "alert": "Le serveur n’a pas répondu. Réessayez dans un instant."
 }

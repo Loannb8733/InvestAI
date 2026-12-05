@@ -1,8 +1,10 @@
 import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
-import { formatCurrency } from '@/lib/utils'
+import { counted, formatCurrency } from '@/lib/utils'
+import { percent } from '@/shared/lib/numberFormat'
 import { AlertTriangle, BarChart3 } from 'lucide-react'
 import { useStrategyPerformance } from '../queries'
+import { ACTION_LABELS } from '../simulatorModel'
 import type { StrategyPerformance } from '../types'
 
 function pnlColor(v: number) {
@@ -27,13 +29,13 @@ function Summary({ data }: { data: StrategyPerformance }) {
       <div className="p-2.5 rounded-md bg-muted/30">
         <p className="text-[10px] text-muted-foreground uppercase">Taux de suivi</p>
         <p className="text-sm font-bold tabular-nums">
-          {data.follow_rate_pct != null ? `${data.follow_rate_pct}%` : '—'}
+          {percent(data.follow_rate_pct, 0)}
         </p>
       </div>
       <div className="p-2.5 rounded-md bg-muted/30">
         <p className="text-[10px] text-muted-foreground uppercase">Actions</p>
         <p className="text-sm font-bold tabular-nums">
-          {data.executed_count} exéc. · {data.skipped_count} ign. · {data.pending_count} att.
+          {`${counted(data.executed_count, 'exécutée', 'exécutées')} · ${counted(data.skipped_count, 'ignorée', 'ignorées')} · ${data.pending_count} en attente`}
         </p>
       </div>
     </div>
@@ -49,7 +51,7 @@ function Lines({ lines }: { lines: StrategyPerformance['lines'] }) {
             <th scope="col" className="text-left p-2 text-xs font-medium">Actif</th>
             <th scope="col" className="text-center p-2 text-xs font-medium">Action</th>
             <th scope="col" className="text-right p-2 text-xs font-medium">Montant</th>
-            <th scope="col" className="text-right p-2 text-xs font-medium">Prix exéc. → actuel</th>
+            <th scope="col" className="text-right p-2 text-xs font-medium">Prix d’exécution → actuel</th>
             <th scope="col" className="text-right p-2 text-xs font-medium">P&amp;L / Impact</th>
           </tr>
         </thead>
@@ -64,7 +66,7 @@ function Lines({ lines }: { lines: StrategyPerformance['lines'] }) {
               </td>
               <td className="p-2 text-center">
                 <Badge variant="outline" className={`text-xs ${line.direction === 'buy' ? 'border-gain/30 text-gain' : 'border-loss/30 text-loss'}`}>
-                  {line.action}
+                  {ACTION_LABELS[line.action] ?? line.action}
                 </Badge>
               </td>
               <td className="p-2 text-right font-mono tabular-nums">{formatCurrency(line.amount_eur)}</td>
@@ -74,7 +76,7 @@ function Lines({ lines }: { lines: StrategyPerformance['lines'] }) {
               <td className={`p-2 text-right font-mono tabular-nums font-medium ${pnlColor(line.pnl_eur)}`}>
                 {signed(line.pnl_eur)}
                 <span className="text-[10px] font-normal text-muted-foreground ml-1">
-                  ({line.pnl_pct > 0 ? '+' : ''}{line.pnl_pct.toFixed(2)}%)
+                  ({percent(line.pnl_pct, 2, true)})
                 </span>
               </td>
             </tr>
@@ -128,7 +130,7 @@ export default function StrategyPerformancePanel({ strategyId }: { strategyId: s
           {data.non_evaluable.map((ne) => (
             <p key={ne.action_id} className="text-[11px] text-muted-foreground flex items-center gap-1">
               <AlertTriangle className="h-3 w-3 shrink-0" />
-              {ne.symbol ? `${ne.symbol} — ` : ''}{ne.action} : {ne.reason}
+              {ne.symbol ? `${ne.symbol} — ` : ''}{ACTION_LABELS[ne.action] ?? ne.action} : {ne.reason}
             </p>
           ))}
         </div>

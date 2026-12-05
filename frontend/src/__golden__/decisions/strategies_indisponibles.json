@@ -1,16 +1,5 @@
 {
-  "toasts": [
-    {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    },
-    {
-      "variant": "destructive",
-      "title": "Erreur de chargement",
-      "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
-    }
-  ],
+  "toasts": [],
   "text": [
     "Les suggestions viennent des piliers",
     "Risque & Performance",
@@ -44,8 +33,7 @@
     "Choisissez une règle et ses paramètres : le simulateur calcule l'échéancier qui en découle. Simulation, pas un conseil en investissement.",
     "Stratégie libre",
     "Simuler une stratégie",
-    "Aucune stratégie programmée",
-    "Choisissez un modèle (achat périodique, VCA, paliers de prise de profits, rééquilibrage), fixez vos paramètres et visualisez l'échéancier avant de l'enregistrer.",
-    "Simuler une stratégie"
+    "Impossible de charger les stratégies",
+    "Le serveur n’a pas répondu. Réessayez dans un instant."
   ]
 }
