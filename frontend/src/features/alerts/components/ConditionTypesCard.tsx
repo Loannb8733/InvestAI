@@ -2,7 +2,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import type { ConditionInfo } from '../types'
 import ConditionIcon from './ConditionIcon'
 
-export default function ConditionTypesCard({ conditions }: { conditions: ConditionInfo[] | undefined }) {
+interface ConditionTypesCardProps {
+  conditions: ConditionInfo[] | undefined
+  unavailable: boolean
+}
+
+export default function ConditionTypesCard({ conditions, unavailable }: ConditionTypesCardProps) {
   return (
     <Card elevation="raised">
       <CardHeader>
@@ -12,6 +17,7 @@ export default function ConditionTypesCard({ conditions }: { conditions: Conditi
         </CardDescription>
       </CardHeader>
       <CardContent>
+        {unavailable && <p className="text-sm text-muted-foreground">Impossible de charger les types d'alertes.</p>}
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {conditions?.map((condition) => (
             <div key={condition.value} className="p-4 rounded-lg border bg-muted/50">

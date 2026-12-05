@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { TableCell, TableRow } from '@/components/ui/table'
 import { formatCurrency } from '@/lib/utils'
+import { thresholdText, VOLATILITY_TRIGGER } from '../conditions'
 import type { Alert } from '../types'
 import ConditionIcon from './ConditionIcon'
 
@@ -15,10 +16,9 @@ interface AlertRowProps {
 }
 
 function Threshold({ alert }: { alert: Alert }) {
-  if (alert.condition === 'target_break_even') return <span className="text-xs text-muted-foreground">Auto (BE)</span>
-  if (alert.condition === 'volatility_spike') return <span className="text-xs text-muted-foreground">Auto (&gt;20%)</span>
-  if (alert.condition.includes('percent') || alert.condition.includes('change')) return `${alert.threshold}%`
-  return formatCurrency(alert.threshold, alert.currency)
+  if (alert.condition === 'target_break_even') return <span className="text-xs text-muted-foreground">Auto (prix de revient)</span>
+  if (alert.condition === 'volatility_spike') return <span className="text-xs text-muted-foreground">{VOLATILITY_TRIGGER}</span>
+  return thresholdText(alert.condition, alert.threshold) ?? formatCurrency(alert.threshold, alert.currency)
 }
 
 export default function AlertRow({ alert, conditionLabel, onToggle, onDelete }: AlertRowProps) {
@@ -41,7 +41,7 @@ export default function AlertRow({ alert, conditionLabel, onToggle, onDelete }: 
       </TableCell>
       <TableCell>
         <Badge variant="secondary">
-          {alert.triggered_count}x
+          {alert.triggered_count}
         </Badge>
       </TableCell>
       <TableCell>

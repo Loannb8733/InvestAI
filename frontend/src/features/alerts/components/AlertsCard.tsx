@@ -59,8 +59,8 @@ export default function AlertsCard({ alerts, onCreate, ...props }: AlertsCardPro
         ) : (
           <EmptyState
             icon={Bell}
-            title="Reste informé sans surveiller"
-            description="Crée une première alerte et laisse InvestAI te prévenir dès qu'un actif franchit le seuil qui compte pour toi."
+            title="Restez informé sans surveiller"
+            description="Créez une première alerte et laissez InvestAI vous prévenir dès qu'un actif franchit le seuil qui compte pour vous."
             action={
               <Button onClick={onCreate}>
                 <Plus className="h-4 w-4 mr-2" />

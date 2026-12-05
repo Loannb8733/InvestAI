@@ -25,8 +25,8 @@ export default function AlertsPage() {
   }, [fetchCurrentUser])
 
   const alerts = useAlerts()
-  const { data: conditions } = useAlertConditions()
-  const { data: summary } = useAlertSummary()
+  const { data: conditions, isError: conditionsMissing } = useAlertConditions()
+  const { data: summary, isError: summaryMissing } = useAlertSummary()
   const { data: assets } = useAssetList()
   const update = useUpdateAlert()
   const remove = useDeleteAlert()
@@ -54,11 +54,12 @@ export default function AlertsPage() {
             {check.isPending ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <RefreshCw className="h-4 w-4 mr-2" />}
             Vérifier
           </Button>
-          <AlertFormDialog open={isCreateOpen} onOpenChange={setIsCreateOpen} conditions={conditions} assets={assets} />
+          <AlertFormDialog open={isCreateOpen} onOpenChange={setIsCreateOpen} conditions={conditions} assets={assets} disabled={conditionsMissing} />
         </div>
       </div>
 
       {summary && <AlertsSummary summary={summary} />}
+      {summaryMissing && <p className="text-sm text-muted-foreground">Résumé indisponible.</p>}
 
       <AlertsCard
         alerts={alerts.data}
@@ -70,7 +71,7 @@ export default function AlertsPage() {
 
       <TelegramCard />
 
-      <ConditionTypesCard conditions={conditions} />
+      <ConditionTypesCard conditions={conditions} unavailable={conditionsMissing} />
       <DeleteAlertDialog target={deleteTarget} onConfirm={(alert) => remove.mutate(alert.id)} onClose={() => setDeleteTarget(null)} />
     </div>
   )

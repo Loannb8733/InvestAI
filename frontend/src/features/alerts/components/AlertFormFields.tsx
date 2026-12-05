@@ -29,7 +29,7 @@ function ConditionField({ form, conditions, update }: Omit<FieldsProps, 'assets'
           update({ condition: value, asset_id: isPortfolioCondition(conditions, value) ? '' : form.asset_id })
         }
       >
-        <SelectTrigger>
+        <SelectTrigger id="condition">
           <SelectValue placeholder="Sélectionner une condition" />
         </SelectTrigger>
         <SelectContent>
@@ -50,7 +50,7 @@ function AssetField({ form, assets, update }: Omit<FieldsProps, 'conditions'>) {
     <div className="grid gap-2">
       <Label htmlFor="asset">Actif</Label>
       <Select value={form.asset_id} onValueChange={(value) => update({ asset_id: value })}>
-        <SelectTrigger>
+        <SelectTrigger id="asset">
           <SelectValue placeholder="Sélectionner un actif" />
         </SelectTrigger>
         <SelectContent>
@@ -85,13 +85,12 @@ function ThresholdField({ form, conditions, update }: Omit<FieldsProps, 'assets'
           </div>
         ) : (
           <Select value={form.currency} onValueChange={(value) => update({ currency: value })}>
-            <SelectTrigger className="w-24">
+            <SelectTrigger className="w-24" aria-label="Devise">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="EUR">EUR</SelectItem>
               <SelectItem value="USD">USD</SelectItem>
-              <SelectItem value="%">%</SelectItem>
             </SelectContent>
           </Select>
         )}
@@ -126,12 +125,12 @@ export default function AlertFormFields(props: FieldsProps) {
           <p className="text-sm text-muted-foreground">
             {form.condition === 'target_break_even'
               ? 'Le seuil est calculé automatiquement à partir du prix de revient (frais inclus).'
-              : 'Alerte déclenchée si la contribution au risque augmente de plus de 20% en 24h.'}
+              : 'Alerte déclenchée si la contribution au risque augmente de plus de 20 % en 24 h.'}
           </p>
         </div>
       )}
       <NotifySwitch id="notify_email" label="Notification email" checked={form.notify_email} onChange={(checked) => update({ notify_email: checked })} />
-      <NotifySwitch id="notify_in_app" label="Notification in-app" checked={form.notify_in_app} onChange={(checked) => update({ notify_in_app: checked })} />
+      <NotifySwitch id="notify_in_app" label="Notification dans l'application" checked={form.notify_in_app} onChange={(checked) => update({ notify_in_app: checked })} />
     </div>
   )
 }

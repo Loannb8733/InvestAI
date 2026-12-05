@@ -51,7 +51,7 @@ export default function TelegramCard() {
       <CardContent className="space-y-4">
         <div className="rounded-lg border bg-muted/50 p-3">
           <p className="text-sm text-muted-foreground">
-            1. Envoyez un message \u00e0 <strong>@investai_alerts_bot</strong> sur Telegram<br />
+            1. Envoyez un message à <strong>@investai_alerts_bot</strong> sur Telegram<br />
             2. Entrez votre Chat ID ci-dessous et activez les notifications
           </p>
         </div>
@@ -59,7 +59,7 @@ export default function TelegramCard() {
           <Label htmlFor="telegram_chat_id">Chat ID Telegram</Label>
           <Input id="telegram_chat_id" placeholder="Ex: 6504620108" value={chatId} onChange={(e) => setChatId(e.target.value)} />
           {chatId && !chatIdValid && (
-            <p className="text-xs text-destructive">Le Chat ID doit \u00eatre un nombre</p>
+            <p className="text-xs text-destructive">Le Chat ID doit être un nombre</p>
           )}
         </div>
         <div className="flex items-center justify-between">

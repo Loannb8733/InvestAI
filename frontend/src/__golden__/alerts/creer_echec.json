@@ -1,13 +1,9 @@
 {
   "toasts": [
     {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    },
-    {
-      "title": "Erreur lors de la création de l'alerte",
-      "variant": "destructive"
+      "variant": "destructive",
+      "title": "Alerte non créée",
+      "description": "Le serveur n’a pas répondu. Réessayez dans un instant."
     }
   ],
   "open": true

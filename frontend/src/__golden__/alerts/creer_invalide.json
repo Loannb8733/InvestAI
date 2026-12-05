@@ -1,13 +1,9 @@
 {
   "toasts": [
     {
-      "title": "Erreur de validation",
-      "description": "Données invalides. Vérifiez les champs.",
-      "variant": "destructive"
-    },
-    {
-      "title": "Erreur lors de la création de l'alerte",
-      "variant": "destructive"
+      "variant": "destructive",
+      "title": "Alerte non créée",
+      "description": "Le seuil doit être supérieur à 0 pour cette condition"
     }
   ],
   "open": true
