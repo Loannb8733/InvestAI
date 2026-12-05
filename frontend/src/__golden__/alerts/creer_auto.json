@@ -1,0 +1,39 @@
+{
+  "fields": [
+    "Créer une alerte",
+    "Configurez une alerte pour être notifié des variations de prix",
+    "Nom de l'alerte",
+    "Condition",
+    "Retour au break-even",
+    "Actif",
+    "ETH",
+    "-",
+    "Ethereum",
+    "Le seuil est calculé automatiquement à partir du prix de revient (frais inclus).",
+    "Notification email",
+    "Notification in-app",
+    "Annuler",
+    "Créer",
+    "Fermer"
+  ],
+  "calls": [
+    {
+      "method": "POST",
+      "url": "/alerts",
+      "body": {
+        "asset_id": "id2",
+        "name": "ETH rentable",
+        "condition": "target_break_even",
+        "threshold": 0,
+        "currency": "EUR",
+        "notify_email": true,
+        "notify_in_app": true
+      }
+    }
+  ],
+  "toasts": [
+    {
+      "title": "Alerte créée avec succès"
+    }
+  ]
+}

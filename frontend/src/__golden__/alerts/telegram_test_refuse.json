@@ -1,0 +1,13 @@
+{
+  "toasts": [
+    {
+      "title": "Erreur serveur",
+      "description": "Échec de l'envoi. Vérifiez votre chat_id Telegram.",
+      "variant": "destructive"
+    },
+    {
+      "title": "Request failed with status code 502",
+      "variant": "destructive"
+    }
+  ]
+}

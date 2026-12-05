@@ -1,0 +1,10 @@
+{
+  "calls": [],
+  "toasts": [
+    {
+      "title": "Veuillez remplir le seuil",
+      "variant": "destructive"
+    }
+  ],
+  "open": true
+}

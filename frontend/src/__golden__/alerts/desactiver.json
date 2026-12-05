@@ -1,0 +1,35 @@
+{
+  "calls": [
+    {
+      "method": "PATCH",
+      "url": "/alerts/id1",
+      "body": {
+        "is_active": false
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/alerts",
+      "params": {
+        "active_only": false
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/alerts/conditions"
+    },
+    {
+      "method": "GET",
+      "url": "/alerts/summary"
+    },
+    {
+      "method": "GET",
+      "url": "/alerts/summary"
+    }
+  ],
+  "toasts": [
+    {
+      "title": "Alerte mise à jour"
+    }
+  ]
+}

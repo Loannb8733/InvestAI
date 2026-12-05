@@ -1,0 +1,13 @@
+{
+  "calls": [
+    {
+      "method": "POST",
+      "url": "/notifications/telegram/test"
+    }
+  ],
+  "toasts": [
+    {
+      "title": "Message de test envoyé sur Telegram"
+    }
+  ]
+}

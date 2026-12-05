@@ -1,0 +1,16 @@
+{
+  "disabled": true,
+  "text": [
+    "Notifications Telegram",
+    "Recevez vos alertes directement sur Telegram",
+    "Non configuré",
+    "1. Envoyez un message \\u00e0",
+    "@investai_alerts_bot",
+    "sur Telegram",
+    "2. Entrez votre Chat ID ci-dessous et activez les notifications",
+    "Chat ID Telegram",
+    "Le Chat ID doit \\u00eatre un nombre",
+    "Activer les notifications Telegram",
+    "Enregistrer"
+  ]
+}

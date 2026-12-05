@@ -1,0 +1,21 @@
+{
+  "calls": [
+    {
+      "method": "PATCH",
+      "url": "/auth/me",
+      "body": {
+        "telegram_chat_id": "6504620108",
+        "telegram_enabled": true
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/auth/me"
+    }
+  ],
+  "toasts": [
+    {
+      "title": "Configuration Telegram enregistrée"
+    }
+  ]
+}

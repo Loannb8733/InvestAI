@@ -1,0 +1,23 @@
+{
+  "calls": [
+    {
+      "method": "POST",
+      "url": "/alerts",
+      "body": {
+        "asset_id": "id0",
+        "name": "BTC haut",
+        "condition": "price_above",
+        "threshold": 50000,
+        "currency": "USD",
+        "notify_email": true,
+        "notify_in_app": true
+      }
+    }
+  ],
+  "toasts": [
+    {
+      "title": "Alerte créée avec succès"
+    }
+  ],
+  "open": false
+}

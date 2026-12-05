@@ -1,0 +1,19 @@
+{
+  "toasts": [
+    {
+      "title": "Erreur serveur",
+      "description": "boom",
+      "variant": "destructive"
+    },
+    {
+      "variant": "destructive",
+      "title": "Erreur de chargement",
+      "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
+    }
+  ],
+  "text": [
+    "Impossible de charger les alertes",
+    "La requête a échoué : Request failed with status code 500",
+    "Réessayer"
+  ]
+}
