@@ -1,0 +1,25 @@
+{
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/calendar",
+      "params": {
+        "show_completed": true
+      }
+    }
+  ],
+  "text": [
+    "Intérêts septembre",
+    "En retard",
+    "mar. 01 sept. 2026",
+    "+",
+    "50,00 €",
+    "Interet",
+    "Loyer T2",
+    "Récurrent",
+    "lun. 05 oct. 2026",
+    "+",
+    "800,00 €",
+    "Loyer"
+  ]
+}

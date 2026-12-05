@@ -1,0 +1,138 @@
+{
+  "toasts": [
+    {
+      "title": "Erreur serveur",
+      "description": "boom",
+      "variant": "destructive"
+    },
+    {
+      "title": "Erreur serveur",
+      "description": "boom",
+      "variant": "destructive"
+    },
+    {
+      "title": "Erreur serveur",
+      "description": "boom",
+      "variant": "destructive"
+    },
+    {
+      "title": "Erreur serveur",
+      "description": "boom",
+      "variant": "destructive"
+    },
+    {
+      "title": "Erreur serveur",
+      "description": "boom",
+      "variant": "destructive"
+    },
+    {
+      "variant": "destructive",
+      "title": "Erreur de chargement",
+      "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
+    },
+    {
+      "variant": "destructive",
+      "title": "Erreur de chargement",
+      "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
+    },
+    {
+      "variant": "destructive",
+      "title": "Erreur de chargement",
+      "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
+    },
+    {
+      "variant": "destructive",
+      "title": "Erreur de chargement",
+      "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
+    },
+    {
+      "variant": "destructive",
+      "title": "Erreur de chargement",
+      "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
+    }
+  ],
+  "text": [
+    "Calendrier",
+    "Gérez vos échéances et événements financiers.",
+    "Ajouter les échéances fiscales FR",
+    "Nouvel événement",
+    "Afficher les complétés",
+    "Revenus uniquement",
+    "Intérêts septembre",
+    "En retard",
+    "mar. 01 sept. 2026",
+    "+",
+    "50,00 €",
+    "Loyer T2",
+    "Récurrent",
+    "En retard",
+    "lun. 05 oct. 2026",
+    "+",
+    "800,00 €",
+    "Point hebdo",
+    "Récurrent",
+    "En retard",
+    "sam. 10 oct. 2026",
+    "Échéance nulle",
+    "mar. 20 oct. 2026",
+    "0",
+    "Sans fuseau",
+    "dim. 25 oct. 2026",
+    "Dividende AAPL",
+    "dim. 15 nov. 2026",
+    "- T4",
+    "+",
+    "12,50 €",
+    "Coupon Lofts : +17.50 €",
+    "Crowdfunding",
+    "mar. 01 déc. 2026",
+    "- Anaxago Capital : 0.00 € + Intérêts nets : 17.50 €",
+    "+",
+    "17,50 €",
+    "Coupon US",
+    "mar. 01 déc. 2026",
+    "+",
+    "100,00 $US",
+    "Coupon Résidence des Tilleuls : +17.50 €",
+    "Crowdfunding",
+    "ven. 01 janv. 2027",
+    "- Anaxago Capital : 0.00 € + Intérêts nets : 17.50 €",
+    "+",
+    "17,50 €",
+    "Coupon Lofts : +17.50 €",
+    "Crowdfunding",
+    "lun. 01 mars 2027",
+    "- Anaxago Capital : 0.00 € + Intérêts nets : 17.50 €",
+    "+",
+    "17,50 €",
+    "Coupon Résidence des Tilleuls : +17.50 €",
+    "Crowdfunding",
+    "jeu. 01 avr. 2027",
+    "- Anaxago Capital : 0.00 € + Intérêts nets : 17.50 €",
+    "+",
+    "17,50 €",
+    "Remboursement Lofts : +1017.50 €",
+    "Crowdfunding",
+    "mar. 01 juin 2027",
+    "- Anaxago Capital : 1000.00 € + Intérêts nets : 17.50 €",
+    "+",
+    "1 017,50 €",
+    "Coupon Résidence des Tilleuls : +17.50 €",
+    "Crowdfunding",
+    "jeu. 01 juil. 2027",
+    "- Anaxago Capital : 0.00 € + Intérêts nets : 17.50 €",
+    "+",
+    "17,50 €",
+    "Remboursement Résidence des Tilleuls : +1017.50 €",
+    "Crowdfunding",
+    "ven. 01 oct. 2027",
+    "- Anaxago Capital : 1000.00 € + Intérêts nets : 17.50 €",
+    "+",
+    "1 017,50 €",
+    "Bonus bissextile",
+    "Récurrent",
+    "mar. 29 févr. 2028",
+    "+",
+    "5,00 €"
+  ]
+}

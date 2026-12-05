@@ -1,0 +1,52 @@
+{
+  "text": [
+    "Nouvel événement",
+    "Ajoutez un nouvel événement à votre calendrier.",
+    "Titre *",
+    "Type *",
+    "Autre",
+    "Dividende",
+    "Loyer",
+    "Interet",
+    "Echeance",
+    "Reequilibrage",
+    "Echeance fiscale",
+    "Rappel",
+    "Autre",
+    "Date *",
+    "Montant",
+    "Devise",
+    "EUR",
+    "EUR",
+    "USD",
+    "GBP",
+    "Description",
+    "Événement récurrent",
+    "Fréquence de récurrence",
+    "Sélectionnez une fréquence",
+    "Quotidien",
+    "Hebdomadaire",
+    "Mensuel",
+    "Annuel",
+    "Annuler",
+    "Créer",
+    "Fermer"
+  ],
+  "values": {
+    "title": "",
+    "date": "",
+    "amount": "",
+    "description": "",
+    "recurring": "false",
+    "selects": [
+      "Autre",
+      "EUR",
+      "Sélectionnez une fréquence"
+    ],
+    "labelled": [
+      0,
+      0,
+      0
+    ]
+  }
+}

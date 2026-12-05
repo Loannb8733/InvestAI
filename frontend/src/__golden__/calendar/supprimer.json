@@ -1,0 +1,48 @@
+{
+  "question": [
+    [
+      "Supprimer cet événement ?"
+    ]
+  ],
+  "calls": [
+    {
+      "method": "DELETE",
+      "url": "/calendar/id3"
+    },
+    {
+      "method": "GET",
+      "url": "/calendar/event-types"
+    },
+    {
+      "method": "GET",
+      "url": "/calendar",
+      "params": {
+        "show_completed": false
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/calendar/upcoming",
+      "params": {
+        "days": 30
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/calendar/summary"
+    },
+    {
+      "method": "GET",
+      "url": "/calendar/passive-income"
+    },
+    {
+      "method": "GET",
+      "url": "/predictions/events"
+    }
+  ],
+  "toasts": [
+    {
+      "title": "Événement supprimé"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "values": {
+    "title": "Loyer T2",
+    "date": "2026-10-05T09:00",
+    "amount": "800",
+    "description": "",
+    "recurring": "true",
+    "selects": [
+      "Loyer",
+      "EUR",
+      ""
+    ],
+    "labelled": [
+      0,
+      0,
+      0
+    ]
+  }
+}

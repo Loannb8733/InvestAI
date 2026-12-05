@@ -1,0 +1,60 @@
+{
+  "monthly": [
+    {
+      "amount": 0,
+      "month": "2026-10"
+    },
+    {
+      "amount": 812.5,
+      "month": "2026-11"
+    },
+    {
+      "amount": 817.5,
+      "month": "2026-12"
+    },
+    {
+      "amount": 817.5,
+      "month": "2027-01"
+    },
+    {
+      "amount": 800,
+      "month": "2027-02"
+    },
+    {
+      "amount": 817.5,
+      "month": "2027-03"
+    },
+    {
+      "amount": 817.5,
+      "month": "2027-04"
+    },
+    {
+      "amount": 800,
+      "month": "2027-05"
+    },
+    {
+      "amount": 817.5,
+      "month": "2027-06"
+    },
+    {
+      "amount": 817.5,
+      "month": "2027-07"
+    },
+    {
+      "amount": 800,
+      "month": "2027-08"
+    },
+    {
+      "amount": 800,
+      "month": "2027-09"
+    }
+  ],
+  "sources": {
+    "crowdfunding": 105,
+    "events": 8812.5
+  },
+  "total_12m": 8917.5,
+  "unconverted_currencies": [
+    "USD"
+  ]
+}

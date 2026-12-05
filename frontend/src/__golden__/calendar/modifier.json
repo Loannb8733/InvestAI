@@ -1,0 +1,22 @@
+{
+  "calls": [
+    {
+      "method": "PATCH",
+      "url": "/calendar/id0",
+      "body": {
+        "title": "Dividende Apple",
+        "description": "T4",
+        "event_type": "dividend",
+        "event_date": "2026-11-15T09:00",
+        "is_recurring": false,
+        "amount": 13,
+        "currency": "USD"
+      }
+    }
+  ],
+  "toasts": [
+    {
+      "title": "Événement mis à jour"
+    }
+  ]
+}
