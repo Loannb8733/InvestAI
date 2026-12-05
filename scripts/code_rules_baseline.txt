@@ -60,7 +60,6 @@ comments	frontend/src/lib/oklch.ts
 comments	frontend/src/lib/platforms.ts
 comments	frontend/src/lib/queryKeys.ts
 comments	frontend/src/lib/utils.ts
-comments	frontend/src/pages/AlertsPage.tsx
 comments	frontend/src/pages/CalendarPage.tsx
 comments	frontend/src/pages/CrowdfundingAuditLabPage.tsx
 comments	frontend/src/pages/CrowdfundingDashboardPage.tsx
@@ -89,7 +88,6 @@ too-long	frontend/src/components/simulations/DcaTab.tsx
 too-long	frontend/src/components/simulations/FireTab.tsx
 too-long	frontend/src/components/simulations/MonteCarloTab.tsx
 too-long	frontend/src/components/simulations/ProjectionTab.tsx
-too-long	frontend/src/pages/AlertsPage.tsx
 too-long	frontend/src/pages/CalendarPage.tsx
 too-long	frontend/src/pages/CrowdfundingAuditLabPage.tsx
 too-long	frontend/src/pages/CrowdfundingDashboardPage.tsx
