@@ -107,6 +107,7 @@ export const queryKeys = {
     upcoming: (days?: number) =>
       [...queryKeys.calendar.all, 'upcoming', ...(days !== undefined ? [days] : [])] as const,
     summary: ['calendar', 'summary'] as const,
+    passiveIncome: ['calendar', 'passive-income'] as const,
     eventTypes: ['calendar', 'eventTypes'] as const,
     marketEvents: ['calendar', 'marketEvents'] as const,
   },

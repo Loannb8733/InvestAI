@@ -97,16 +97,6 @@ export const insightsApi = {
   },
 }
 
-// Predictions API
-export const predictionsApi = {
-
-  getMarketEvents: async () => {
-    const response = await api.get('/predictions/events')
-    return response.data
-  },
-
-}
-
 // Reports API
 export interface RebalancingDriftCategory {
   category: string
@@ -251,84 +241,6 @@ export const reportsApi = {
       responseType: 'blob',
     })
     return response.data
-  },
-}
-
-// Notes API
-// Calendar API
-export const calendarApi = {
-  getEventTypes: async () => {
-    const response = await api.get('/calendar/event-types')
-    return response.data
-  },
-
-  getSummary: async () => {
-    const response = await api.get('/calendar/summary')
-    return response.data
-  },
-
-  getPassiveIncome: async () => {
-    const response = await api.get('/calendar/passive-income')
-    return response.data
-  },
-
-  getUpcoming: async (days: number = 30) => {
-    const response = await api.get('/calendar/upcoming', { params: { days } })
-    return response.data
-  },
-
-  list: async (params?: {
-    start_date?: string
-    end_date?: string
-    event_type?: string
-    show_completed?: boolean
-    income_only?: boolean
-  }) => {
-    const response = await api.get('/calendar', { params })
-    return response.data
-  },
-
-  create: async (data: {
-    title: string
-    description?: string
-    event_type: string
-    event_date: string
-    is_recurring?: boolean
-    recurrence_rule?: string
-    amount?: number
-    currency?: string
-  }) => {
-    const response = await api.post('/calendar', data)
-    return response.data
-  },
-
-  get: async (id: string) => {
-    const response = await api.get(`/calendar/${id}`)
-    return response.data
-  },
-
-  update: async (id: string, data: {
-    title?: string
-    description?: string
-    event_type?: string
-    event_date?: string
-    is_recurring?: boolean
-    recurrence_rule?: string
-    amount?: number
-    currency?: string
-    is_completed?: boolean
-  }) => {
-    const response = await api.patch(`/calendar/${id}`, data)
-    return response.data
-  },
-
-  complete: async (id: string) => {
-    const response = await api.post(`/calendar/${id}/complete`)
-    return response.data
-  },
-
-  delete: async (id: string) => {
-    await api.delete(`/calendar/${id}`)
   },
 }
 
