@@ -1,13 +1,9 @@
 {
   "toasts": [
     {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    },
-    {
-      "title": "Erreur lors de la vérification",
-      "variant": "destructive"
+      "variant": "destructive",
+      "title": "Vérification impossible",
+      "description": "Le serveur n’a pas répondu. Réessayez dans un instant."
     }
   ]
 }

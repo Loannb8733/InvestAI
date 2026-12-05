@@ -21,9 +21,10 @@ interface AlertFormDialogProps {
   onOpenChange: (open: boolean) => void
   conditions: ConditionInfo[] | undefined
   assets: AssetOption[] | undefined
+  disabled: boolean
 }
 
-export default function AlertFormDialog({ open, onOpenChange, conditions, assets }: AlertFormDialogProps) {
+export default function AlertFormDialog({ open, onOpenChange, conditions, assets, disabled }: AlertFormDialogProps) {
   const [form, setForm] = useState<AlertForm>(EMPTY_FORM)
   const create = useCreateAlert(() => {
     onOpenChange(false)
@@ -42,7 +43,7 @@ export default function AlertFormDialog({ open, onOpenChange, conditions, assets
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogTrigger asChild>
-        <Button>
+        <Button disabled={disabled}>
           <Plus className="h-4 w-4 mr-2" />
           Nouvelle alerte
         </Button>

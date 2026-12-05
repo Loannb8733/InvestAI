@@ -1,13 +1,9 @@
 {
   "toasts": [
     {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    },
-    {
-      "title": "Erreur lors de la suppression",
-      "variant": "destructive"
+      "variant": "destructive",
+      "title": "Alerte non supprimée",
+      "description": "Le serveur n’a pas répondu. Réessayez dans un instant."
     }
   ]
 }

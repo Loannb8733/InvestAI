@@ -1,13 +1,9 @@
 {
   "toasts": [
     {
-      "title": "Erreur 400",
-      "description": "Telegram non configuré pour votre compte. Ajoutez votre chat_id dans votre profil.",
-      "variant": "destructive"
-    },
-    {
-      "title": "Request failed with status code 400",
-      "variant": "destructive"
+      "variant": "destructive",
+      "title": "Test Telegram non envoyé",
+      "description": "Telegram non configuré pour votre compte. Ajoutez votre chat_id dans votre profil."
     }
   ]
 }

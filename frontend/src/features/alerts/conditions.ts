@@ -15,9 +15,22 @@ export const conditionLabel = (conditions: ConditionInfo[] | undefined, value: s
   find(conditions, value)?.label || value
 
 const PLACEHOLDERS: Record<string, string> = {
-  concentration_hhi: 'Ex : 0.30',
+  concentration_hhi: 'Ex : 0,30',
   portfolio_drawdown: 'Ex : 15',
   allocation_drift: 'Ex : 10',
 }
 
-export const thresholdPlaceholder = (condition: string) => PLACEHOLDERS[condition] ?? 'Ex: 50000'
+export const thresholdPlaceholder = (condition: string) => PLACEHOLDERS[condition] ?? 'Ex : 50000'
+
+const plain = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 })
+const share = new Intl.NumberFormat('fr-FR', { style: 'percent', maximumFractionDigits: 2 })
+const pct = (value: number) => share.format(value / 100)
+
+export const VOLATILITY_TRIGGER = `Auto (> ${pct(20)})`
+
+export function thresholdText(condition: string, threshold: number): string | null {
+  if (condition === 'allocation_drift') return `${plain.format(threshold)} pts`
+  if (condition === 'concentration_hhi') return plain.format(threshold)
+  if (condition === 'portfolio_drawdown' || condition.includes('percent') || condition.includes('change')) return pct(threshold)
+  return null
+}

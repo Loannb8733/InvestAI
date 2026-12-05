@@ -16,14 +16,6 @@
     },
     {
       "method": "GET",
-      "url": "/alerts/conditions"
-    },
-    {
-      "method": "GET",
-      "url": "/alerts/summary"
-    },
-    {
-      "method": "GET",
       "url": "/alerts/summary"
     }
   ],
