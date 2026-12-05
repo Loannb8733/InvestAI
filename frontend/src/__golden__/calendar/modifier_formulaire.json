@@ -1,0 +1,53 @@
+{
+  "text": [
+    "Modifier l'événement",
+    "Modifiez les informations de l'événement.",
+    "Titre *",
+    "Type *",
+    "Dividende",
+    "Dividende",
+    "Loyer",
+    "Interet",
+    "Echeance",
+    "Reequilibrage",
+    "Echeance fiscale",
+    "Rappel",
+    "Autre",
+    "Date *",
+    "Montant",
+    "Devise",
+    "EUR",
+    "EUR",
+    "USD",
+    "GBP",
+    "Description",
+    "T4",
+    "Événement récurrent",
+    "Fréquence de récurrence",
+    "Sélectionnez une fréquence",
+    "Quotidien",
+    "Hebdomadaire",
+    "Mensuel",
+    "Annuel",
+    "Annuler",
+    "Enregistrer",
+    "Fermer"
+  ],
+  "values": {
+    "title": "Dividende AAPL",
+    "date": "2026-11-15T09:00",
+    "amount": "12.5",
+    "description": "T4",
+    "recurring": "false",
+    "selects": [
+      "Dividende",
+      "EUR",
+      "Sélectionnez une fréquence"
+    ],
+    "labelled": [
+      0,
+      0,
+      0
+    ]
+  }
+}

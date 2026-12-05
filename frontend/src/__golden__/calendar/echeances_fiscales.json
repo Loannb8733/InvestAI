@@ -1,0 +1,44 @@
+{
+  "calls": [
+    {
+      "method": "POST",
+      "url": "/calendar/seed-tax-events"
+    },
+    {
+      "method": "GET",
+      "url": "/calendar/event-types"
+    },
+    {
+      "method": "GET",
+      "url": "/calendar",
+      "params": {
+        "show_completed": false
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/calendar/upcoming",
+      "params": {
+        "days": 30
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/calendar/summary"
+    },
+    {
+      "method": "GET",
+      "url": "/calendar/passive-income"
+    },
+    {
+      "method": "GET",
+      "url": "/predictions/events"
+    }
+  ],
+  "toasts": [
+    {
+      "title": "3 échéances fiscales ajoutées",
+      "description": "Dates indicatives — vérifiez sur impots.gouv.fr."
+    }
+  ]
+}

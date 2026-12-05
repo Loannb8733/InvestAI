@@ -1,0 +1,24 @@
+{
+  "calls": [
+    {
+      "method": "POST",
+      "url": "/calendar",
+      "body": {
+        "title": "Dividende AAPL",
+        "description": "T4",
+        "event_type": "dividend",
+        "event_date": "2026-11-15T09:00",
+        "is_recurring": true,
+        "recurrence_rule": "YEARLY",
+        "amount": 12.5,
+        "currency": "USD"
+      }
+    }
+  ],
+  "toasts": [
+    {
+      "title": "Événement créé",
+      "description": "L'événement a été ajouté."
+    }
+  ]
+}

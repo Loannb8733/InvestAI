@@ -1,0 +1,15 @@
+{
+  "toasts": [
+    {
+      "title": "Erreur de validation",
+      "description": "Données invalides. Vérifiez les champs.",
+      "variant": "destructive"
+    },
+    {
+      "variant": "destructive",
+      "title": "Erreur",
+      "description": "Impossible de créer l'événement."
+    }
+  ],
+  "open": true
+}

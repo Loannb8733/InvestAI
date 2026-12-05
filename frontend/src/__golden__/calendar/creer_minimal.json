@@ -1,0 +1,21 @@
+{
+  "calls": [
+    {
+      "method": "POST",
+      "url": "/calendar",
+      "body": {
+        "title": "Rappel",
+        "event_type": "other",
+        "event_date": "2026-10-30T08:00",
+        "is_recurring": false,
+        "currency": "EUR"
+      }
+    }
+  ],
+  "toasts": [
+    {
+      "title": "Événement créé",
+      "description": "L'événement a été ajouté."
+    }
+  ]
+}
