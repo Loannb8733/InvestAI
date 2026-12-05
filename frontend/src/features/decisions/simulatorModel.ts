@@ -1,4 +1,6 @@
-export type TemplateKind = 'dca' | 'vca' | 'profit_taking' | 'rebalance'
+import type { TemplateParams } from './types'
+
+export type TemplateKind = TemplateParams['template']
 export type Frequency = 'weekly' | 'biweekly' | 'monthly' | 'quarterly'
 
 export const TEMPLATE_OPTIONS: { value: TemplateKind; label: string; hint: string }[] = [
@@ -57,47 +59,8 @@ export function emptyForm(today: string): SimulatorForm {
   }
 }
 
-export interface ScheduleLine {
-  date: string | null
-  action: 'BUY' | 'SELL' | 'REVIEW'
-  symbol: string | null
-  amount: number | null
-  quantity: number | null
-  trigger_price: number | null
-  target_value: number | null
-  note: string
-}
-
-export interface Backtest {
-  available: boolean
-  reason: string | null
-  start_date: string | null
-  end_date: string | null
-  events_planned: number
-  events_simulated: number
-  missing_prices: number
-  invested_eur: number | null
-  withdrawn_eur: number | null
-  final_value_eur: number | null
-  pnl_eur: number | null
-  pnl_pct: number | null
-  benchmark_label: string | null
-  benchmark_value_eur: number | null
-  note: string
-}
-
-export interface Simulation {
-  template: TemplateKind
-  rule_summary: string
-  schedule: ScheduleLine[]
-  total_buy_eur: number
-  total_sell_eur: number
-  has_amounts_at_execution: boolean
-  backtest: Backtest | null
-  disclaimer: string
-}
-
 const num = (value: string) => Number(value.replace(',', '.'))
+const optional = (value: string) => (value.trim() ? num(value) : null)
 const symbolOf = (value: string) => value.trim().toUpperCase()
 const filled = (rows: Row[]) => rows.filter((r) => r.symbol.trim())
 
@@ -105,7 +68,7 @@ function cadence(form: SimulatorForm) {
   return { frequency: form.frequency, periods: num(form.periods), start_date: form.startDate }
 }
 
-export function toParams(form: SimulatorForm): Record<string, unknown> {
+export function toParams(form: SimulatorForm): TemplateParams {
   switch (form.template) {
     case 'dca':
       return {
@@ -119,7 +82,7 @@ export function toParams(form: SimulatorForm): Record<string, unknown> {
         template: 'vca',
         symbol: symbolOf(form.symbol),
         target_increment: num(form.amount),
-        max_per_period: form.maxPerPeriod.trim() ? num(form.maxPerPeriod) : null,
+        max_per_period: optional(form.maxPerPeriod),
         allow_sell: form.allowSell,
         ...cadence(form),
       }
@@ -136,10 +99,10 @@ export function toParams(form: SimulatorForm): Record<string, unknown> {
         lines: filled(form.rows).map((r) => ({
           symbol: symbolOf(r.symbol),
           target_pct: num(r.a),
-          current_value: r.b.trim() ? num(r.b) : 0,
+          current_value: optional(r.b) ?? 0,
         })),
-        contribution: form.contribution.trim() ? num(form.contribution) : 0,
-        threshold_pct: form.threshold.trim() ? num(form.threshold) : 0,
+        contribution: optional(form.contribution) ?? 0,
+        threshold_pct: optional(form.threshold) ?? 0,
         ...cadence(form),
       }
   }

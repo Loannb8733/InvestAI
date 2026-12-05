@@ -2,11 +2,12 @@ import { formatCurrency, formatDate } from '@/lib/utils'
 import { Badge } from '@/components/ui/badge'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { History, Info } from 'lucide-react'
-import { ACTION_LABELS, type Backtest, type Simulation } from './simulatorModel'
+import { ACTION_LABELS } from '../simulatorModel'
+import type { Simulation, SimulationBacktest } from '../types'
 
 const eur = (value: number | null | undefined) => (value == null ? '—' : formatCurrency(value, 'EUR'))
 
-function BacktestSummary({ backtest, template }: { backtest: Backtest; template: Simulation['template'] }) {
+function BacktestSummary({ backtest, template }: { backtest: SimulationBacktest; template: Simulation['template'] }) {
   if (!backtest.available) {
     return <p className="text-sm text-muted-foreground">Simulation passée indisponible : {backtest.reason}</p>
   }
@@ -44,7 +45,7 @@ function BacktestSummary({ backtest, template }: { backtest: Backtest; template:
           Référence « {backtest.benchmark_label} » : {eur(backtest.benchmark_value_eur)}
         </p>
       )}
-      {backtest.missing_prices > 0 && (
+      {(backtest.missing_prices ?? 0) > 0 && (
         <p className="text-xs text-muted-foreground">{backtest.missing_prices} prix manquant(s) : achats non simulés.</p>
       )}
       <p className="text-xs text-muted-foreground italic">{backtest.note}</p>
@@ -52,38 +53,44 @@ function BacktestSummary({ backtest, template }: { backtest: Backtest; template:
   )
 }
 
+function ScheduleTable({ schedule }: { schedule: Simulation['schedule'] }) {
+  return (
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Échéance</TableHead>
+          <TableHead>Opération</TableHead>
+          <TableHead>Actif</TableHead>
+          <TableHead className="text-right">Montant</TableHead>
+          <TableHead>Détail</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {schedule.map((line, idx) => (
+          <TableRow key={idx}>
+            <TableCell className="whitespace-nowrap">
+              {line.date ? formatDate(line.date) : `Cours ≥ ${eur(line.trigger_price)}`}
+            </TableCell>
+            <TableCell>
+              <Badge variant="outline">{ACTION_LABELS[line.action] ?? line.action}</Badge>
+            </TableCell>
+            <TableCell>{line.symbol ?? '—'}</TableCell>
+            <TableCell className="text-right whitespace-nowrap">
+              {line.amount != null ? eur(line.amount) : line.action === 'REVIEW' ? '—' : 'À l’échéance'}
+            </TableCell>
+            <TableCell className="text-xs text-muted-foreground">{line.note}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  )
+}
+
 export default function SimulationPreview({ simulation }: { simulation: Simulation }) {
   return (
     <section aria-label="Aperçu de l'échéancier" className="space-y-4 rounded-lg border border-border p-4">
       <p className="text-sm font-medium">{simulation.rule_summary}</p>
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>Échéance</TableHead>
-            <TableHead>Opération</TableHead>
-            <TableHead>Actif</TableHead>
-            <TableHead className="text-right">Montant</TableHead>
-            <TableHead>Détail</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {simulation.schedule.map((line, idx) => (
-            <TableRow key={idx}>
-              <TableCell className="whitespace-nowrap">
-                {line.date ? formatDate(line.date) : `Cours ≥ ${eur(line.trigger_price)}`}
-              </TableCell>
-              <TableCell>
-                <Badge variant="outline">{ACTION_LABELS[line.action] ?? line.action}</Badge>
-              </TableCell>
-              <TableCell>{line.symbol ?? '—'}</TableCell>
-              <TableCell className="text-right whitespace-nowrap">
-                {line.amount != null ? eur(line.amount) : line.action === 'REVIEW' ? '—' : 'À l’échéance'}
-              </TableCell>
-              <TableCell className="text-xs text-muted-foreground">{line.note}</TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
+      <ScheduleTable schedule={simulation.schedule} />
       <p className="text-sm">
         Total des achats prévus : <span className="font-medium">{eur(simulation.total_buy_eur)}</span>
         {simulation.total_sell_eur > 0 && (

@@ -262,7 +262,7 @@ class BacktestResult(BaseModel):
     note: str
 
 
-class SimulationResponse(BaseModel):
+class StrategySimulationResponse(BaseModel):
     template: str
     rule_summary: str
     schedule: list[ScheduleLine]

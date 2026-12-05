@@ -1,6 +1,6 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, screen } from '@testing-library/react'
-import DecisionsPillar from '@/components/intelligence/DecisionsPillar'
+import DecisionsPillar from '@/features/decisions/components/DecisionsPillar'
 import { http } from '@/shared/api/http'
 import { NOW, decisionsRoutes } from '@/test/decisionsFixtures'
 import { createFakeServer, ok, polyfillRadixPointer, visibleText } from '@/test/fakeServer'

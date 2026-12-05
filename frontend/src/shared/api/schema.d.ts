@@ -3047,6 +3047,17 @@ export interface components {
          * @enum {string}
          */
         ActionStatus: "PENDING" | "EXECUTED" | "SKIPPED";
+        /** ActionUpdateResponse */
+        ActionUpdateResponse: {
+            /** Id */
+            id: string;
+            /** Status */
+            status: string;
+            /** Amount */
+            amount: number | null;
+        } & {
+            [key: string]: unknown;
+        };
         /**
          * ActiveAlert
          * @description Une alerte active.
@@ -5275,6 +5286,19 @@ export interface components {
              */
             keep_in_reserve?: number;
         };
+        /** NonEvaluableAction */
+        NonEvaluableAction: {
+            /** Action Id */
+            action_id: string;
+            /** Symbol */
+            symbol: string | null;
+            /** Action */
+            action: string;
+            /** Reason */
+            reason: string;
+        } & {
+            [key: string]: unknown;
+        };
         /** NoteCreate */
         NoteCreate: {
             /** Title */
@@ -5487,6 +5511,37 @@ export interface components {
          * @enum {string}
          */
         PaymentType: "interest" | "capital" | "both" | "referral";
+        /** PerformanceLine */
+        PerformanceLine: {
+            /** Action Id */
+            action_id: string;
+            /** Symbol */
+            symbol: string;
+            /** Action */
+            action: string;
+            /** Direction */
+            direction: string;
+            /** Amount Eur */
+            amount_eur: number;
+            /** Executed At */
+            executed_at: string;
+            /** Price At Execution */
+            price_at_execution: number;
+            /** Price At Execution Date */
+            price_at_execution_date: string;
+            /** Current Price */
+            current_price: number;
+            /** Current Price Date */
+            current_price_date: string;
+            /** Pnl Eur */
+            pnl_eur: number;
+            /** Pnl Pct */
+            pnl_pct: number;
+            /** Baseline Eur */
+            baseline_eur: number;
+        } & {
+            [key: string]: unknown;
+        };
         /** PerformanceSummaryItem */
         PerformanceSummaryItem: {
             /** Symbol */
@@ -5584,6 +5639,15 @@ export interface components {
             notes: string | null;
             /** Created At */
             created_at: string | null;
+        } & {
+            [key: string]: unknown;
+        };
+        /** PlannedOrderStatusResponse */
+        PlannedOrderStatusResponse: {
+            /** Id */
+            id: string;
+            /** Status */
+            status: string;
         } & {
             [key: string]: unknown;
         };
@@ -6902,6 +6966,33 @@ export interface components {
             /** Backtest Start */
             backtest_start?: string | null;
         };
+        /** SimulationResponse */
+        SimulationResponse: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Description */
+            description: string | null;
+            /** Simulation Type */
+            simulation_type: string;
+            /** Parameters */
+            parameters: {
+                [key: string]: unknown;
+            };
+            /** Results */
+            results: {
+                [key: string]: unknown;
+            } | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
         /**
          * SimulationType
          * @enum {string}
@@ -7081,6 +7172,41 @@ export interface components {
         } & {
             [key: string]: unknown;
         };
+        /** StrategyPerformanceResponse */
+        StrategyPerformanceResponse: {
+            /** Strategy Id */
+            strategy_id: string;
+            /** Strategy Name */
+            strategy_name: string;
+            /** Strategy Status */
+            strategy_status: string;
+            /** Lines */
+            lines: components["schemas"]["PerformanceLine"][];
+            /** Non Evaluable */
+            non_evaluable: components["schemas"]["NonEvaluableAction"][];
+            /** Total Impact Eur */
+            total_impact_eur: number;
+            /** Baseline No Action Eur */
+            baseline_no_action_eur: number;
+            /** Vs Baseline Eur */
+            vs_baseline_eur: number;
+            /** Executed Count */
+            executed_count: number;
+            /** Skipped Count */
+            skipped_count: number;
+            /** Pending Count */
+            pending_count: number;
+            /** Non Evaluable Count */
+            non_evaluable_count: number;
+            /** Follow Rate Pct */
+            follow_rate_pct: number | null;
+            /** Evaluated Count */
+            evaluated_count: number;
+            /** Sell Note */
+            sell_note: string;
+        } & {
+            [key: string]: unknown;
+        };
         /**
          * StrategyResponse
          * @description ``rule_summary`` décrit la règle d'un modèle paramétré ; ``ai_reasoning``, ``market_regime`` et
@@ -7161,6 +7287,24 @@ export interface components {
             is_resilient: boolean;
         } & {
             [key: string]: unknown;
+        };
+        /** StrategySimulationResponse */
+        StrategySimulationResponse: {
+            /** Template */
+            template: string;
+            /** Rule Summary */
+            rule_summary: string;
+            /** Schedule */
+            schedule: components["schemas"]["ScheduleLine"][];
+            /** Total Buy Eur */
+            total_buy_eur: number;
+            /** Total Sell Eur */
+            total_sell_eur: number;
+            /** Has Amounts At Execution */
+            has_amounts_at_execution: boolean;
+            backtest?: components["schemas"]["BacktestResult"] | null;
+            /** Disclaimer */
+            disclaimer: string;
         };
         /**
          * StrategyStatus
@@ -7843,51 +7987,6 @@ export interface components {
             currency?: string;
             /** Description */
             description: string;
-        };
-        /** SimulationResponse */
-        app__domains__planning__simulations__schemas__SimulationResponse: {
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Name */
-            name: string;
-            /** Description */
-            description: string | null;
-            /** Simulation Type */
-            simulation_type: string;
-            /** Parameters */
-            parameters: {
-                [key: string]: unknown;
-            };
-            /** Results */
-            results: {
-                [key: string]: unknown;
-            } | null;
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-        };
-        /** SimulationResponse */
-        app__domains__strategies__schemas__SimulationResponse: {
-            /** Template */
-            template: string;
-            /** Rule Summary */
-            rule_summary: string;
-            /** Schedule */
-            schedule: components["schemas"]["ScheduleLine"][];
-            /** Total Buy Eur */
-            total_buy_eur: number;
-            /** Total Sell Eur */
-            total_sell_eur: number;
-            /** Has Amounts At Execution */
-            has_amounts_at_execution: boolean;
-            backtest?: components["schemas"]["BacktestResult"] | null;
-            /** Disclaimer */
-            disclaimer: string;
         };
     };
     responses: never;
@@ -10669,9 +10768,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
+                    "application/json": components["schemas"]["PlannedOrderStatusResponse"];
                 };
             };
             /** @description Validation Error */
@@ -11983,7 +12080,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__domains__planning__simulations__schemas__SimulationResponse"][];
+                    "application/json": components["schemas"]["SimulationResponse"][];
                 };
             };
             /** @description Validation Error */
@@ -12016,7 +12113,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__domains__planning__simulations__schemas__SimulationResponse"];
+                    "application/json": components["schemas"]["SimulationResponse"];
                 };
             };
             /** @description Validation Error */
@@ -12047,7 +12144,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__domains__planning__simulations__schemas__SimulationResponse"];
+                    "application/json": components["schemas"]["SimulationResponse"];
                 };
             };
             /** @description Validation Error */
@@ -13262,7 +13359,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__domains__strategies__schemas__SimulationResponse"];
+                    "application/json": components["schemas"]["StrategySimulationResponse"];
                 };
             };
             /** @description Validation Error */
@@ -13388,9 +13485,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
+                    "application/json": components["schemas"]["StrategyPerformanceResponse"];
                 };
             };
             /** @description Validation Error */
@@ -13425,9 +13520,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
+                    "application/json": components["schemas"]["ActionUpdateResponse"];
                 };
             };
             /** @description Validation Error */

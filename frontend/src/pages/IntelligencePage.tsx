@@ -30,7 +30,7 @@ import { LEGACY_TAB_MAP, TABS } from './intelligenceTabs'
 
 const RiskPerformancePillar = lazyWithRetry(() => import('@/features/analytics/components/RiskPerformancePillar'))
 const MarketSignalsPillar = lazyWithRetry(() => import('@/features/signals/components/MarketSignalsPillar'))
-const DecisionsPillar = lazyWithRetry(() => import('@/components/intelligence/DecisionsPillar'))
+const DecisionsPillar = lazyWithRetry(() => import('@/features/decisions/components/DecisionsPillar'))
 const AlertsPage = lazyWithRetry(() => import('@/pages/AlertsPage'))
 
 function TabLoader() {
