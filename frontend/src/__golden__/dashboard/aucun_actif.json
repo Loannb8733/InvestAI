@@ -1,0 +1,22 @@
+{
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/dashboard",
+      "params": {
+        "days": 0
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/crowdfunding/dashboard"
+    }
+  ],
+  "toasts": [],
+  "text": [
+    "Poche crypto",
+    "Bienvenue sur InvestAI !",
+    "Commencez par créer un portefeuille et ajouter vos premiers actifs pour voir apparaître vos métriques et analyses.",
+    "Créer mon premier portefeuille"
+  ]
+}
