@@ -3244,6 +3244,18 @@ export interface components {
             /** Notify In App */
             notify_in_app?: boolean | null;
         };
+        /**
+         * AllocationSlice
+         * @description Part d'une classe d'actifs dans le patrimoine.
+         */
+        AllocationSlice: {
+            /** Type */
+            type: string;
+            /** Value */
+            value: number;
+            /** Percentage */
+            percentage: number;
+        };
         /** AlphaReason */
         AlphaReason: {
             /** Label */
@@ -4357,6 +4369,26 @@ export interface components {
             rating: string;
         };
         /**
+         * DriftCategory
+         * @description Écart d'une classe crypto à sa cible.
+         */
+        DriftCategory: {
+            /** Category */
+            category: string;
+            /** Label */
+            label: string;
+            /** Current Value */
+            current_value: number;
+            /** Current Pct */
+            current_pct: number;
+            /** Target Pct */
+            target_pct: number;
+            /** Drift Pct */
+            drift_pct: number;
+            /** Drift Eur */
+            drift_eur: number;
+        };
+        /**
          * EarnAsset
          * @description Une position en staking.
          */
@@ -4422,19 +4454,13 @@ export interface components {
             /** Assets Count */
             assets_count: number;
             /** Allocation */
-            allocation: {
-                [key: string]: unknown;
-            }[];
+            allocation: components["schemas"]["AllocationSlice"][];
             /** Asset Allocation */
             asset_allocation: components["schemas"]["AssetAllocation"][];
             /** Top Performers */
-            top_performers: {
-                [key: string]: unknown;
-            }[];
+            top_performers: components["schemas"]["Performer"][];
             /** Worst Performers */
-            worst_performers: {
-                [key: string]: unknown;
-            }[];
+            worst_performers: components["schemas"]["Performer"][];
             /** Historical Data */
             historical_data: components["schemas"]["HistoricalDataPoint"][];
             /** Is Data Estimated */
@@ -5595,6 +5621,22 @@ export interface components {
             most_volatile: components["schemas"]["PerformanceSummaryItem"][];
         };
         /**
+         * Performer
+         * @description Actif parmi les meilleures ou les moins bonnes performances.
+         */
+        Performer: {
+            /** Symbol */
+            symbol: string;
+            /** Name */
+            name: string | null;
+            /** Asset Type */
+            asset_type: string;
+            /** Gain Loss Percent */
+            gain_loss_percent: number;
+            /** Current Value */
+            current_value: number;
+        };
+        /**
          * PlannedOrderCreate
          * @description Ordre planifié saisi depuis le frontend (ex. rééquilibrage MPT).
          */
@@ -6458,6 +6500,22 @@ export interface components {
         RebalanceResponse: {
             /** Orders */
             orders: components["schemas"]["RebalanceOrderResponse"][];
+        };
+        /**
+         * RebalancingDriftResponse
+         * @description Écart à l'allocation cible ; targets vaut null tant qu'aucune cible n'est définie.
+         */
+        RebalancingDriftResponse: {
+            /** Targets */
+            targets: {
+                [key: string]: number;
+            } | null;
+            /** Categories */
+            categories: components["schemas"]["DriftCategory"][];
+            /** Max Drift Pct */
+            max_drift_pct: number;
+            /** Total Crypto Value */
+            total_crypto_value: number;
         };
         /**
          * RebalancingOrderResponse
@@ -7504,6 +7562,48 @@ export interface components {
             withholding_gap: boolean;
             /** Nb Payments */
             nb_payments: number;
+        };
+        /**
+         * TaxSummaryResponse
+         * @description Synthèse 2086 de l'année ; flat_tax_30, ir_12_8 et ps_17_2 sont des alias dépréciés des montants PFU.
+         */
+        TaxSummaryResponse: {
+            /** Year */
+            year: number;
+            /** Nb Cessions */
+            nb_cessions: number;
+            /** Total Cessions */
+            total_cessions: number;
+            /** Total Plus Values */
+            total_plus_values: number;
+            /** Total Moins Values */
+            total_moins_values: number;
+            /** Net Plus Value */
+            net_plus_value: number;
+            /** Taxable Plus Value */
+            taxable_plus_value: number;
+            /** Exempt */
+            exempt: boolean;
+            /** Exemption Threshold */
+            exemption_threshold: number;
+            /** Pfu Rate */
+            pfu_rate: number;
+            /** Pfu Ir Rate */
+            pfu_ir_rate: number;
+            /** Pfu Ps Rate */
+            pfu_ps_rate: number;
+            /** Pfu Total */
+            pfu_total: number;
+            /** Pfu Ir */
+            pfu_ir: number;
+            /** Pfu Ps */
+            pfu_ps: number;
+            /** Flat Tax 30 */
+            flat_tax_30: number;
+            /** Ir 12 8 */
+            ir_12_8: number;
+            /** Ps 17 2 */
+            ps_17_2: number;
         };
         /** TemplateStrategyCreate */
         TemplateStrategyCreate: {
@@ -11060,7 +11160,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": unknown;
+                    "application/json": components["schemas"]["TaxSummaryResponse"];
                 };
             };
             /** @description Validation Error */
@@ -11412,7 +11512,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": unknown;
+                    "application/json": components["schemas"]["RebalancingDriftResponse"];
                 };
             };
         };

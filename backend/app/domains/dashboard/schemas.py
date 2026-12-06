@@ -1,5 +1,3 @@
-from typing import Any
-
 from pydantic import BaseModel
 
 
@@ -60,6 +58,24 @@ class AssetAllocation(BaseModel):
     gain_loss_percent: float
     avg_buy_price: float | None = None
     staked_quantity: float | None = None
+
+
+class AllocationSlice(BaseModel):
+    """Part d'une classe d'actifs dans le patrimoine."""
+
+    type: str
+    value: float | int
+    percentage: float | int
+
+
+class Performer(BaseModel):
+    """Actif parmi les meilleures ou les moins bonnes performances."""
+
+    symbol: str
+    name: str | None
+    asset_type: str
+    gain_loss_percent: float | int
+    current_value: float | int
 
 
 class CurrencyExposure(BaseModel):
@@ -182,10 +198,10 @@ class EnhancedDashboardResponse(BaseModel):
     period_twr_percent: float | None = None
     portfolios_count: int
     assets_count: int
-    allocation: list[dict[str, Any]]
+    allocation: list[AllocationSlice]
     asset_allocation: list[AssetAllocation]
-    top_performers: list[dict[str, Any]]
-    worst_performers: list[dict[str, Any]]
+    top_performers: list[Performer]
+    worst_performers: list[Performer]
     historical_data: list[HistoricalDataPoint]
     is_data_estimated: bool
     recent_transactions: list[RecentTransaction]

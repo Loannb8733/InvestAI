@@ -1,16 +1,10 @@
 import { memo } from 'react'
-import { useQuery } from '@tanstack/react-query'
-import { analyticsApi } from '@/services/api'
 import { getTrustColor, getTrustLabel, getTrustScore } from '@/lib/platforms'
 import { Shield, Loader2 } from 'lucide-react'
-import { queryKeys } from '@/lib/queryKeys'
+import { usePlatformDistribution } from '../queries'
 
 export default memo(function SecurityBadge() {
-  const { data, isLoading } = useQuery({
-    queryKey: queryKeys.platforms.distribution,
-    queryFn: () => analyticsApi.getPlatformDistribution(),
-    staleTime: 60_000,
-  })
+  const { data, isLoading } = usePlatformDistribution()
 
   if (isLoading) {
     return <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
@@ -18,7 +12,6 @@ export default memo(function SecurityBadge() {
 
   if (!data || data.length === 0) return null
 
-  // Weighted average trust score (weighted by value)
   const totalValue = data.reduce((sum, d) => sum + d.value, 0)
   if (totalValue === 0) return null
 

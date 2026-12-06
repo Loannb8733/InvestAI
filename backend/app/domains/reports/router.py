@@ -16,7 +16,7 @@ from app.domains.reports.performance_excel import render_performance_excel
 from app.domains.reports.performance_pdf import render_performance_pdf
 from app.domains.reports.rebalancing import RebalancingReport
 from app.domains.reports.rebalancing_pdf import render_rebalancing_pdf
-from app.domains.reports.schemas import RebalancingRequest
+from app.domains.reports.schemas import RebalancingDriftResponse, RebalancingRequest, TaxSummaryResponse
 from app.domains.reports.service import report_service
 from app.domains.reports.tax_excel import render_tax_excel
 from app.domains.reports.tax_pdf import render_tax_pdf
@@ -112,7 +112,7 @@ async def get_performance_report_excel(request: Request, user: CurrentUser, sess
     return _attachment(render_performance_excel(data), XLSX, f"rapport_performance_{_today()}.xlsx")
 
 
-@router.get("/tax/{year}/summary", response_model=None)
+@router.get("/tax/{year}/summary", response_model=TaxSummaryResponse)
 @limiter.limit("20/minute")
 async def get_tax_summary(request: Request, year: int, user: CurrentUser, session: Session) -> dict[str, Any]:
     """Synthèse 2086 en JSON : méthode du portefeuille, cessions crypto→fiat de l'année, PFU de l'année.
@@ -242,7 +242,7 @@ async def save_rebalancing_targets(
     return {"targets": user.target_allocations}
 
 
-@router.get("/rebalancing/drift", response_model=None)
+@router.get("/rebalancing/drift", response_model=RebalancingDriftResponse)
 @limiter.limit("30/minute")
 async def get_rebalancing_drift(request: Request, user: CurrentUser, session: Session) -> dict[str, Any]:
     """Écart à l'allocation cible pour le dashboard, sans estimation fiscale (pas de replay FIFO)."""

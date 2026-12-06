@@ -1,13 +1,12 @@
 import { memo, useMemo, useState } from 'react'
 import { ResponsivePie } from '@nivo/pie'
 import { motion, useReducedMotion } from 'motion/react'
-import { useQuery } from '@tanstack/react-query'
-import { analyticsApi, PlatformDistributionItem } from '@/services/api'
 import { formatCurrency } from '@/lib/utils'
 import { getTrustColor, getTrustLabel, getTrustScore } from '@/lib/platforms'
 import { Loader2, Shield } from 'lucide-react'
-import { useNivoTheme } from './nivo-theme'
-import { queryKeys } from '@/lib/queryKeys'
+import { useNivoTheme } from '@/components/charts/nivo-theme'
+import { usePlatformDistribution } from '../queries'
+import type { PlatformShare } from '../types'
 
 interface PlatformPieChartProps {
   onPlatformClick?: (platform: string | null) => void
@@ -18,15 +17,11 @@ export default memo(function PlatformPieChart({ onPlatformClick }: PlatformPieCh
   const { theme, color } = useNivoTheme()
   const [activeName, setActiveName] = useState<string | null>(null)
 
-  const { data, isLoading } = useQuery({
-    queryKey: queryKeys.platforms.distribution,
-    queryFn: () => analyticsApi.getPlatformDistribution(),
-    staleTime: 60_000,
-  })
+  const { data, isLoading } = usePlatformDistribution()
 
   const chartData = useMemo(
     () =>
-      (data || []).map((item: PlatformDistributionItem) => {
+      (data || []).map((item: PlatformShare) => {
         const score = item.trust_score ?? getTrustScore(item.name)
         return {
           id: item.name,

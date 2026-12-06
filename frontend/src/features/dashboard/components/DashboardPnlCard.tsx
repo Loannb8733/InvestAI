@@ -1,37 +1,12 @@
 import { useState } from 'react'
-import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router'
-import type { PnLBreakdown } from '@/types'
-import { reportsApi, type TaxSummary } from '@/services/api'
+import { useTaxSummary } from '../queries'
+import type { PnLBreakdown } from '../types'
 import { useInvestorProfile } from '@/features/identity/hooks'
-import { queryKeys } from '@/lib/queryKeys'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from '@/components/ui/tooltip'
 import { formatCurrency } from '@/lib/utils'
-import { Scale, Info, AlertTriangle } from 'lucide-react'
-
-function MetricTooltip({ children, content }: { children: React.ReactNode; content: string }) {
-  return (
-    <TooltipProvider delayDuration={100}>
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <span className="cursor-help inline-flex items-center gap-1">
-            {children}
-            <Info className="h-3 w-3 text-muted-foreground" />
-          </span>
-        </TooltipTrigger>
-        <TooltipContent className="max-w-xs">
-          <p className="text-sm">{content}</p>
-        </TooltipContent>
-      </Tooltip>
-    </TooltipProvider>
-  )
-}
+import MetricTooltip from './MetricTooltip'
+import { Scale, AlertTriangle } from 'lucide-react'
 
 interface DashboardPnlCardProps {
   pnlBreakdown: PnLBreakdown
@@ -47,26 +22,13 @@ export default function DashboardPnlCard({ pnlBreakdown, periodLabel, privacyMod
   const pc = (val: number) => privacyMode ? '••••••' : formatCurrency(val)
   const hasDividends = totalDividendIncome > 0
 
-  // Vraie base imposable : synthèse 2086 de l'année fiscale EN COURS
-  // (cessions crypto→fiat uniquement, méthode d'acquisition globale) — pas
-  // le « réalisé all-time × 30 % » qui cumulait toutes les années et incluait
-  // les conversions crypto↔crypto.
   const fiscalYear = new Date().getFullYear()
-  const { data: taxSummary } = useQuery<TaxSummary>({
-    queryKey: queryKeys.reports.taxSummary(fiscalYear),
-    queryFn: () => reportsApi.getTaxSummary(fiscalYear),
-    staleTime: 10 * 60_000, // calcul lourd côté back — 10 min de fraîcheur suffisent
-    meta: { suppressGlobalError: true }, // best-effort : fallback silencieux
-  })
+  const { data: taxSummary } = useTaxSummary(fiscalYear)
 
-  // TMI du profil investisseur (Réglages) : si renseignée, le mode barème
-  // affiche PS 17,2 % + IR à la TMI au lieu du seul plancher PS.
   const { data: investorProfile } = useInvestorProfile(10 * 60_000)
   const tmiRate = investorProfile?.tmi_rate ?? null
   const tmiPct = tmiRate != null ? Math.round(tmiRate * 100) : null
 
-  // PFU = flat tax 30 % sur la PV nette 2086 ; barème = PS 17,2 % toujours
-  // dus + IR à la TMI si connue (sinon plancher PS seul, jamais 0 fictif).
   const taxableBase = taxSummary ? Math.max(0, taxSummary.net_plus_value) : null
   const progressiveBase = taxableBase ?? Math.max(0, pnlBreakdown.realized_pnl)
   const progressiveRate = 0.172 + (tmiRate ?? 0)
@@ -77,7 +39,7 @@ export default function DashboardPnlCard({ pnlBreakdown, periodLabel, privacyMod
         : tmiRate != null
           ? progressiveBase * progressiveRate
           : Math.max(0, taxSummary.ps_17_2)
-      : // Fallback (synthèse indisponible) : ancien calcul conservateur all-time
+      :
         pnlBreakdown.realized_pnl > 0
         ? pnlBreakdown.realized_pnl * (taxMode === 'pfu' ? 0.3 : progressiveRate)
         : 0
@@ -160,7 +122,6 @@ export default function DashboardPnlCard({ pnlBreakdown, periodLabel, privacyMod
         )}
         {hasTaxSection && (
           <div className="mt-4 pt-3 border-t border-border/50">
-            {/* Tax mode toggle */}
             <div className="flex items-center gap-2 mb-3">
               <span className="text-xs text-muted-foreground">Régime fiscal :</span>
               <div className="inline-flex rounded-md border border-border text-xs">
@@ -225,7 +186,6 @@ export default function DashboardPnlCard({ pnlBreakdown, periodLabel, privacyMod
               </div>
             </div>
 
-            {/* Fiscal disclaimer banner */}
             <div className="mt-3 flex items-start gap-2 rounded-md bg-warning/10 border border-warning/20 px-3 py-2">
               <AlertTriangle className="h-4 w-4 text-warning shrink-0 mt-0.5" />
               <p className="text-[11px] text-warning dark:text-warning leading-tight">

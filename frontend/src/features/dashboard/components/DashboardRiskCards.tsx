@@ -1,61 +1,15 @@
 import { Card, CardContent } from '@/components/ui/card'
 import SpotlightGroup from '@/components/ui/spotlight-group'
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from '@/components/ui/tooltip'
 import { formatCurrency } from '@/lib/utils'
 import {
   Activity,
   Zap,
   TrendingDown as TrendDown,
   ShieldAlert,
-  Info,
 } from 'lucide-react'
 import { type DisplayThresholds, DEFAULT_DISPLAY_THRESHOLDS } from '@/types'
-
-function MetricTooltip({ children, content }: { children: React.ReactNode; content: string }) {
-  return (
-    <TooltipProvider delayDuration={100}>
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <span className="cursor-help inline-flex items-center gap-1">
-            {children}
-            <Info className="h-3 w-3 text-muted-foreground" />
-          </span>
-        </TooltipTrigger>
-        <TooltipContent className="max-w-xs">
-          <p className="text-sm">{content}</p>
-        </TooltipContent>
-      </Tooltip>
-    </TooltipProvider>
-  )
-}
-
-interface MaxDrawdown {
-  max_drawdown_percent: number
-  peak_date?: string
-  trough_date?: string
-  peak_value?: number
-  trough_value?: number
-}
-
-interface ValueAtRisk {
-  var_percent: number
-  var_amount: number
-  confidence_level: number
-}
-
-interface RiskMetrics {
-  volatility: number
-  sharpe_ratio: number | null
-  max_drawdown: MaxDrawdown
-  var_95: ValueAtRisk
-  beta?: number
-  alpha?: number
-}
+import type { RiskMetrics } from '../types'
+import MetricTooltip from './MetricTooltip'
 
 interface DashboardRiskCardsProps {
   riskMetrics: RiskMetrics | undefined

@@ -6,50 +6,12 @@ export const dashboardApi = {
     const response = await api.get('/dashboard', { params: { days } })
     return response.data
   },
-
-  getBenchmarks: async (days: number = 90) => {
-    const response = await api.get('/dashboard/benchmarks', { params: { days } })
-    return response.data
-  },
-
-  getMunitions: async (monthlyDca: number = 300, profile: string = 'moderate') => {
-    const response = await api.get('/dashboard/munitions', {
-      params: { monthly_dca: monthlyDca, profile },
-    })
-    return response.data as {
-      available_liquidity: number
-      total_value: number
-      liquidity_pct: number
-      invested_pct: number
-      next_signal_symbol: string | null
-      next_signal_action: string | null
-      next_signal_amount: number
-      can_execute: boolean
-      shortfall: number
-      message: string | null
-      profile: string
-      deploy_to_risk: number
-      keep_in_reserve: number
-    }
-  },
 }
 
 // Analytics API
 const ANALYTICS_TIMEOUT = 120000 // 2 minutes — historical data fetches are slow
 
-export interface PlatformDistributionItem {
-  name: string
-  value: number
-  percentage: number
-  trust_score: number
-}
-
 export const analyticsApi = {
-  getPlatformDistribution: async (): Promise<PlatformDistributionItem[]> => {
-    const response = await api.get('/analytics/distribution/platforms')
-    return response.data
-  },
-
   getMonteCarlo: async (
     horizon: number = 90,
     portfolioId?: string,
@@ -98,23 +60,6 @@ export const insightsApi = {
 }
 
 // Reports API
-export interface RebalancingDriftCategory {
-  category: string
-  label: string
-  current_value: number
-  current_pct: number
-  target_pct: number
-  drift_pct: number
-  drift_eur: number
-}
-
-export interface RebalancingDrift {
-  targets: Record<string, number> | null
-  categories: RebalancingDriftCategory[]
-  max_drift_pct: number
-  total_crypto_value: number
-}
-
 export interface TaxSummary {
   year: number
   nb_cessions: number
@@ -228,12 +173,6 @@ export const reportsApi = {
     return response.data
   },
 
-  /** Écart actuel vs cible — version légère (sans estimation fiscale). */
-  getRebalancingDrift: async (): Promise<RebalancingDrift> => {
-    const response = await api.get('/reports/rebalancing/drift')
-    return response.data
-  },
-
   downloadRebalancingPDF: async (targetAllocations: Record<string, number>) => {
     const response = await api.post('/reports/rebalancing/pdf', {
       target_allocations: targetAllocations,
@@ -337,26 +276,6 @@ export const notificationsApi = {
     return response.data
   },
 
-}
-
-// Profile API (user self-service)
-
-/** Profil investisseur (paramètres financiers). `null` = non renseigné. */
-// Smart Insights API
-export const smartInsightsApi = {
-
-  getSummary: async (days: number = 30) => {
-    const response = await api.get('/smart-insights/summary', { params: { days }, timeout: ANALYTICS_TIMEOUT })
-    return response.data as {
-      health_score: number
-      health_status: string
-      top_insight: { title: string; message: string; severity: string; category: string } | null
-      breakeven_pct: number | null
-      anomaly_count: number
-      regime: string | null
-      generated_at: string
-    }
-  },
 }
 
 // Goals API
