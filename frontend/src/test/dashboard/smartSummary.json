@@ -1,0 +1,14 @@
+{
+  "anomaly_count": 7,
+  "breakeven_pct": 47.1,
+  "generated_at": "2026-10-17T12:00:00+00:00",
+  "health_score": 35,
+  "health_status": "poor",
+  "regime": "bullish",
+  "top_insight": {
+    "category": "performance",
+    "message": "Votre ratio de Sharpe (-3.54) est négatif. Votre portefeuille sous-performe un placement sans risque.",
+    "severity": "critical",
+    "title": "Performance très faible"
+  }
+}

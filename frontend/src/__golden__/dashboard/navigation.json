@@ -1,0 +1,10 @@
+{
+  "Ajouter un actif": "/portfolio",
+  "Nouvelle transaction": "/transactions",
+  "Créer une alerte": "/alerts",
+  "Voir plus": "/analytics",
+  "Voir tout": "/transactions",
+  "Définir mon allocation cible": "/reports?tab=strategy",
+  "Détails": "/intelligence/smart-insights",
+  "Crowdfunding": "/crowdfunding"
+}

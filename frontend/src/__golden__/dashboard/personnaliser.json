@@ -1,0 +1,92 @@
+{
+  "before": [
+    "metrics",
+    "ia-summary",
+    "munitions",
+    "earn",
+    "crowdfunding",
+    "pnl",
+    "risk",
+    "allocation-drift",
+    "roi-concentration",
+    "indices",
+    "charts",
+    "currency-exposure",
+    "allocation-transactions-alerts",
+    "performers"
+  ],
+  "menu": [
+    "Personnaliser le dashboard",
+    "Patrimoine & KPIs",
+    "Résumé IA",
+    "Munitions Disponibles",
+    "Earn / Staking",
+    "Crowdfunding",
+    "Répartition P&L",
+    "Métriques de risque",
+    "Écart vs allocation cible",
+    "ROI & Concentration",
+    "Comparaison indices",
+    "Graphiques",
+    "Exposition Devises",
+    "Allocation & Transactions",
+    "Top / Worst performers",
+    "Réinitialiser"
+  ],
+  "hidden": [
+    "metrics",
+    "earn",
+    "crowdfunding",
+    "pnl",
+    "risk",
+    "allocation-drift",
+    "roi-concentration",
+    "indices",
+    "charts",
+    "currency-exposure",
+    "allocation-transactions-alerts",
+    "performers"
+  ],
+  "stored": {
+    "order": [
+      "metrics",
+      "ia-summary",
+      "munitions",
+      "earn",
+      "crowdfunding",
+      "pnl",
+      "risk",
+      "allocation-drift",
+      "roi-concentration",
+      "indices",
+      "charts",
+      "currency-exposure",
+      "allocation-transactions-alerts",
+      "performers"
+    ],
+    "hidden": [
+      "munitions",
+      "ia-summary"
+    ]
+  },
+  "reset": [
+    "metrics",
+    "ia-summary",
+    "munitions",
+    "earn",
+    "crowdfunding",
+    "pnl",
+    "risk",
+    "allocation-drift",
+    "roi-concentration",
+    "indices",
+    "charts",
+    "currency-exposure",
+    "allocation-transactions-alerts",
+    "performers"
+  ],
+  "storageKeys": [
+    "auth-storage",
+    "investai-dashboard-layout"
+  ]
+}

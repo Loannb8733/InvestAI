@@ -1,0 +1,11 @@
+{
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/dashboard",
+      "params": {
+        "days": 0
+      }
+    }
+  ]
+}
