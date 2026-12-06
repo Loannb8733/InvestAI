@@ -5090,7 +5090,9 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "$ref": "#/components/schemas/TaxSummaryResponse"
+                }
               }
             }
           },
@@ -5592,7 +5594,9 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "$ref": "#/components/schemas/RebalancingDriftResponse"
+                }
               }
             }
           }
@@ -9963,6 +9967,44 @@
         "type": "object",
         "title": "AlertUpdate"
       },
+      "AllocationSlice": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Value"
+          },
+          "percentage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Percentage"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "value",
+          "percentage"
+        ],
+        "title": "AllocationSlice",
+        "description": "Part d'une classe d'actifs dans le patrimoine."
+      },
       "AlphaReason": {
         "properties": {
           "label": {
@@ -13163,6 +13205,50 @@
         ],
         "title": "DiversificationResponse"
       },
+      "DriftCategory": {
+        "properties": {
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "current_value": {
+            "type": "number",
+            "title": "Current Value"
+          },
+          "current_pct": {
+            "type": "number",
+            "title": "Current Pct"
+          },
+          "target_pct": {
+            "type": "number",
+            "title": "Target Pct"
+          },
+          "drift_pct": {
+            "type": "number",
+            "title": "Drift Pct"
+          },
+          "drift_eur": {
+            "type": "number",
+            "title": "Drift Eur"
+          }
+        },
+        "type": "object",
+        "required": [
+          "category",
+          "label",
+          "current_value",
+          "current_pct",
+          "target_pct",
+          "drift_pct",
+          "drift_eur"
+        ],
+        "title": "DriftCategory",
+        "description": "Écart d'une classe crypto à sa cible."
+      },
       "EarnAsset": {
         "properties": {
           "symbol": {
@@ -13294,8 +13380,7 @@
           },
           "allocation": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/AllocationSlice"
             },
             "type": "array",
             "title": "Allocation"
@@ -13309,16 +13394,14 @@
           },
           "top_performers": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/Performer"
             },
             "type": "array",
             "title": "Top Performers"
           },
           "worst_performers": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/Performer"
             },
             "type": "array",
             "title": "Worst Performers"
@@ -16650,6 +16733,61 @@
         ],
         "title": "PerformanceSummaryResponse"
       },
+      "Performer": {
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "asset_type": {
+            "type": "string",
+            "title": "Asset Type"
+          },
+          "gain_loss_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Gain Loss Percent"
+          },
+          "current_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Current Value"
+          }
+        },
+        "type": "object",
+        "required": [
+          "symbol",
+          "name",
+          "asset_type",
+          "gain_loss_percent",
+          "current_value"
+        ],
+        "title": "Performer",
+        "description": "Actif parmi les meilleures ou les moins bonnes performances."
+      },
       "PlannedOrderCreate": {
         "properties": {
           "symbol": {
@@ -19055,6 +19193,48 @@
           "orders"
         ],
         "title": "RebalanceResponse"
+      },
+      "RebalancingDriftResponse": {
+        "properties": {
+          "targets": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "number"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Targets"
+          },
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/DriftCategory"
+            },
+            "type": "array",
+            "title": "Categories"
+          },
+          "max_drift_pct": {
+            "type": "number",
+            "title": "Max Drift Pct"
+          },
+          "total_crypto_value": {
+            "type": "number",
+            "title": "Total Crypto Value"
+          }
+        },
+        "type": "object",
+        "required": [
+          "targets",
+          "categories",
+          "max_drift_pct",
+          "total_crypto_value"
+        ],
+        "title": "RebalancingDriftResponse",
+        "description": "Écart à l'allocation cible ; targets vaut null tant qu'aucune cible n'est définie."
       },
       "RebalancingOrderResponse": {
         "properties": {
@@ -22222,6 +22402,182 @@
         ],
         "title": "TaxReportPlatform",
         "description": "Intérêts annuels d'une plateforme ; withholding_gap : retenue à plus de 1 € du PFU théorique."
+      },
+      "TaxSummaryResponse": {
+        "properties": {
+          "year": {
+            "type": "integer",
+            "title": "Year"
+          },
+          "nb_cessions": {
+            "type": "integer",
+            "title": "Nb Cessions"
+          },
+          "total_cessions": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Total Cessions"
+          },
+          "total_plus_values": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Total Plus Values"
+          },
+          "total_moins_values": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Total Moins Values"
+          },
+          "net_plus_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Net Plus Value"
+          },
+          "taxable_plus_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Taxable Plus Value"
+          },
+          "exempt": {
+            "type": "boolean",
+            "title": "Exempt"
+          },
+          "exemption_threshold": {
+            "type": "number",
+            "title": "Exemption Threshold"
+          },
+          "pfu_rate": {
+            "type": "number",
+            "title": "Pfu Rate"
+          },
+          "pfu_ir_rate": {
+            "type": "number",
+            "title": "Pfu Ir Rate"
+          },
+          "pfu_ps_rate": {
+            "type": "number",
+            "title": "Pfu Ps Rate"
+          },
+          "pfu_total": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Pfu Total"
+          },
+          "pfu_ir": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Pfu Ir"
+          },
+          "pfu_ps": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Pfu Ps"
+          },
+          "flat_tax_30": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Flat Tax 30"
+          },
+          "ir_12_8": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Ir 12 8"
+          },
+          "ps_17_2": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Ps 17 2"
+          }
+        },
+        "type": "object",
+        "required": [
+          "year",
+          "nb_cessions",
+          "total_cessions",
+          "total_plus_values",
+          "total_moins_values",
+          "net_plus_value",
+          "taxable_plus_value",
+          "exempt",
+          "exemption_threshold",
+          "pfu_rate",
+          "pfu_ir_rate",
+          "pfu_ps_rate",
+          "pfu_total",
+          "pfu_ir",
+          "pfu_ps",
+          "flat_tax_30",
+          "ir_12_8",
+          "ps_17_2"
+        ],
+        "title": "TaxSummaryResponse",
+        "description": "Synthèse 2086 de l'année ; flat_tax_30, ir_12_8 et ps_17_2 sont des alias dépréciés des montants PFU."
       },
       "TemplateStrategyCreate": {
         "properties": {

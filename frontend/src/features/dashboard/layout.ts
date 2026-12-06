@@ -2,7 +2,6 @@ import { useState, useCallback } from 'react'
 
 const STORAGE_KEY = 'investai-dashboard-layout'
 
-// All available widget IDs
 export const ALL_WIDGETS = [
   'metrics',
   'ia-summary',
@@ -50,10 +49,8 @@ function loadLayout(): DashboardLayout {
     if (raw) {
       const parsed = JSON.parse(raw) as DashboardLayout
       const validSet = new Set<string>(ALL_WIDGETS)
-      // Remove obsolete widget IDs from previous layouts
       parsed.order = parsed.order.filter((w) => validSet.has(w)) as WidgetId[]
       parsed.hidden = parsed.hidden.filter((w) => validSet.has(w)) as WidgetId[]
-      // Ensure all widgets are present (in case new ones are added)
       const existing = new Set([...parsed.order, ...parsed.hidden])
       for (const w of ALL_WIDGETS) {
         if (!existing.has(w)) parsed.order.push(w)
@@ -61,7 +58,7 @@ function loadLayout(): DashboardLayout {
       return parsed
     }
   } catch {
-    // Ignore malformed localStorage data
+    return { order: [...ALL_WIDGETS], hidden: [] }
   }
   return { order: [...ALL_WIDGETS], hidden: [] }
 }
@@ -94,12 +91,9 @@ export function useDashboardLayout() {
       const item = visible[fromIndex]
       if (!item) return prev
 
-      // Remove from visible list
       visible.splice(fromIndex, 1)
-      // Insert at new position
       visible.splice(toIndex, 0, item)
 
-      // Rebuild full order: visible items in new order, then hidden items
       const newOrder = [...visible, ...prev.hidden.filter((w) => !visible.includes(w))]
       const next = { ...prev, order: newOrder }
       saveLayout(next)

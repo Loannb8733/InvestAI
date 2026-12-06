@@ -1,13 +1,8 @@
 import { useMemo } from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { ResponsiveLine, type LineSeries } from '@nivo/line'
+import type { BenchmarkSeries } from '../types'
 import { useNivoTheme } from '@/components/charts/nivo-theme'
-
-interface BenchmarkSeries {
-  name: string
-  symbol: string
-  data: Array<{ date: string; value: number }>
-}
 
 interface DashboardBenchmarkChartProps {
   benchmarks: BenchmarkSeries[]

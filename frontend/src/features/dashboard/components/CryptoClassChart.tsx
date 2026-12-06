@@ -2,62 +2,53 @@ import { memo, useMemo } from 'react'
 import { ResponsivePie } from '@nivo/pie'
 import { motion, useReducedMotion } from 'motion/react'
 import { formatCurrency } from '@/lib/utils'
-import { AlertTriangle } from 'lucide-react'
-import { useNivoTheme } from './nivo-theme'
+import {
+  CRYPTO_ASSET_CLASSES,
+  CRYPTO_CLASS_LABELS,
+  CRYPTO_CLASS_COLORS,
+  MIN_DISPLAY_VALUE,
+} from '@/lib/constants'
+import { useNivoTheme } from '@/components/charts/nivo-theme'
+import type { AssetAllocation } from '../types'
 
-interface CurrencyExposureItem {
-  currency: string
-  value: number
-  percentage: number
+interface CryptoClassChartProps {
+  assets: AssetAllocation[]
 }
 
-interface CurrencyExposureChartProps {
-  data: CurrencyExposureItem[]
-  /** Threshold (%) above which a USD alert is shown */
-  usdAlertThreshold?: number
-}
-
-const TOKENS: Record<string, string> = {
-  EUR: '--chart-2',
-  USD: '--chart-3',
-  GBP: '--chart-1',
-  CHF: '--chart-4',
-  JPY: '--chart-2',
-  CAD: '--chart-2',
-  AUD: '--chart-3',
-  SEK: '--chart-1',
-  NOK: '--chart-5',
-  DKK: '--chart-3',
-}
-
-export default memo(function CurrencyExposureChart({
-  data,
-  usdAlertThreshold = 70,
-}: CurrencyExposureChartProps) {
+export default memo(function CryptoClassChart({ assets }: CryptoClassChartProps) {
   const reduceMotion = useReducedMotion()
   const { theme, color } = useNivoTheme()
 
-  const chartData = useMemo(
-    () =>
-      (data || []).map((item) => ({
-        id: item.currency,
-        label: item.currency,
-        value: item.value,
-        percentage: item.percentage,
-        color: color(TOKENS[item.currency] || '--muted-foreground'),
-      })),
-    [data, color]
-  )
+  const chartData = useMemo(() => {
+    const cryptoAssets = assets.filter(
+      (a) => a.asset_type === 'crypto' && a.value >= MIN_DISPLAY_VALUE
+    )
 
-  const usdExposure = useMemo(
-    () => data?.find((d) => d.currency === 'USD')?.percentage ?? 0,
-    [data]
-  )
+    if (cryptoAssets.length === 0) return []
 
-  if (!data || data.length === 0) {
+    const totalCryptoValue = cryptoAssets.reduce((sum, a) => sum + a.value, 0)
+    const classTotals: Record<string, number> = {}
+
+    for (const asset of cryptoAssets) {
+      const cls = CRYPTO_ASSET_CLASSES[asset.symbol.toUpperCase()] || 'Other'
+      classTotals[cls] = (classTotals[cls] || 0) + asset.value
+    }
+
+    return Object.entries(classTotals)
+      .map(([cls, value]) => ({
+        id: CRYPTO_CLASS_LABELS[cls] || cls,
+        label: CRYPTO_CLASS_LABELS[cls] || cls,
+        value,
+        percentage: totalCryptoValue > 0 ? (value / totalCryptoValue) * 100 : 0,
+        color: CRYPTO_CLASS_COLORS[cls] || CRYPTO_CLASS_COLORS.Other,
+      }))
+      .sort((a, b) => b.value - a.value)
+  }, [assets])
+
+  if (chartData.length === 0) {
     return (
-      <div className="flex h-[300px] items-center justify-center text-muted-foreground">
-        Aucune donnée disponible
+      <div className="flex h-[250px] items-center justify-center text-sm text-muted-foreground">
+        Aucun actif crypto
       </div>
     )
   }
@@ -68,12 +59,12 @@ export default memo(function CurrencyExposureChart({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
     >
-      <div className="relative h-[240px]">
+      <div className="relative h-[220px]">
         <ResponsivePie
           data={chartData}
           theme={theme}
           margin={{ top: 8, right: 8, bottom: 8, left: 8 }}
-          innerRadius={0.64}
+          innerRadius={0.62}
           padAngle={1.4}
           cornerRadius={3}
           colors={{ datum: 'data.color' }}
@@ -98,7 +89,7 @@ export default memo(function CurrencyExposureChart({
         />
       </div>
 
-      <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3">
+      <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2">
         {chartData.map((entry) => (
           <div key={entry.id} className="flex items-center justify-between gap-3">
             <span className="flex min-w-0 items-center gap-2">
@@ -114,16 +105,6 @@ export default memo(function CurrencyExposureChart({
           </div>
         ))}
       </div>
-
-      {usdExposure > usdAlertThreshold && (
-        <div className="mt-3 flex items-center gap-2 rounded-lg bg-warning/10 p-2 text-xs text-warning">
-          <AlertTriangle className="h-4 w-4 shrink-0" />
-          <span>
-            Exposition USD {usdExposure.toFixed(0)}% — risque de change significatif.
-            Diversifiez en EUR pour limiter l'impact des fluctuations dollar.
-          </span>
-        </div>
-      )}
     </motion.div>
   )
 })

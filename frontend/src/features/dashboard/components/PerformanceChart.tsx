@@ -2,24 +2,15 @@ import { memo, useId, useMemo } from 'react'
 import { ResponsiveLine, type LineSeries, type CommonCustomLayerProps } from '@nivo/line'
 import { motion, useReducedMotion } from 'motion/react'
 import { formatCurrency } from '@/lib/utils'
-import { useNivoTheme } from './nivo-theme'
-
-interface DataPoint {
-  date: string
-  full_date?: string
-  value: number
-  invested?: number
-  net_capital?: number
-  gain_loss?: number
-}
+import type { HistoricalPoint } from '../types'
+import { useNivoTheme } from '@/components/charts/nivo-theme'
 
 interface PerformanceChartProps {
-  data: DataPoint[]
+  data: HistoricalPoint[]
   color?: string
   period?: number
 }
 
-/** Accept either a raw color or an `oklch(var(--token))` string and resolve to rgb. */
 function resolveColor(input: string, colorFn: (name: string) => string): string {
   const m = input.match(/var\((--[\w-]+)\)/)
   return m ? colorFn(m[1]) : input
@@ -71,7 +62,6 @@ export default memo(function PerformanceChart({
     [data]
   )
 
-  // Show ~6 evenly spaced x labels regardless of point count.
   const tickValues = useMemo(() => {
     if (!data || data.length === 0) return []
     const target = Math.min(6, data.length)
@@ -87,8 +77,6 @@ export default memo(function PerformanceChart({
     )
   }
 
-  // Custom layer drawing the dashed reference lines (invested / net_capital),
-  // positioned with the chart's own scales so they share the value axis.
   const ReferenceLines = ({ xScale, yScale }: CommonCustomLayerProps<LineSeries>) => {
     const buildPath = (key: 'invested' | 'net_capital') =>
       data

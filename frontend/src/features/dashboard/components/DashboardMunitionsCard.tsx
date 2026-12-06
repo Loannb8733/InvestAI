@@ -1,4 +1,3 @@
-import { useQuery } from '@tanstack/react-query'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -9,25 +8,8 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip'
 import { formatCurrency } from '@/lib/utils'
-import { dashboardApi } from '@/services/api'
 import { Zap, AlertTriangle, CheckCircle2, Info, ArrowRight } from 'lucide-react'
-import { queryKeys } from '@/lib/queryKeys'
-
-interface MunitionsData {
-  available_liquidity: number
-  total_value: number
-  liquidity_pct: number
-  invested_pct: number
-  next_signal_symbol: string | null
-  next_signal_action: string | null
-  next_signal_amount: number
-  can_execute: boolean
-  shortfall: number
-  message: string | null
-  profile: string
-  deploy_to_risk: number
-  keep_in_reserve: number
-}
+import { useMunitions } from '../queries'
 
 const profileLabel: Record<string, string> = {
   aggressive: 'Agressif',
@@ -36,14 +18,8 @@ const profileLabel: Record<string, string> = {
 }
 
 export default function DashboardMunitionsCard({ availableLiquidity, totalValue, privacyMode }: { availableLiquidity?: number; totalValue?: number; privacyMode?: boolean }) {
-  const { data, isLoading } = useQuery<MunitionsData>({
-    queryKey: queryKeys.dashboard.munitions,
-    queryFn: () => dashboardApi.getMunitions(),
-    staleTime: 60_000,
-    retry: 1,
-  })
+  const { data, isLoading } = useMunitions()
 
-  // Use props as fallback when API hasn't loaded yet
   const liquidity = data?.available_liquidity ?? availableLiquidity ?? 0
   const total = data?.total_value ?? totalValue ?? 0
 
@@ -95,12 +71,10 @@ export default function DashboardMunitionsCard({ availableLiquidity, totalValue,
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-3">
-        {/* Big amount */}
         <div className="text-2xl font-serif font-medium text-warning">
           {pc(available_liquidity)}
         </div>
 
-        {/* Progress bar: Invested vs Munitions */}
         <div className="space-y-1">
           <div className="flex justify-between text-[10px] text-muted-foreground">
             <span>Investi ({invested_pct}%)</span>
@@ -122,7 +96,6 @@ export default function DashboardMunitionsCard({ availableLiquidity, totalValue,
           </div>
         </div>
 
-        {/* Next Alpha signal */}
         {data?.next_signal_symbol && (
           <div className={`flex items-start gap-2 text-xs rounded-lg p-2.5 ${
             data.can_execute
@@ -141,23 +114,22 @@ export default function DashboardMunitionsCard({ availableLiquidity, totalValue,
                   : data.message
                 }
               </div>
-              {data.next_signal_amount > 0 && (
+              {(data.next_signal_amount ?? 0) > 0 && (
                 <div className="text-muted-foreground">
-                  Montant : {pc(data.next_signal_amount)}
-                  {!data.can_execute && ` · Manque ${pc(data.shortfall)}`}
+                  Montant : {pc(data.next_signal_amount ?? 0)}
+                  {!data.can_execute && ` · Manque ${pc(data.shortfall ?? 0)}`}
                 </div>
               )}
             </div>
           </div>
         )}
 
-        {/* DCA deployment split */}
         {data && (
           <div className="flex items-center gap-2 text-xs text-muted-foreground pt-1">
             <ArrowRight className="h-3 w-3" />
             <span>
-              DCA mensuel : {pc(data.deploy_to_risk)} vers actifs risqués,{' '}
-              {pc(data.keep_in_reserve)} en réserve
+              DCA mensuel : {pc(data.deploy_to_risk ?? 0)} vers actifs risqués,{' '}
+              {pc(data.keep_in_reserve ?? 0)} en réserve
             </span>
           </div>
         )}

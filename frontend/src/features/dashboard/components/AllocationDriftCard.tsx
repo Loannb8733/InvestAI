@@ -1,34 +1,17 @@
 import { Link } from 'react-router'
-import { useQuery } from '@tanstack/react-query'
 import { Crosshair, ArrowRight, Target } from 'lucide-react'
-import { reportsApi, type RebalancingDrift } from '@/services/api'
-import { queryKeys } from '@/lib/queryKeys'
+import { useAllocationDrift } from '../queries'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Button } from '@/components/ui/button'
 import { formatCurrency } from '@/lib/utils'
 import { cn } from '@/lib/utils'
 
-/**
- * Écart vs allocation cible — le widget de pilotage du dashboard.
- *
- * Transforme le dashboard d'un rétroviseur en instrument d'action : pour
- * chaque classe crypto, position actuelle vs cible persistée, écart coloré
- * par sévérité (≥5 pts = attention, ≥10 pts = agir), et lien direct vers le
- * rééquilibrage (ordres + coût fiscal). Sans cible définie : invitation à en
- * créer une.
- */
-
-const DRIFT_WARN = 5 // points d'écart → attention
-const DRIFT_ALERT = 10 // points d'écart → agir
+const DRIFT_WARN = 5
+const DRIFT_ALERT = 10
 
 export default function AllocationDriftCard() {
-  const { data, isLoading } = useQuery<RebalancingDrift>({
-    queryKey: queryKeys.reports.rebalancingDrift,
-    queryFn: reportsApi.getRebalancingDrift,
-    staleTime: 5 * 60_000,
-    meta: { suppressGlobalError: true },
-  })
+  const { data, isLoading } = useAllocationDrift()
 
   if (isLoading) {
     return (
@@ -45,7 +28,6 @@ export default function AllocationDriftCard() {
     )
   }
 
-  // Pas encore de cible : proposer d'en définir une (état vide actionnable)
   if (!data?.targets) {
     return (
       <Card elevation="raised">
@@ -73,7 +55,6 @@ export default function AllocationDriftCard() {
 
   const maxDrift = data.max_drift_pct
   const severity = maxDrift >= DRIFT_ALERT ? 'alert' : maxDrift >= DRIFT_WARN ? 'warn' : 'ok'
-  // Classes avec une position ou une cible (masque les 0/0)
   const rows = data.categories.filter((c) => c.current_pct > 0 || c.target_pct > 0)
 
   return (
@@ -115,7 +96,6 @@ export default function AllocationDriftCard() {
                   </span>
                 </span>
               </div>
-              {/* Barre : position actuelle + repère de cible */}
               <div
                 className="relative mt-1 h-1.5 w-full overflow-hidden rounded-full bg-muted"
                 role="img"

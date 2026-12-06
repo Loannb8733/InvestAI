@@ -11,14 +11,6 @@ import {
   Banknote,
 } from 'lucide-react'
 
-/**
- * Rangée de métriques du dashboard — vitrine du design system.
- *
- * 5 StatCards (tilt 3D + ticker animé + badge de variation) sous un
- * SpotlightGroup : le halo suit le pointeur d'une carte à l'autre.
- * Le contrat de données et le mode privé sont ceux de l'ancienne version.
- */
-
 interface DashboardMetricsRowProps {
   totalValue: number
   assetsCount: number
@@ -29,8 +21,6 @@ interface DashboardMetricsRowProps {
   isPositive: boolean
   dailyChange: number
   dailyChangePercent: number
-  /** TWR de la période (net des flux). Prioritaire sur dailyChangePercent
-      pour le badge : c'est la vraie performance, pas un proxy de prix. */
   periodTwrPercent?: number
   isDailyPositive: boolean
   portfoliosCount: number

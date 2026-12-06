@@ -2,20 +2,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { formatCurrency } from '@/lib/utils'
 import { Lock, TrendingUp } from 'lucide-react'
+import type { EarnSummary } from '../types'
 import { AssetIconCompact } from '@/components/ui/asset-icon'
-
-interface EarnAsset {
-  symbol: string
-  staked_quantity: number
-  current_value: number
-}
-
-interface EarnSummary {
-  total_staked_value: number
-  total_rewards: number
-  apr?: number
-  assets: EarnAsset[]
-}
 
 export default function DashboardEarnCard({ earnSummary, privacyMode }: { earnSummary: EarnSummary; privacyMode?: boolean }) {
   const pc = (val: number) => privacyMode ? '••••••' : formatCurrency(val)

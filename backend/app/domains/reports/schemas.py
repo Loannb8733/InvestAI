@@ -28,3 +28,47 @@ class RebalancingRequest(BaseModel):
             if val < 0 or val > 1:
                 raise ValueError(f"Allocation for '{key}' must be between 0 and 1")
         return v
+
+
+class TaxSummaryResponse(BaseModel):
+    """Synthèse 2086 de l'année ; flat_tax_30, ir_12_8 et ps_17_2 sont des alias dépréciés des montants PFU."""
+
+    year: int
+    nb_cessions: int
+    total_cessions: float | int
+    total_plus_values: float | int
+    total_moins_values: float | int
+    net_plus_value: float | int
+    taxable_plus_value: float | int
+    exempt: bool
+    exemption_threshold: float
+    pfu_rate: float
+    pfu_ir_rate: float
+    pfu_ps_rate: float
+    pfu_total: float | int
+    pfu_ir: float | int
+    pfu_ps: float | int
+    flat_tax_30: float | int
+    ir_12_8: float | int
+    ps_17_2: float | int
+
+
+class DriftCategory(BaseModel):
+    """Écart d'une classe crypto à sa cible."""
+
+    category: str
+    label: str
+    current_value: float
+    current_pct: float
+    target_pct: float
+    drift_pct: float
+    drift_eur: float
+
+
+class RebalancingDriftResponse(BaseModel):
+    """Écart à l'allocation cible ; targets vaut null tant qu'aucune cible n'est définie."""
+
+    targets: dict[str, float] | None
+    categories: list[DriftCategory]
+    max_drift_pct: float
+    total_crypto_value: float

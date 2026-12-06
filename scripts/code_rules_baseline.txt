@@ -7,17 +7,9 @@ comments	backend/app/core/sentry_scrub.py
 comments	backend/app/core/symbol_map.py
 comments	backend/app/schemas/_money.py
 comments	backend/app/tasks/celery_app.py
-comments	frontend/src/components/charts/CurrencyExposureChart.tsx
-comments	frontend/src/components/charts/PerformanceChart.tsx
 comments	frontend/src/components/charts/PortfolioAreaChart.tsx
-comments	frontend/src/components/charts/SecurityBadge.tsx
 comments	frontend/src/components/charts/nivo-theme.ts
 comments	frontend/src/components/crowdfunding/PaymentTimeline.tsx
-comments	frontend/src/components/dashboard/AllocationDriftCard.tsx
-comments	frontend/src/components/dashboard/DashboardMetricsRow.tsx
-comments	frontend/src/components/dashboard/DashboardMunitionsCard.tsx
-comments	frontend/src/components/dashboard/DashboardPnlCard.tsx
-comments	frontend/src/components/dashboard/IASummaryWidget.tsx
 comments	frontend/src/components/intelligence/RegimeHeader.tsx
 comments	frontend/src/components/layout/FilDArianeProvider.tsx
 comments	frontend/src/components/layout/Layout.tsx
@@ -50,7 +42,6 @@ comments	frontend/src/components/ui/skeleton.tsx
 comments	frontend/src/components/ui/spotlight-group.tsx
 comments	frontend/src/components/ui/stat-card.tsx
 comments	frontend/src/components/ui/tilt-card.tsx
-comments	frontend/src/hooks/useDashboardLayout.ts
 comments	frontend/src/hooks/useExportPdf.ts
 comments	frontend/src/hooks/usePageVisibility.ts
 comments	frontend/src/hooks/useRealtimePrices.ts
@@ -65,7 +56,6 @@ comments	frontend/src/pages/CrowdfundingDashboardPage.tsx
 comments	frontend/src/pages/CrowdfundingMesProjectsPage.tsx
 comments	frontend/src/pages/CrowdfundingPerformancePage.tsx
 comments	frontend/src/pages/CrowdfundingProjectsPage.tsx
-comments	frontend/src/pages/DashboardPage.tsx
 comments	frontend/src/pages/GoalsPage.tsx
 comments	frontend/src/pages/IntelligencePage.tsx
 comments	frontend/src/pages/MasterDashboardPage.tsx
@@ -81,7 +71,6 @@ comments	frontend/src/types/index.ts
 comments	frontend/src/types/simulations.ts
 too-long	backend/app/core/redis_client.py
 too-long	frontend/src/components/crowdfunding/PaymentTimeline.tsx
-too-long	frontend/src/components/dashboard/IASummaryWidget.tsx
 too-long	frontend/src/components/reports/RebalancingTab.tsx
 too-long	frontend/src/components/simulations/DcaTab.tsx
 too-long	frontend/src/components/simulations/FireTab.tsx
@@ -91,7 +80,6 @@ too-long	frontend/src/pages/CrowdfundingAuditLabPage.tsx
 too-long	frontend/src/pages/CrowdfundingDashboardPage.tsx
 too-long	frontend/src/pages/CrowdfundingPerformancePage.tsx
 too-long	frontend/src/pages/CrowdfundingProjectsPage.tsx
-too-long	frontend/src/pages/DashboardPage.tsx
 too-long	frontend/src/pages/GoalsPage.tsx
 too-long	frontend/src/pages/MasterDashboardPage.tsx
 too-long	frontend/src/pages/ReportsPage.tsx
