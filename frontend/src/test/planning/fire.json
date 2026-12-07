@@ -1,0 +1,78 @@
+{
+  "prob_by_year": [
+    {
+      "year": 2031,
+      "prob": 0.02
+    },
+    {
+      "year": 2036,
+      "prob": 0.18
+    },
+    {
+      "year": 2041,
+      "prob": 0.47
+    },
+    {
+      "year": 2046,
+      "prob": 0.71
+    },
+    {
+      "year": 2051,
+      "prob": 0.84
+    },
+    {
+      "year": 2056,
+      "prob": 0.9
+    }
+  ],
+  "prob_at_horizon": 0.9,
+  "fire_year_p10": 2038,
+  "fire_year_p50": 2042,
+  "fire_year_p90": null,
+  "final_value_p10": 612000.5,
+  "final_value_p50": 1184000.25,
+  "final_value_p90": 2310500.75,
+  "fire_number_today": 900000,
+  "survival_prob_30y": 0.873,
+  "median_path": [
+    {
+      "year": 2026,
+      "portfolio_value": 63900,
+      "fire_number": 900000
+    },
+    {
+      "year": 2036,
+      "portfolio_value": 310200,
+      "fire_number": 1097100
+    },
+    {
+      "year": 2046,
+      "portfolio_value": 790500,
+      "fire_number": 1337400
+    },
+    {
+      "year": 2056,
+      "portfolio_value": 1184000.25,
+      "fire_number": 1630200
+    }
+  ],
+  "n_paths": 1000,
+  "currency": "EUR",
+  "assumptions": {
+    "current_value": 63900,
+    "monthly_contribution": 800,
+    "annual_expenses": 36000,
+    "withdrawal_rate": 0.04,
+    "annual_return_mean": 0.068,
+    "annual_volatility": 0.164,
+    "inflation": 0.02,
+    "index_contributions": true,
+    "years_horizon": 30,
+    "n_paths": 1000,
+    "defaults_from": {
+      "monthly_contribution": "profil investisseur",
+      "annual_return_mean": "profil investisseur",
+      "annual_volatility": "profil investisseur"
+    }
+  }
+}

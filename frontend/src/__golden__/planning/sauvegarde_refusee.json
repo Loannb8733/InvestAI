@@ -1,0 +1,49 @@
+{
+  "calls": [
+    {
+      "method": "POST",
+      "url": "/simulations",
+      "body": {
+        "name": "Refusé",
+        "simulation_type": "fire",
+        "parameters": {
+          "kind": "fire",
+          "inputs": {
+            "current_value": 63900,
+            "monthly_contribution": 800,
+            "annual_expenses": 36000,
+            "expected_annual_return": 6.8,
+            "annual_volatility": 16.4,
+            "inflation_rate": 2,
+            "withdrawal_rate": 4,
+            "index_contributions": true,
+            "years_horizon": 30,
+            "n_paths": 1000
+          },
+          "results": {
+            "prob_at_horizon": 90,
+            "fire_year_p10": 2038,
+            "fire_year_p50": 2042,
+            "fire_year_p90": null,
+            "fire_number_today": 900000,
+            "survival_prob_30y": 87.3,
+            "final_value_p50": 1184000.25
+          }
+        }
+      }
+    }
+  ],
+  "toasts": [
+    {
+      "title": "Erreur serveur",
+      "description": "boom",
+      "variant": "destructive"
+    },
+    {
+      "variant": "destructive",
+      "title": "Erreur",
+      "description": "Impossible d'enregistrer le scénario."
+    }
+  ],
+  "dialogOpen": true
+}

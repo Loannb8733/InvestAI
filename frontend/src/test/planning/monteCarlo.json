@@ -1,0 +1,15 @@
+{
+  "percentiles": {
+    "p5": -32.4,
+    "p25": -3.7,
+    "p50": 8.2,
+    "p75": 19.6,
+    "p95": 34.1
+  },
+  "expected_return": 8.6,
+  "prob_positive": 62.3,
+  "prob_loss_10": 18.1,
+  "prob_ruin": 0.4,
+  "simulations": 5000,
+  "horizon_days": 365
+}

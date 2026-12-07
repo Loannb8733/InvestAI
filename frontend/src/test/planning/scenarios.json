@@ -1,0 +1,124 @@
+[
+  {
+    "id": "5c0e9f4a-2b7d-4e1a-8f63-1d2c3b4a5e01",
+    "name": "Retraite à 50 ans",
+    "description": null,
+    "simulation_type": "fire",
+    "parameters": {
+      "kind": "fire",
+      "inputs": {
+        "current_value": 63900,
+        "monthly_contribution": 800,
+        "annual_expenses": 36000,
+        "expected_annual_return": 6.8,
+        "annual_volatility": 16.4,
+        "inflation_rate": 2,
+        "withdrawal_rate": 4,
+        "index_contributions": true,
+        "years_horizon": 30,
+        "n_paths": 1000
+      },
+      "results": {
+        "prob_at_horizon": 90,
+        "fire_year_p10": 2038,
+        "fire_year_p50": 2042,
+        "fire_year_p90": null,
+        "fire_number_today": 900000,
+        "survival_prob_30y": 87.3,
+        "final_value_p50": 1184000.25
+      }
+    },
+    "results": null,
+    "created_at": "2026-10-02T19:30:00Z"
+  },
+  {
+    "id": "5c0e9f4a-2b7d-4e1a-8f63-1d2c3b4a5e02",
+    "name": "Retraite à 55 ans",
+    "description": null,
+    "simulation_type": "fire",
+    "parameters": {
+      "kind": "fire",
+      "inputs": {
+        "current_value": 63900,
+        "monthly_contribution": 500,
+        "annual_expenses": 30000,
+        "expected_annual_return": 6.8,
+        "annual_volatility": 16.4,
+        "inflation_rate": 2,
+        "withdrawal_rate": 3.5,
+        "index_contributions": true,
+        "years_horizon": 30,
+        "n_paths": 1000
+      },
+      "results": {
+        "prob_at_horizon": 76.5,
+        "fire_year_p10": 2041,
+        "fire_year_p50": 2047,
+        "fire_year_p90": null,
+        "fire_number_today": 857142.86,
+        "survival_prob_30y": 93.1,
+        "final_value_p50": 902300.4
+      }
+    },
+    "results": null,
+    "created_at": "2026-10-05T08:12:00Z"
+  },
+  {
+    "id": "5c0e9f4a-2b7d-4e1a-8f63-1d2c3b4a5e03",
+    "name": "Crypto un an",
+    "description": null,
+    "simulation_type": "projection",
+    "parameters": {
+      "kind": "montecarlo",
+      "inputs": {
+        "horizon": 365,
+        "annual_withdrawal_rate": 0,
+        "ter_percentage": 0.25,
+        "monthly_withdrawal": 0
+      },
+      "results": {
+        "expected_return": 8.6,
+        "prob_positive": 62.3,
+        "prob_loss_10": 18.1,
+        "prob_ruin": 0.4,
+        "p5": -32.4,
+        "p50": 8.2,
+        "p95": 34.1,
+        "simulations": 5000,
+        "horizon_days": 365
+      }
+    },
+    "results": null,
+    "created_at": "2026-09-20T14:00:00Z"
+  },
+  {
+    "id": "5c0e9f4a-2b7d-4e1a-8f63-1d2c3b4a5e04",
+    "name": "DCA 10 k sur un an",
+    "description": null,
+    "simulation_type": "dca",
+    "parameters": {
+      "kind": "dca",
+      "inputs": {
+        "total_amount": 10000,
+        "frequency": "monthly",
+        "duration_months": 12,
+        "expected_volatility": 20,
+        "expected_return": 7
+      },
+      "results": {
+        "total_invested": 10000,
+        "dca_p10": 8710.2,
+        "dca_p50": 10342.5,
+        "dca_p90": 12105.8,
+        "lumpsum_p10": 8120.4,
+        "lumpsum_p50": 10688.9,
+        "lumpsum_p90": 13340.1,
+        "return_percent": 3.43,
+        "prob_dca_beats_ls": 41.2,
+        "n_paths": 500
+      }
+    },
+    "results": null,
+    "created_at": "2026-08-14T10:45:00Z"
+  }
+]

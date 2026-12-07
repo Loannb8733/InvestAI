@@ -1,0 +1,67 @@
+{
+  "goal_id": "6b1f0c2e-1a4d-4c55-9a51-0f3d2b7e8a01",
+  "current_amount": 24300,
+  "target_amount": 60000,
+  "months_remaining": 32,
+  "rmc": 1115.63,
+  "rmc_with_returns": 1003.41,
+  "probability_on_track": 58.4,
+  "probability_label": "Moyenne",
+  "alert_message": "Objectif atteignable mais incertain. Augmentez votre DCA à 1003 €/mois pour sécuriser.",
+  "regime_label": "Normal",
+  "strategy_type": "moderate",
+  "gold_shield_active": false,
+  "eta_date": "sept. 2029",
+  "eta_months": 35,
+  "gold_shield_advice": null,
+  "curve": [
+    {
+      "month": 0,
+      "date_label": "oct. 2026",
+      "projected_p50": 24300,
+      "projected_p25": 24300,
+      "projected_p75": 24300,
+      "target_line": 60000
+    },
+    {
+      "month": 6,
+      "date_label": "avr. 2027",
+      "projected_p50": 31120.4,
+      "projected_p25": 29870.1,
+      "projected_p75": 32410.9,
+      "target_line": 60000
+    },
+    {
+      "month": 12,
+      "date_label": "oct. 2027",
+      "projected_p50": 38210.7,
+      "projected_p25": 35990.2,
+      "projected_p75": 40530.6,
+      "target_line": 60000
+    },
+    {
+      "month": 18,
+      "date_label": "avr. 2028",
+      "projected_p50": 45580.3,
+      "projected_p25": 42310.8,
+      "projected_p75": 48960.1,
+      "target_line": 60000
+    },
+    {
+      "month": 24,
+      "date_label": "oct. 2028",
+      "projected_p50": 53240.9,
+      "projected_p25": 48860.4,
+      "projected_p75": 57720.5,
+      "target_line": 60000
+    },
+    {
+      "month": 32,
+      "date_label": "juin 2029",
+      "projected_p50": 58710.2,
+      "projected_p25": 53120.7,
+      "projected_p75": 64480.3,
+      "target_line": 60000
+    }
+  ]
+}

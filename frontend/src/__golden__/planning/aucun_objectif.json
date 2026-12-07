@@ -1,0 +1,40 @@
+{
+  "empty": {
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/goals"
+      }
+    ],
+    "toasts": [],
+    "text": [
+      "Objectifs et simulations",
+      "Objectifs",
+      "Simulations",
+      "Objectifs",
+      "Objectifs financiers avec projections intelligentes",
+      "Nouvel objectif",
+      "Ton parcours commence ici",
+      "Fixe un premier objectif — une maison, une retraite, un coussin de sécurité — et suis chaque pas qui t'en rapproche.",
+      "Créer mon premier objectif",
+      "Adresse : /goals"
+    ],
+    "disabled": []
+  },
+  "dialog": [
+    "Nouvel objectif",
+    "Définissez un objectif financier avec stratégie et échéance",
+    "Type d'objectif",
+    "Investissement (actifs risqués)",
+    "Nom",
+    "Montant cible (€)",
+    "Date limite",
+    "Priorité",
+    "Moyenne",
+    "Stratégie",
+    "Modéré",
+    "Couleur",
+    "Créer",
+    "Fermer"
+  ]
+}

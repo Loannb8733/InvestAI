@@ -1,0 +1,25 @@
+{
+  "confirm": [
+    "Supprimer cet objectif ?",
+    "Vous êtes sur le point de supprimer l'objectif",
+    "Apport résidence principale",
+    ". Cette action est irréversible.",
+    "Annuler",
+    "Supprimer"
+  ],
+  "calls": [
+    {
+      "method": "DELETE",
+      "url": "/goals/6b1f0c2e-1a4d-4c55-9a51-0f3d2b7e8a01"
+    },
+    {
+      "method": "GET",
+      "url": "/goals"
+    }
+  ],
+  "toasts": [
+    {
+      "title": "Objectif supprimé"
+    }
+  ]
+}
