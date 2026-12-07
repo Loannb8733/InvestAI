@@ -1,0 +1,21 @@
+{
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/dashboard",
+      "params": {
+        "days": 30
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/crowdfunding/dashboard"
+    },
+    {
+      "method": "GET",
+      "url": "/crowdfunding/audits"
+    }
+  ],
+  "fallback": false,
+  "chart": "Courbe : 31 points, période 30 j"
+}

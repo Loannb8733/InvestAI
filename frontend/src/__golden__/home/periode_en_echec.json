@@ -1,0 +1,28 @@
+{
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/dashboard",
+      "params": {
+        "days": 90
+      }
+    }
+  ],
+  "toasts": [
+    {
+      "title": "Erreur serveur",
+      "description": "boom",
+      "variant": "destructive"
+    },
+    {
+      "variant": "destructive",
+      "title": "Erreur de chargement",
+      "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
+    }
+  ],
+  "text": [
+    "Impossible de charger votre patrimoine",
+    "Une erreur réseau est survenue. Vos données sont en sécurité — réessayez.",
+    "Réessayer"
+  ]
+}

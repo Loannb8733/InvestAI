@@ -1,0 +1,59 @@
+{
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/dashboard",
+      "params": {
+        "days": 30
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/crowdfunding/dashboard"
+    },
+    {
+      "method": "GET",
+      "url": "/crowdfunding/audits"
+    }
+  ],
+  "toasts": [],
+  "text": [
+    "Patrimoine global",
+    "Où en est ton histoire patrimoniale aujourd'hui.",
+    "24h",
+    "7j",
+    "30j",
+    "90j",
+    "1an",
+    "Tout",
+    "Patrimoine total",
+    "0,00 €",
+    "0,00 %",
+    "(",
+    "0,00 €",
+    ")",
+    "Sur les 30 derniers jours, ton patrimoine a progressé de 0,00 € (0.00 %).",
+    "Total investi",
+    "0,00 €",
+    "P&L Net",
+    "0,00 €",
+    "Rendements par poche",
+    "Crypto (réalisé)",
+    "—",
+    "Liquidités",
+    "0,00 €",
+    "Allocation Globale",
+    "Aucune donnée disponible",
+    "Performance du Capital",
+    "Aucune donnée historique",
+    "Points d'Attention",
+    "Aucune alerte en cours",
+    "Raccourcis",
+    "Nouvel Audit",
+    "Analyser un projet crowdfunding",
+    "Signaux Alpha",
+    "Top opportunités crypto",
+    "Simuler DCA",
+    "Projeter vos dépôts de 300 €/mois"
+  ]
+}
