@@ -8,21 +8,23 @@
       }
     }
   ],
-  "toasts": [
-    {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    },
-    {
-      "variant": "destructive",
-      "title": "Erreur de chargement",
-      "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
-    }
-  ],
+  "toasts": [],
   "text": [
-    "Impossible de charger votre patrimoine",
-    "Une erreur réseau est survenue. Vos données sont en sécurité — réessayez.",
-    "Réessayer"
+    "Patrimoine global",
+    "Où en est ton histoire patrimoniale aujourd'hui.",
+    "24h",
+    "7j",
+    "30j",
+    "90j",
+    "1 an",
+    "Tout",
+    "Actualisation impossible pour le moment : les chiffres affichés peuvent dater.",
+    "Patrimoine total",
+    "67 153,33 €",
+    "5,76 %",
+    "(",
+    "3 681,60 €",
+    ")",
+    "Sur les 30 derniers jours, ta poche marchés a progressé de 3 681,60 € (5,76 %)."
   ]
 }

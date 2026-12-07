@@ -14,6 +14,10 @@
     {
       "method": "GET",
       "url": "/crowdfunding/audits"
+    },
+    {
+      "method": "GET",
+      "url": "/auth/me"
     }
   ],
   "toasts": [],
@@ -24,36 +28,33 @@
     "7j",
     "30j",
     "90j",
-    "1an",
+    "1 an",
     "Tout",
     "Patrimoine total",
     "0,00 €",
-    "0,00 %",
-    "(",
-    "0,00 €",
-    ")",
-    "Sur les 30 derniers jours, ton patrimoine a progressé de 0,00 € (0.00 %).",
+    "Ajoute ton premier actif pour suivre ton patrimoine ici.",
+    "Ajouter un actif",
     "Total investi",
     "0,00 €",
-    "P&L Net",
+    "Résultat net",
     "0,00 €",
     "Rendements par poche",
     "Crypto (réalisé)",
     "—",
     "Liquidités",
     "0,00 €",
-    "Allocation Globale",
+    "Allocation globale",
     "Aucune donnée disponible",
-    "Performance du Capital",
+    "Performance du capital",
     "Aucune donnée historique",
-    "Points d'Attention",
+    "Points d’attention",
     "Aucune alerte en cours",
     "Raccourcis",
-    "Nouvel Audit",
+    "Nouvel audit",
     "Analyser un projet crowdfunding",
     "Signaux Alpha",
     "Top opportunités crypto",
     "Simuler DCA",
-    "Projeter vos dépôts de 300 €/mois"
+    "Projeter tes dépôts mensuels"
   ]
 }

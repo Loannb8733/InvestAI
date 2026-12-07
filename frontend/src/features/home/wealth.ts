@@ -1,13 +1,19 @@
 import { useMemo } from 'react'
-import { formatCurrency } from '@/lib/utils'
-import { PERIOD_NARRATIVE } from './labels'
+import { thresholdText } from '@/features/alerts/conditions'
+import { formatCurrency, formatPercent } from '@/lib/utils'
+import { ALERT_PHRASES, PERIOD_NARRATIVE } from './labels'
 import type { AllocationSlice, AttentionItem, Change, HomeAudit, HomeCrowdfunding, HomeMetrics } from './types'
 
 const DAY_MS = 86_400_000
 
-function periodChange(metrics: HomeMetrics | undefined, period: number): Change {
+const price = (value: number, currency: string) =>
+  formatCurrency(value, currency, { minimumFractionDigits: 0, maximumFractionDigits: 8 })
+
+const projectCount = (cf: HomeCrowdfunding | undefined) =>
+  cf ? cf.active_count + cf.completed_count + cf.funding_count + cf.delayed_count + cf.defaulted_count : 0
+
+function periodChange(metrics: HomeMetrics | undefined): Change {
   if (!metrics) return { amount: 0, percent: 0 }
-  if (period === 1) return { amount: metrics.daily_change, percent: metrics.daily_change_percent }
   return { amount: metrics.period_change ?? 0, percent: metrics.period_change_percent ?? 0 }
 }
 
@@ -16,7 +22,7 @@ function narrate(metrics: HomeMetrics | undefined, change: Change, period: numbe
   const when = PERIOD_NARRATIVE[period] ?? 'Sur la période'
   const verb = change.amount >= 0 ? 'progressé' : 'reculé'
   const amount = formatCurrency(Math.abs(change.amount))
-  const pct = `${Math.abs(change.percent).toFixed(2)} %`
+  const pct = formatPercent(Math.abs(change.percent))
   const scope = cfValue > 0 ? 'ta poche marchés a' : 'ton patrimoine a'
   return `${when}, ${scope} ${verb} de ${amount} (${pct}).`
 }
@@ -31,15 +37,21 @@ function mergeAllocation(allocation: AllocationSlice[], cfValue: number) {
   ]
 }
 
-function attention(metrics: HomeMetrics | undefined, audits: HomeAudit[] | undefined): AttentionItem[] {
+function describeAlert(alert: HomeMetrics['active_alerts'][number], currency: string) {
+  const phrase = ALERT_PHRASES[alert.condition]
+  const threshold = thresholdText(alert.condition, alert.threshold) ?? price(alert.threshold, currency)
+  return [alert.symbol, phrase ?? alert.condition, threshold].filter(Boolean).join(' ')
+}
+
+function attention(metrics: HomeMetrics | undefined, audits: HomeAudit[] | undefined, currency: string): AttentionItem[] {
   const items: AttentionItem[] = []
   const flagged = (audits ?? []).filter((audit) => (audit.red_flags ?? []).length > 0)
   if (flagged.length > 0) {
     const latest = flagged[0]
-    items.push({ type: 'redflag', title: `Red flag : ${latest.project_name || 'Audit'}`, detail: (latest.red_flags ?? [])[0] })
+    items.push({ type: 'redflag', title: `Signal d’alerte : ${latest.project_name || 'Audit'}`, detail: (latest.red_flags ?? [])[0] })
   }
   for (const alert of (metrics?.active_alerts ?? []).slice(0, 2)) {
-    items.push({ type: 'alert', title: alert.name, detail: `${alert.symbol ?? ''} — ${alert.condition} ${alert.threshold}` })
+    items.push({ type: 'alert', title: alert.name, detail: describeAlert(alert, currency) })
   }
   const now = new Date()
   const week = new Date(now.getTime() + 7 * DAY_MS)
@@ -58,18 +70,20 @@ export function useHomeFigures(
   crowdfunding: HomeCrowdfunding | undefined,
   audits: HomeAudit[] | undefined,
   period: number,
+  currency: string,
 ) {
-  const attentionItems = useMemo(() => attention(metrics, audits), [metrics, audits])
+  const attentionItems = useMemo(() => attention(metrics, audits, currency), [metrics, audits, currency])
   const figures = useMemo(() => {
     const cfValue = crowdfunding?.capital_outstanding ?? crowdfunding?.total_invested ?? 0
-    const change = periodChange(metrics, period)
+    const change = periodChange(metrics)
     const cfInterest = crowdfunding?.total_interest_received ?? 0
     const cfDefaultLoss = crowdfunding?.defaulted_outstanding ?? 0
     return {
       cfValue,
       change,
       netWorth: (metrics?.total_value ?? 0) + cfValue,
-      totalInvested: (metrics?.total_invested ?? 0) + (crowdfunding?.total_invested ?? 0),
+      totalInvested: (metrics?.total_invested ?? 0) + cfValue,
+      hasHoldings: (metrics?.assets_count ?? 0) > 0 || projectCount(crowdfunding) > 0,
       narrative: narrate(metrics, change, period, cfValue),
       pnl: (metrics?.advanced_metrics?.pnl_breakdown?.net_pnl ?? 0) + cfInterest - cfDefaultLoss,
       cryptoCagr: metrics?.advanced_metrics?.roi_annualized ?? null,

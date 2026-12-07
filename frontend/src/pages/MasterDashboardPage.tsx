@@ -10,9 +10,12 @@ import HomeHeader from '@/features/home/components/HomeHeader'
 import KpiRow from '@/features/home/components/KpiRow'
 import NetWorthHero from '@/features/home/components/NetWorthHero'
 import ShortcutsCard from '@/features/home/components/ShortcutsCard'
+import { STATUS } from '@/features/home/labels'
 import { staggerContainer } from '@/features/home/motion'
 import { useHomeAudits, useHomeCrowdfunding, useHomeMetrics } from '@/features/home/queries'
+import type { HomeMetrics } from '@/features/home/types'
 import { useHomeFigures } from '@/features/home/wealth'
+import { useInvestorProfile } from '@/features/identity/hooks'
 import { usePageVisibility } from '@/hooks/usePageVisibility'
 import { lazyWithRetry } from '@/lib/lazyWithRetry'
 import { useAuthStore } from '@/stores/authStore'
@@ -41,10 +44,16 @@ export default function MasterDashboardPage() {
   const { showOnboarding, markDone } = useOnboarding(userId)
   const [onboardingVisible, setOnboardingVisible] = useState(showOnboarding)
 
-  const { data: metrics, isLoading: metricsLoading, isError: metricsError, refetch: refetchMetrics } = useHomeMetrics(selectedPeriod, currency, pageVisible)
-  const { data: crowdfunding, isLoading: cfLoading } = useHomeCrowdfunding()
-  const { data: audits } = useHomeAudits()
-  const figures = useHomeFigures(metrics, crowdfunding, audits, selectedPeriod)
+  const { data: fresh, isPlaceholderData, isLoading: metricsLoading, isError: metricsError, refetch: refetchMetrics } = useHomeMetrics(selectedPeriod, currency, pageVisible)
+  const { data: crowdfunding, isLoading: cfLoading, isError: cfError } = useHomeCrowdfunding()
+  const { data: audits, isError: auditsError } = useHomeAudits()
+  const { data: profile } = useInvestorProfile(5 * 60_000)
+  const [kept, setKept] = useState<{ metrics: HomeMetrics; period: number } | null>(null)
+  if (fresh && !isPlaceholderData && kept?.metrics !== fresh) setKept({ metrics: fresh, period: selectedPeriod })
+  const metrics = fresh ?? kept?.metrics
+  const shownPeriod = fresh && !isPlaceholderData ? selectedPeriod : kept?.period ?? selectedPeriod
+  const figures = useHomeFigures(metrics, cfError ? undefined : crowdfunding, audits, shownPeriod, currency)
+  const hasHoldings = figures.hasHoldings || cfLoading || cfError
 
   if ((metricsLoading || cfLoading) && !metrics) return <HomeSkeleton />
 
@@ -53,8 +62,8 @@ export default function MasterDashboardPage() {
       <EmptyState
         variant="error"
         className="mx-auto mt-10 max-w-lg"
-        title="Impossible de charger votre patrimoine"
-        description="Une erreur réseau est survenue. Vos données sont en sécurité — réessayez."
+        title="Impossible de charger ton patrimoine"
+        description="Une erreur réseau est survenue. Tes données sont en sécurité : réessaie dans un instant."
         action={<Button onClick={() => refetchMetrics()}>Réessayer</Button>}
       />
     )
@@ -62,18 +71,22 @@ export default function MasterDashboardPage() {
 
   return (
     <motion.div className="space-y-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}>
-      {onboardingVisible && (
+      {onboardingVisible && !hasHoldings && (
         <Suspense fallback={null}>
           <OnboardingWizard onComplete={() => { markDone(); setOnboardingVisible(false) }} />
         </Suspense>
       )}
       <HomeHeader period={selectedPeriod} onPeriod={setSelectedPeriod} />
+      {metricsError && <p role="status" className="text-sm text-muted-foreground">{STATUS.stale}</p>}
+      {cfError && <p role="status" className="text-sm text-muted-foreground">{STATUS.crowdfunding}</p>}
+      {auditsError && <p role="status" className="text-sm text-muted-foreground">{STATUS.audits}</p>}
       <NetWorthHero
         netWorth={figures.netWorth}
         change={figures.change}
         narrative={figures.narrative}
-        period={selectedPeriod}
-        crowdfunding={crowdfunding}
+        period={shownPeriod}
+        cfValue={figures.cfValue}
+        hasHoldings={hasHoldings}
       />
       <KpiRow
         totalInvested={figures.totalInvested}
@@ -83,10 +96,10 @@ export default function MasterDashboardPage() {
         cfContractualRate={figures.cfContractualRate}
         liquidity={metrics?.available_liquidity ?? 0}
       />
-      <ChartsRow allocation={figures.allocation} history={metrics?.historical_data} period={selectedPeriod} />
+      <ChartsRow allocation={figures.allocation} history={metrics?.historical_data} period={shownPeriod} />
       <motion.div className="grid gap-6 lg:grid-cols-2" variants={staggerContainer} initial="hidden" animate="visible">
         <AttentionCard items={figures.attentionItems} />
-        <ShortcutsCard />
+        <ShortcutsCard dca={profile?.monthly_dca_eur ?? null} />
       </motion.div>
     </motion.div>
   )

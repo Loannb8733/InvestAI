@@ -21,7 +21,7 @@ export default function ChartsRow({ allocation, history, period }: ChartsRowProp
       <motion.div variants={kpiVariants}>
         <Card elevation="raised">
           <CardHeader>
-            <CardTitle>Allocation Globale</CardTitle>
+            <CardTitle>Allocation globale</CardTitle>
           </CardHeader>
           <CardContent>
             <AllocationChart data={allocation} />
@@ -31,7 +31,7 @@ export default function ChartsRow({ allocation, history, period }: ChartsRowProp
       <motion.div variants={kpiVariants}>
         <Card elevation="raised">
           <CardHeader>
-            <CardTitle>Performance du Capital</CardTitle>
+            <CardTitle>Performance du capital</CardTitle>
           </CardHeader>
           <CardContent>
             {history && history.length > 0 ? (

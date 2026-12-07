@@ -17,7 +17,7 @@ export function cn(...inputs: ClassValue[]) {
 export function formatCurrency(
   value: number | string | null | undefined,
   currency = "EUR",
-  options?: { maximumFractionDigits?: number },
+  options?: { maximumFractionDigits?: number; minimumFractionDigits?: number },
 ): string {
   if (value == null) return "—"
   const num = typeof value === 'string' ? parseFloat(value) : value
@@ -26,7 +26,7 @@ export function formatCurrency(
   return new Intl.NumberFormat("fr-FR", {
     style: "currency",
     currency,
-    minimumFractionDigits: Math.min(2, max),
+    minimumFractionDigits: options?.minimumFractionDigits ?? Math.min(2, max),
     maximumFractionDigits: max,
   }).format(num)
 }

@@ -93,7 +93,7 @@ describe('Accueil — lecture', () => {
 
   it('signale un patrimoine indisponible puis réessaie', async () => {
     routes['GET /dashboard'] = failure
-    const container = await open(shown('Impossible de charger votre patrimoine'))
+    const container = await open(shown('Impossible de charger ton patrimoine'))
     await pause(300)
     const failed = { calls: [...calls], toasts: [...toasts], text: visibleText(container) }
     routes['GET /dashboard'] = homeRoutes()['GET /dashboard']
@@ -122,7 +122,7 @@ describe('Accueil — période', () => {
     await golden('periodes', views)
   })
 
-  it('remplace la page quand une période échoue', async () => {
+  it('garde la page quand une période échoue', async () => {
     const container = await open()
     routes['GET /dashboard'] = failure
     await choosePeriod('90j', 90)

@@ -1,16 +1,19 @@
 import { AnimatePresence, motion } from 'motion/react'
+import { useNavigate } from 'react-router'
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
 import AnimatedNumber from '@/components/ui/animated-number'
 import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 import { formatCurrency, formatPercent } from '@/lib/utils'
-import type { Change, HomeCrowdfunding } from '../types'
+import type { Change } from '../types'
 
 interface NetWorthHeroProps {
   netWorth: number
   change: Change
   narrative: string
   period: number
-  crowdfunding?: HomeCrowdfunding
+  cfValue: number
+  hasHoldings: boolean
 }
 
 function ChangeBadge({ change }: { change: Change }) {
@@ -27,7 +30,17 @@ function ChangeBadge({ change }: { change: Change }) {
   )
 }
 
-export default function NetWorthHero({ netWorth, change, narrative, period, crowdfunding }: NetWorthHeroProps) {
+function StartInvite() {
+  const navigate = useNavigate()
+  return (
+    <div className="mt-4 space-y-3">
+      <p className="max-w-prose text-sm leading-relaxed text-muted-foreground">Ajoute ton premier actif pour suivre ton patrimoine ici.</p>
+      <Button size="sm" onClick={() => navigate('/portfolio')}>Ajouter un actif</Button>
+    </div>
+  )
+}
+
+export default function NetWorthHero({ netWorth, change, narrative, period, cfValue, hasHoldings }: NetWorthHeroProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -45,6 +58,8 @@ export default function NetWorthHero({ netWorth, change, narrative, period, crow
             formatter={formatCurrency}
             className="block font-serif font-medium tabular-nums text-5xl md:text-6xl tracking-tight leading-none text-foreground"
           />
+          {hasHoldings ? (
+          <>
           <AnimatePresence mode="wait">
             <motion.div
               key={period}
@@ -62,11 +77,15 @@ export default function NetWorthHero({ netWorth, change, narrative, period, crow
               {narrative}
             </p>
           )}
+          </>
+          ) : (
+            <StartInvite />
+          )}
         </div>
-        {crowdfunding && crowdfunding.active_count + crowdfunding.completed_count > 0 && (
+        {cfValue > 0 && (
           <div className="text-right text-sm text-muted-foreground shrink-0">
             <p className="text-xs uppercase tracking-widest mb-1 opacity-50">dont crowdfunding</p>
-            <p className="tabular font-medium text-foreground">{formatCurrency(crowdfunding.total_invested)}</p>
+            <p className="tabular font-medium text-foreground">{formatCurrency(cfValue)}</p>
           </div>
         )}
       </div>

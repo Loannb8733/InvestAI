@@ -4,15 +4,19 @@ import { useNavigate } from 'react-router'
 import { Crosshair, PiggyBank, ShieldCheck } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { formatCurrency } from '@/lib/utils'
 import { kpiVariants } from '../motion'
 
-const SHORTCUTS: Array<{ to: string; icon: LucideIcon; tone: string; title: string; hint: string }> = [
-  { to: '/crowdfunding/audit-lab', icon: ShieldCheck, tone: 'text-accent', title: 'Nouvel Audit', hint: 'Analyser un projet crowdfunding' },
+const dcaHint = (dca: number | null) =>
+  dca ? `Projeter tes dépôts de ${formatCurrency(dca, 'EUR', { maximumFractionDigits: 0 })}/mois` : 'Projeter tes dépôts mensuels'
+
+const shortcuts = (dca: number | null): Array<{ to: string; icon: LucideIcon; tone: string; title: string; hint: string }> => [
+  { to: '/crowdfunding/audit-lab', icon: ShieldCheck, tone: 'text-accent', title: 'Nouvel audit', hint: 'Analyser un projet crowdfunding' },
   { to: '/intelligence?tab=market', icon: Crosshair, tone: 'text-muted-foreground', title: 'Signaux Alpha', hint: 'Top opportunités crypto' },
-  { to: '/strategy?tab=simulations', icon: PiggyBank, tone: 'text-muted-foreground', title: 'Simuler DCA', hint: 'Projeter vos dépôts de 300 €/mois' },
+  { to: '/goals?tab=simulations', icon: PiggyBank, tone: 'text-muted-foreground', title: 'Simuler DCA', hint: dcaHint(dca) },
 ]
 
-export default function ShortcutsCard() {
+export default function ShortcutsCard({ dca }: { dca: number | null }) {
   const navigate = useNavigate()
   return (
     <motion.div variants={kpiVariants}>
@@ -21,7 +25,7 @@ export default function ShortcutsCard() {
           <CardTitle>Raccourcis</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
-          {SHORTCUTS.map(({ to, icon: Icon, tone, title, hint }) => (
+          {shortcuts(dca).map(({ to, icon: Icon, tone, title, hint }) => (
             <motion.div key={to} whileTap={{ scale: 0.98 }}>
               <Button
                 variant="outline"
