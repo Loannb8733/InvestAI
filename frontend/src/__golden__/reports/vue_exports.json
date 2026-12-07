@@ -1,0 +1,37 @@
+{
+  "tab": [
+    "Exports"
+  ],
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/reports/available-years",
+      "timeout": 60000
+    }
+  ],
+  "toasts": [],
+  "text": [
+    "Rapports",
+    "Générez et téléchargez vos rapports de performance et fiscaux",
+    "Exports",
+    "Fiscalité",
+    "Stratégie",
+    "Optimisations",
+    "Rapport de Performance",
+    "Vue complète de vos portefeuilles avec gains/pertes, allocation et métriques clés.",
+    "PDF",
+    "Excel",
+    "Historique des Transactions",
+    "Export complet de toutes vos transactions pour archivage ou comptabilité.",
+    "PDF",
+    "Excel",
+    "CSV",
+    "À propos des rapports",
+    "• Les rapports PDF sont optimisés pour l'impression et l'archivage",
+    "• Les fichiers Excel permettent une analyse détaillée et personnalisée",
+    "• Les données sont calculées en temps réel à partir de vos transactions",
+    "Adresse : /reports"
+  ],
+  "disabled": [],
+  "downloads": []
+}

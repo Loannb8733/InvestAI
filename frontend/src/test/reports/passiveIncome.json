@@ -1,0 +1,27 @@
+{
+  "total_income": 842.6,
+  "avg_monthly": 70.22,
+  "projected_annual": 840.0,
+  "by_type": { "staking_reward": 512.4, "dividend": 210.2, "interest": 80.0, "airdrop": 40.0 },
+  "by_asset": { "ETH": 320.4, "CW8": 210.2, "SOL": 192.0, "USDC": 80.0, "ARB": 40.0 },
+  "by_month": {
+    "2025-11": 60.1,
+    "2025-12": 72.4,
+    "2026-01": 65.0,
+    "2026-02": 58.3,
+    "2026-03": 110.2,
+    "2026-04": 66.0,
+    "2026-05": 70.5,
+    "2026-06": 62.0,
+    "2026-07": 68.1,
+    "2026-08": 71.0,
+    "2026-09": 64.0,
+    "2026-10": 75.0
+  },
+  "nb_events": 58,
+  "nb_sans_cours": 3,
+  "history": [
+    { "date": "2026-10-15T00:00:00+00:00", "symbol": "ETH", "type": "staking_reward", "quantity": 0.0042, "price": 2380.5, "value": 10.0 },
+    { "date": "2026-10-01T00:00:00+00:00", "symbol": "CW8", "type": "dividend", "quantity": 1.0, "price": 0, "value": 0.0 }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "Performance PDF": {
+    "during": [
+      "PDF",
+      "Excel",
+      "PDF",
+      "Excel",
+      "CSV"
+    ],
+    "after": [],
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/reports/performance/pdf",
+        "responseType": "blob",
+        "timeout": 60000
+      }
+    ],
+    "downloads": [
+      {
+        "file": "rapport_performance_2026-10-17.pdf",
+        "type": "application/pdf"
+      }
+    ],
+    "toasts": [
+      {
+        "title": "Rapport téléchargé avec succès"
+      }
+    ]
+  },
+  "Performance Excel": {
+    "during": [
+      "PDF",
+      "Excel",
+      "PDF",
+      "Excel",
+      "CSV"
+    ],
+    "after": [],
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/reports/performance/excel",
+        "responseType": "blob",
+        "timeout": 60000
+      }
+    ],
+    "downloads": [
+      {
+        "file": "rapport_performance_2026-10-17.xlsx",
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }
+    ],
+    "toasts": [
+      {
+        "title": "Rapport téléchargé avec succès"
+      }
+    ]
+  },
+  "Transactions PDF": {
+    "during": [
+      "PDF",
+      "Excel",
+      "PDF",
+      "Excel",
+      "CSV"
+    ],
+    "after": [],
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/reports/transactions/pdf",
+        "responseType": "blob",
+        "timeout": 60000
+      }
+    ],
+    "downloads": [
+      {
+        "file": "rapport_transactions_2026-10-17.pdf",
+        "type": "application/pdf"
+      }
+    ],
+    "toasts": [
+      {
+        "title": "Rapport téléchargé avec succès"
+      }
+    ]
+  },
+  "Transactions Excel": {
+    "during": [
+      "PDF",
+      "Excel",
+      "PDF",
+      "Excel",
+      "CSV"
+    ],
+    "after": [],
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/reports/transactions/excel",
+        "responseType": "blob",
+        "timeout": 60000
+      }
+    ],
+    "downloads": [
+      {
+        "file": "transactions_2026-10-17.xlsx",
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }
+    ],
+    "toasts": [
+      {
+        "title": "Rapport téléchargé avec succès"
+      }
+    ]
+  },
+  "Transactions CSV": {
+    "during": [
+      "PDF",
+      "Excel",
+      "PDF",
+      "Excel",
+      "CSV"
+    ],
+    "after": [],
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/reports/transactions/csv",
+        "responseType": "blob",
+        "timeout": 60000
+      }
+    ],
+    "downloads": [
+      {
+        "file": "transactions_2026-10-17.csv",
+        "type": "text/csv"
+      }
+    ],
+    "toasts": [
+      {
+        "title": "Rapport téléchargé avec succès"
+      }
+    ]
+  }
+}

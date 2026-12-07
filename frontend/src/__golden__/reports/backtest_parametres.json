@@ -1,0 +1,73 @@
+{
+  "afterSymbol": {
+    "form": {
+      "values": [
+        "ETH",
+        "100",
+        "2021"
+      ],
+      "type": "Crypto",
+      "names": [
+        "(sans nom)",
+        "(sans nom)",
+        "(sans nom)",
+        "(sans nom)"
+      ],
+      "disabled": []
+    },
+    "resultShown": false
+  },
+  "edited": {
+    "values": [
+      "ETH",
+      "250",
+      "2024"
+    ],
+    "type": "ETF",
+    "names": [
+      "(sans nom)",
+      "(sans nom)",
+      "(sans nom)",
+      "(sans nom)"
+    ],
+    "disabled": []
+  },
+  "rerun": {
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/insights/backtest-dca",
+        "params": {
+          "symbol": "ETH",
+          "asset_type": "etf",
+          "monthly_amount": 250,
+          "start_year": 2024,
+          "start_month": 1
+        },
+        "timeout": 120000
+      }
+    ],
+    "toasts": [],
+    "result": [
+      "Total investi",
+      "8 500,00 €",
+      "34",
+      "mois",
+      "Valeur actuelle",
+      "9 942,29 €",
+      "Plus-value",
+      "+",
+      "1 442,29 €",
+      "+",
+      "16.97",
+      "%",
+      "Prix moyen",
+      "71 439,21 €",
+      "vs",
+      "83 561,13 €",
+      "actuel",
+      "Evolution : investissement vs valeur",
+      "Courbe : invested 34 points, value 34 points (axe 12k€, repères 2024-01, 2024-06, 2024-11, 2025-04, 2025-09, 2026-02, 2026-07)"
+    ]
+  }
+}

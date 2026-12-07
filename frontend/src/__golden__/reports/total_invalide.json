@@ -1,0 +1,168 @@
+{
+  "steps": {
+    "Layer 1 à 40": {
+      "inputs": [
+        "40",
+        "10",
+        "15",
+        "15",
+        "5",
+        "5"
+      ],
+      "sliders": [
+        "40",
+        "10",
+        "15",
+        "15",
+        "5",
+        "5"
+      ],
+      "total": [
+        "90",
+        "%",
+        "Doit être 100%"
+      ],
+      "disabled": [
+        "Définir comme cible",
+        "Calculer"
+      ]
+    },
+    "Layer 2 +10 au curseur": {
+      "inputs": [
+        "40",
+        "20",
+        "15",
+        "15",
+        "5",
+        "5"
+      ],
+      "sliders": [
+        "40",
+        "20",
+        "15",
+        "15",
+        "5",
+        "5"
+      ],
+      "total": [
+        "100",
+        "%"
+      ],
+      "disabled": []
+    },
+    "DeFi vidé": {
+      "inputs": [
+        "40",
+        "20",
+        "0",
+        "15",
+        "5",
+        "5"
+      ],
+      "sliders": [
+        "40",
+        "20",
+        "0",
+        "15",
+        "5",
+        "5"
+      ],
+      "total": [
+        "85",
+        "%",
+        "Doit être 100%"
+      ],
+      "disabled": [
+        "Définir comme cible",
+        "Calculer"
+      ]
+    },
+    "DeFi à 150": {
+      "inputs": [
+        "40",
+        "20",
+        "100",
+        "15",
+        "5",
+        "5"
+      ],
+      "sliders": [
+        "40",
+        "20",
+        "100",
+        "15",
+        "5",
+        "5"
+      ],
+      "total": [
+        "185",
+        "%",
+        "Doit être 100%"
+      ],
+      "disabled": [
+        "Définir comme cible",
+        "Calculer"
+      ]
+    },
+    "DeFi à 15.7": {
+      "inputs": [
+        "40",
+        "20",
+        "15",
+        "15",
+        "5",
+        "5"
+      ],
+      "sliders": [
+        "40",
+        "20",
+        "15",
+        "15",
+        "5",
+        "5"
+      ],
+      "total": [
+        "100",
+        "%"
+      ],
+      "disabled": []
+    }
+  },
+  "callsOnceValid": [
+    {
+      "method": "POST",
+      "url": "/reports/rebalancing",
+      "body": {
+        "target_allocations": {
+          "L1": 0.4,
+          "L2": 0.2,
+          "DeFi": 0.15,
+          "Stable": 0.15,
+          "Meme": 0.05,
+          "Other": 0.05
+        }
+      },
+      "timeout": 60000
+    },
+    {
+      "method": "PUT",
+      "url": "/reports/rebalancing/targets",
+      "body": {
+        "target_allocations": {
+          "L1": 0.4,
+          "L2": 0.2,
+          "DeFi": 0.15,
+          "Stable": 0.15,
+          "Meme": 0.05,
+          "Other": 0.05
+        }
+      },
+      "timeout": 60000
+    },
+    {
+      "method": "GET",
+      "url": "/reports/rebalancing/targets",
+      "timeout": 60000
+    }
+  ]
+}

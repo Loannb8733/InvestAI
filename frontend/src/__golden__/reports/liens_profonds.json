@@ -1,0 +1,125 @@
+{
+  "/reports?tab=exports": {
+    "tab": [
+      "Exports"
+    ],
+    "panel": [
+      "Rapport de Performance",
+      "Vue complète de vos portefeuilles avec gains/pertes, allocation et métriques clés.",
+      "PDF",
+      "Excel"
+    ],
+    "calls": [
+      "GET /reports/available-years"
+    ],
+    "address": [
+      "Adresse : /reports?tab=exports"
+    ]
+  },
+  "/reports?tab=fiscal": {
+    "tab": [
+      "Fiscalité"
+    ],
+    "panel": [
+      "Synthèse fiscale",
+      "2026",
+      "Base 2086 : cessions crypto→fiat, méthode d'acquisition globale",
+      "2026"
+    ],
+    "calls": [
+      "GET /reports/tax/2026/summary",
+      "GET /reports/available-years"
+    ],
+    "address": [
+      "Adresse : /reports?tab=fiscal"
+    ]
+  },
+  "/reports?tab=strategy": {
+    "tab": [
+      "Stratégie"
+    ],
+    "panel": [
+      "Allocation cible",
+      "Layer 1",
+      "%",
+      "Layer 2"
+    ],
+    "calls": [
+      "GET /reports/rebalancing/targets",
+      "GET /reports/available-years"
+    ],
+    "address": [
+      "Adresse : /reports?tab=strategy"
+    ]
+  },
+  "/reports?tab=optimisations": {
+    "tab": [
+      "Optimisations"
+    ],
+    "panel": [
+      "Frais",
+      "Fiscalité TLH",
+      "Revenus passifs",
+      "Backtest DCA"
+    ],
+    "calls": [
+      "GET /insights/fees",
+      "GET /dashboard",
+      "GET /reports/available-years"
+    ],
+    "address": [
+      "Adresse : /reports?tab=optimisations"
+    ]
+  },
+  "/reports?tab=inconnu": {
+    "tab": [
+      "Exports"
+    ],
+    "panel": [
+      "Rapport de Performance",
+      "Vue complète de vos portefeuilles avec gains/pertes, allocation et métriques clés.",
+      "PDF",
+      "Excel"
+    ],
+    "calls": [
+      "GET /reports/available-years"
+    ],
+    "address": [
+      "Adresse : /reports?tab=inconnu"
+    ]
+  },
+  "/reports?tab=Fiscal": {
+    "tab": [
+      "Exports"
+    ],
+    "panel": [
+      "Rapport de Performance",
+      "Vue complète de vos portefeuilles avec gains/pertes, allocation et métriques clés.",
+      "PDF",
+      "Excel"
+    ],
+    "calls": [
+      "GET /reports/available-years"
+    ],
+    "address": [
+      "Adresse : /reports?tab=Fiscal"
+    ]
+  },
+  "/reports?tab=": {
+    "tab": [
+      "Exports"
+    ],
+    "panel": [
+      "Rapport de Performance",
+      "Vue complète de vos portefeuilles avec gains/pertes, allocation et métriques clés.",
+      "PDF",
+      "Excel"
+    ],
+    "calls": [
+      "GET /reports/available-years"
+    ],
+    "address": [
+      "Adresse : /reports?tab="
+    ]
+  }
+}

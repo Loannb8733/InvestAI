@@ -1,0 +1,43 @@
+{
+  "Performance PDF (500)": {
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/reports/performance/pdf",
+        "responseType": "blob",
+        "timeout": 60000
+      }
+    ],
+    "downloads": [],
+    "toasts": [
+      {
+        "title": "Erreur serveur",
+        "description": "boom",
+        "variant": "destructive"
+      },
+      {
+        "title": "Erreur lors du téléchargement",
+        "variant": "destructive"
+      }
+    ],
+    "disabled": []
+  },
+  "Transactions CSV (404)": {
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/reports/transactions/csv",
+        "responseType": "blob",
+        "timeout": 60000
+      }
+    ],
+    "downloads": [],
+    "toasts": [
+      {
+        "title": "Erreur lors du téléchargement",
+        "variant": "destructive"
+      }
+    ],
+    "disabled": []
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/insights/fees",
+      "timeout": 120000
+    },
+    {
+      "method": "GET",
+      "url": "/dashboard",
+      "params": {
+        "days": 30
+      },
+      "timeout": 60000
+    },
+    {
+      "method": "GET",
+      "url": "/reports/available-years",
+      "timeout": 60000
+    },
+    {
+      "method": "GET",
+      "url": "/insights/tax-loss-harvesting",
+      "timeout": 120000
+    },
+    {
+      "method": "GET",
+      "url": "/reports/tax/2026/summary",
+      "timeout": 60000
+    }
+  ],
+  "toasts": [],
+  "text": [
+    "Frais",
+    "Fiscalité TLH",
+    "Revenus passifs",
+    "Backtest DCA",
+    "Le Tax-Loss Harvesting est une stratégie fiscale soumise à des règles complexes (wash-sale, règles anti-abus). Ces informations sont fournies à titre indicatif uniquement et ne constituent pas un conseil fiscal. Consultez un conseiller fiscal agréé avant toute décision.",
+    "Moins-values totales",
+    "-515,68 €",
+    "2",
+    "positions",
+    "Economie d'impôt estimée",
+    "154,70 €",
+    "Flat tax 30 % — plafonnée selon le régime fiscal FR",
+    "Conseil",
+    "Vendre ces positions cristallise les moins-values. Elles ne réduisent l'impôt que sur des plus-values imposables : sur les cryptomonnaies, uniquement celles de la même année.",
+    "Opportunités titres (actions, ETF…)",
+    "Positions en moins-value pouvant réduire votre impôt (flat tax 30 %)",
+    "Actif",
+    "PRU",
+    "Prix actuel",
+    "Valeur",
+    "Moins-value",
+    "%",
+    "Eco. impôt",
+    "CW8",
+    "etf",
+    "520,00 €",
+    "473,28 €",
+    "4 259,52 €",
+    "-420,48 €",
+    "-9.0",
+    "%",
+    "126,14 €",
+    "AIR",
+    "stock",
+    "160,00 €",
+    "136,20 €",
+    "544,80 €",
+    "-95,20 €",
+    "-14.9",
+    "%",
+    "28,56 €",
+    "Les moins-values sur titres sont imputables sur les plus-values de même nature et reportables pendant 10 ans (art. 150-0 D)."
+  ],
+  "disabled": []
+}

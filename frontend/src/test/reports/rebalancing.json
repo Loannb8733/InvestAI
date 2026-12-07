@@ -1,0 +1,25 @@
+{
+  "total_value": 63900.0,
+  "categories": [
+    { "category": "DeFi", "label": "DeFi", "current_value": 4000.0, "current_pct": 10.0, "target_pct": 15.0, "drift_pct": -5.0, "drift_eur": -2000.0 },
+    { "category": "L1", "label": "Layer 1", "current_value": 26000.0, "current_pct": 65.0, "target_pct": 50.0, "drift_pct": 15.0, "drift_eur": 6000.0 },
+    { "category": "L2", "label": "Layer 2", "current_value": 2400.0, "current_pct": 6.0, "target_pct": 10.0, "drift_pct": -4.0, "drift_eur": -1600.0 },
+    { "category": "Meme", "label": "Meme", "current_value": 1600.0, "current_pct": 4.0, "target_pct": 5.0, "drift_pct": -1.0, "drift_eur": -400.0 },
+    { "category": "Other", "label": "Autres", "current_value": 0.0, "current_pct": 0.0, "target_pct": 5.0, "drift_pct": -5.0, "drift_eur": -2000.0 },
+    { "category": "Stable", "label": "Stablecoins", "current_value": 6000.0, "current_pct": 15.0, "target_pct": 15.0, "drift_pct": 0.0, "drift_eur": 0.0 }
+  ],
+  "orders": [
+    { "category": "DeFi", "action": "buy", "amount_eur": 2000.0, "current_pct": 10.0, "target_pct": 15.0, "drift_pct": -5.0, "estimated_gain": 0.0, "estimated_tax": 0.0 },
+    { "category": "L1", "action": "sell", "amount_eur": 6000.0, "current_pct": 65.0, "target_pct": 50.0, "drift_pct": 15.0, "estimated_gain": 2150.4, "estimated_tax": 675.23 },
+    { "category": "L2", "action": "buy", "amount_eur": 1600.0, "current_pct": 6.0, "target_pct": 10.0, "drift_pct": -4.0, "estimated_gain": 0.0, "estimated_tax": 0.0 },
+    { "category": "Meme", "action": "buy", "amount_eur": 400.0, "current_pct": 4.0, "target_pct": 5.0, "drift_pct": -1.0, "estimated_gain": 0.0, "estimated_tax": 0.0 },
+    { "category": "Other", "action": "buy", "amount_eur": 2000.0, "current_pct": 0.0, "target_pct": 5.0, "drift_pct": -5.0, "estimated_gain": 0.0, "estimated_tax": 0.0 }
+  ],
+  "total_sell_amount": 6000.0,
+  "total_buy_amount": 6000.0,
+  "total_estimated_gain": 2150.4,
+  "total_estimated_tax": 675.23,
+  "hhi_before": 4602.0,
+  "hhi_after": 3100.0,
+  "pfu_rate": 0.314
+}
