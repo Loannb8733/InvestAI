@@ -1,57 +1,31 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
+import { fireEvent, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
+import type { AxiosAdapter } from 'axios'
 import SimulationsPage from './SimulationsPage'
+import { http } from '@/shared/api/http'
+import { createFakeServer, ok, polyfillRadixPointer } from '@/test/fakeServer'
+import { resetAuth, SIGNED_IN_USER } from '@/test/identityFixtures'
+import { failure } from '@/test/planningHarness'
+import { simulationsRoutes } from '@/test/planningFixtures'
+import { renderWithQuery } from '@/test/render'
 
-/**
- * Filet de caractérisation de `SimulationsPage` (2 399 lignes, dont 2 081 dans
- * une seule fonction — le plus gros fichier du projet).
- *
- * Ces tests épinglent le comportement **actuel**, verrues comprises. Ce ne sont
- * pas des tests de spécification : leur seul rôle est de faire échouer un
- * découpage qui changerait ce que la page fait aujourd'hui.
- *
- * Ce qu'ils visent en priorité, ce n'est pas le rendu — c'est la **traduction
- * des paramètres**. La page affiche des taux en pourcentages et des dépenses
- * mensuelles ; le backend attend des décimales et des dépenses annuelles. Trois
- * conversions et deux omissions vivent entre les deux, réparties dans un
- * `mutationFn` de 20 lignes au milieu de 2 000 autres. Un découpage qui
- * déplacerait ce bloc sans le comprendre enverrait `withdrawal_rate: 4` — soit
- * 400 % — sans que rien à l'écran ne le signale.
- */
-
-const getMetricsMock = vi.hoisted(() => vi.fn())
-const fireProbabilisticMock = vi.hoisted(() => vi.fn())
-const listMock = vi.hoisted(() => vi.fn())
-const simulateDCAMock = vi.hoisted(() => vi.fn())
-const projectPortfolioMock = vi.hoisted(() => vi.fn())
-const getMonteCarloMock = vi.hoisted(() => vi.fn())
-const saveMock = vi.hoisted(() => vi.fn())
-
-vi.mock('@/services/api', () => ({
-  dashboardApi: { getMetrics: getMetricsMock },
-  simulationsApi: {
-    fireProbabilistic: fireProbabilisticMock,
-    projectPortfolio: projectPortfolioMock,
-    simulateDCA: simulateDCAMock,
-    list: listMock,
-    save: saveMock,
-    delete: vi.fn(),
-  },
-  analyticsApi: { getMonteCarlo: getMonteCarloMock },
-}))
-
-vi.mock('@/hooks/use-toast', () => ({ useToast: () => ({ toast: vi.fn() }) }))
+vi.mock('@/hooks/use-toast', () => ({ toast: vi.fn(), useToast: () => ({ toast: vi.fn() }) }))
 vi.mock('@nivo/line', () => ({ ResponsiveLine: () => null }))
 vi.mock('@/components/charts/nivo-theme', () => ({
-  // `color` est une fonction, pas une chaîne : un double qui rend '#000'
-  // laisse passer le rendu jusqu'à `color('--chart-1')`, qui lève.
   useNivoTheme: () => ({ color: () => '#000', palette: ['#000'], theme: {} }),
 }))
-vi.mock('@/stores/authStore', () => ({
-  useAuthStore: () => ({ user: { preferredCurrency: 'EUR' } }),
-}))
+
+const server = createFakeServer()
+const { calls, routes } = server
+
+function sent(url: string) {
+  return calls.find((c) => c.url === url)
+}
+
+function body(url: string) {
+  return sent(url)?.body as Record<string, unknown>
+}
 
 function resultatFire(surcharges: Record<string, unknown> = {}) {
   return {
@@ -85,22 +59,35 @@ function resultatFire(surcharges: Record<string, unknown> = {}) {
   }
 }
 
+function monteCarlo(percentiles: Record<string, number>) {
+  return ok({ percentiles, expected_return: 8, prob_positive: 62, prob_loss_10: 18, prob_ruin: 0.4, simulations: 5000, horizon_days: 365 })
+}
+
 function afficher() {
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
-  return render(
-    <QueryClientProvider client={client}>
-      <MemoryRouter>
-        <SimulationsPage />
-      </MemoryRouter>
-    </QueryClientProvider>,
+  return renderWithQuery(
+    <MemoryRouter>
+      <SimulationsPage />
+    </MemoryRouter>,
   )
 }
 
+beforeAll(() => {
+  polyfillRadixPointer()
+})
+
 beforeEach(() => {
+  http.defaults.adapter = server.adapter
+  server.reset({
+    ...simulationsRoutes(),
+    'GET /dashboard': ok({ total_value: 50000 }),
+    'GET /simulations': ok([]),
+    'POST /simulations/fire-probabilistic': ok(resultatFire()),
+  })
+  resetAuth({ isAuthenticated: true, accessToken: 'access-1', user: SIGNED_IN_USER })
+})
+
+afterEach(() => {
   vi.clearAllMocks()
-  getMetricsMock.mockResolvedValue({ total_value: 50000 })
-  listMock.mockResolvedValue([])
-  fireProbabilisticMock.mockResolvedValue(resultatFire())
 })
 
 describe('SimulationsPage — rendu', () => {
@@ -114,24 +101,23 @@ describe('SimulationsPage — rendu', () => {
     expect(screen.getByRole('tab', { name: /FIRE/i })).toHaveAttribute('aria-selected', 'true')
   })
 
-  it("le titre reste un h2 : le h1 de la page appartient au layout (UX-02)", async () => {
+  it('le titre reste un h2 : le h1 de la page appartient au layout (UX-02)', async () => {
     afficher()
 
     const titre = await screen.findByText('Simulations', { selector: 'h2' })
     expect(titre.tagName).toBe('H2')
   })
 
-  it("affiche la valeur du portefeuille rapportée par le dashboard", async () => {
+  it('affiche la valeur du portefeuille rapportée par le dashboard', async () => {
     afficher()
 
     expect(await screen.findByText(/Portefeuille actuel/)).toBeInTheDocument()
   })
 
   it("un échec du chargement des scénarios n'emporte pas la page", async () => {
-    listMock.mockRejectedValue(new Error('boom'))
+    routes['GET /simulations'] = failure
     afficher()
 
-    // La page reste utilisable : les onglets et le calculateur répondent encore.
     expect(await screen.findByRole('tab', { name: /FIRE/i })).toBeInTheDocument()
   })
 })
@@ -139,20 +125,15 @@ describe('SimulationsPage — rendu', () => {
 describe('SimulationsPage — traduction des paramètres FIRE', () => {
   async function lancerFire() {
     afficher()
-    // Attendre que le dashboard ait répondu : le pré-remplissage de la valeur
-    // du portefeuille passe par un effet, et le test suivant épingle ce qui
-    // est envoyé quand on clique avant.
     await screen.findByText(/Portefeuille actuel/)
     fireEvent.click(screen.getByRole('button', { name: /Simuler \(1 000 trajectoires\)/i }))
-    await waitFor(() => expect(fireProbabilisticMock).toHaveBeenCalled())
-    return fireProbabilisticMock.mock.calls[0][0]
+    await waitFor(() => expect(sent('/simulations/fire-probabilistic')).toBeDefined())
+    return body('/simulations/fire-probabilistic')
   }
 
   it('convertit les taux affichés en pourcentages vers des décimales', async () => {
     const envoye = await lancerFire()
 
-    // 4 % à l'écran, 0.04 sur le fil. Envoyer 4 demanderait au backend un
-    // taux de retrait de 400 %.
     expect(envoye.withdrawal_rate).toBe(0.04)
     expect(envoye.inflation).toBe(0.02)
   })
@@ -167,11 +148,9 @@ describe('SimulationsPage — traduction des paramètres FIRE', () => {
   it('omet les champs laissés à null au lieu de les envoyer', async () => {
     const envoye = await lancerFire()
 
-    // `undefined` et non `null` : le backend distingue « non fourni » — il
-    // applique alors le profil investisseur — de « fourni à zéro ».
-    expect(envoye.monthly_contribution).toBeUndefined()
-    expect(envoye.annual_return_mean).toBeUndefined()
-    expect(envoye.annual_volatility).toBeUndefined()
+    expect(envoye).not.toHaveProperty('monthly_contribution')
+    expect(envoye).not.toHaveProperty('annual_return_mean')
+    expect(envoye).not.toHaveProperty('annual_volatility')
   })
 
   it('transmet la valeur du portefeuille pré-remplie depuis le dashboard', async () => {
@@ -181,31 +160,29 @@ describe('SimulationsPage — traduction des paramètres FIRE', () => {
   })
 
   it("omet la valeur du portefeuille si l'on calcule avant la réponse du dashboard", async () => {
-    // Le pré-remplissage passe par un effet déclenché à l'arrivée des données.
-    // Cliquer avant laisse le champ à 0 — et 0 est omis, pas envoyé : le
-    // backend applique alors sa propre valeur plutôt qu'un portefeuille vide.
-    getMetricsMock.mockReturnValue(new Promise(() => {}))
+    const pending: AxiosAdapter = (config) =>
+      config.url === '/dashboard' ? new Promise(() => {}) : server.adapter(config)
+    http.defaults.adapter = pending
     afficher()
 
     fireEvent.click(await screen.findByRole('button', { name: /Simuler \(1 000 trajectoires\)/i }))
-    await waitFor(() => expect(fireProbabilisticMock).toHaveBeenCalled())
+    await waitFor(() => expect(sent('/simulations/fire-probabilistic')).toBeDefined())
 
-    expect(fireProbabilisticMock.mock.calls[0][0].current_value).toBeUndefined()
+    expect(body('/simulations/fire-probabilistic')).not.toHaveProperty('current_value')
   })
 
-  it("réinjecte dans les champs les hypothèses réellement appliquées", async () => {
+  it('réinjecte dans les champs les hypothèses réellement appliquées', async () => {
     afficher()
     await screen.findByText(/Portefeuille actuel/)
     fireEvent.click(screen.getByRole('button', { name: /Simuler \(1 000 trajectoires\)/i }))
 
-    // Le backend renvoie 0.07 ; le champ doit afficher 7 (et non 0.07).
     await waitFor(() => {
       expect(screen.getByLabelText(/Rendement annuel/i)).toHaveValue(7)
     })
   })
 
-  it("signale les hypothèses que le backend a tirées du profil investisseur", async () => {
-    fireProbabilisticMock.mockResolvedValue(
+  it('signale les hypothèses que le backend a tirées du profil investisseur', async () => {
+    routes['POST /simulations/fire-probabilistic'] = ok(
       resultatFire({
         assumptions: {
           ...resultatFire().assumptions,
@@ -225,42 +202,25 @@ describe('SimulationsPage — les trois autres onglets', () => {
   async function ouvrirOnglet(nom: RegExp) {
     afficher()
     await screen.findByText(/Portefeuille actuel/)
-    // `mouseDown`, pas `click` : Radix active un onglet au pointer-down. Un
-    // clic seul laisse `aria-selected` à false et le panneau ne se monte pas.
-    // (`@testing-library/user-event`, qui émet la séquence complète, n'est pas
-    // installé dans ce projet.)
     fireEvent.mouseDown(screen.getByRole('tab', { name: nom }))
   }
 
-  /**
-   * Trois onglets, trois conventions d'unité — et c'est le backend qui les
-   * impose, pas un oubli du front.
-   *
-   * FIRE convertit les pourcentages en décimales avant l'envoi ; Projection et
-   * DCA envoient le pourcentage tel quel, leurs endpoints le validant en
-   * `ge=-20, le=50` et divisant eux-mêmes par 100.
-   *
-   * Ces deux tests existent pour un découpage précis : celui qui, voyant trois
-   * onglets voisins traiter les taux différemment, « harmoniserait » sur le cas
-   * FIRE. Il diviserait alors par 100 des taux déjà attendus en pourcentages —
-   * une projection à 7 % deviendrait 0,07 %, et rien à l'écran ne le dirait.
-   */
   it('Projection envoie les taux en pourcentages, sans conversion', async () => {
-    projectPortfolioMock.mockResolvedValue({
+    routes['POST /simulations/projection'] = ok({
       projections: [], final_value: 0, total_contributions: 0, total_returns: 0, real_final_value: 0,
     })
     await ouvrirOnglet(/Projection/i)
 
     fireEvent.click(screen.getByRole('button', { name: /^Projeter$/i }))
-    await waitFor(() => expect(projectPortfolioMock).toHaveBeenCalled())
+    await waitFor(() => expect(sent('/simulations/projection')).toBeDefined())
 
-    const envoye = projectPortfolioMock.mock.calls[0][0]
+    const envoye = body('/simulations/projection')
     expect(envoye.expected_return).toBe(7)
     expect(envoye.inflation_rate).toBe(2)
   })
 
   it('DCA envoie lui aussi les taux en pourcentages', async () => {
-    simulateDCAMock.mockResolvedValue({
+    routes['POST /simulations/dca'] = ok({
       total_invested: 0, final_value: 0, average_cost: 0, total_units: 0, return_percent: 0,
       dca_p10: 0, dca_p50: 0, dca_p90: 0, lumpsum_p10: 0, lumpsum_p50: 0, lumpsum_p90: 0,
       prob_dca_beats_ls: 0, n_paths: 500, projections: [],
@@ -268,85 +228,43 @@ describe('SimulationsPage — les trois autres onglets', () => {
     await ouvrirOnglet(/DCA/i)
 
     fireEvent.click(screen.getByRole('button', { name: /Simuler \(500 trajectoires\)/i }))
-    await waitFor(() => expect(simulateDCAMock).toHaveBeenCalled())
+    await waitFor(() => expect(sent('/simulations/dca')).toBeDefined())
 
-    const envoye = simulateDCAMock.mock.calls[0][0]
+    const envoye = body('/simulations/dca')
     expect(envoye.expected_return).toBe(7)
     expect(envoye.expected_volatility).toBe(20)
   })
 
   it('affiche les percentiles à l’unité, jamais au dixième', async () => {
-    // Ces chiffres sont des estimations tirées de 5 000 chemins. Avec une
-    // volatilité crypto de l'ordre de 70 %, l'erreur d'échantillonnage sur les
-    // percentiles extrêmes avoisine deux points : écrire « −32,4 % » promet une
-    // précision que la simulation n'a pas, et invite à comparer des décimales
-    // qui ne sont que du bruit.
-    getMonteCarloMock.mockResolvedValue({
-      percentiles: { p5: -32.4, p25: -3.7, p50: 8.2, p75: 19.6, p95: 34.1 },
-      expected_return: 8,
-      prob_positive: 62,
-      prob_loss_10: 18,
-      prob_ruin: 0.4,
-      simulations: 5000,
-      horizon_days: 365,
-    })
+    routes['GET /analytics/monte-carlo'] = monteCarlo({ p5: -32.4, p25: -3.7, p50: 8.2, p75: 19.6, p95: 34.1 })
     await ouvrirOnglet(/Monte Carlo/i)
 
     fireEvent.click(screen.getByRole('button', { name: /Simuler \(5 000 chemins\)/i }))
-    await waitFor(() => expect(getMonteCarloMock).toHaveBeenCalled())
+    await waitFor(() => expect(sent('/analytics/monte-carlo')).toBeDefined())
 
     expect(await screen.findByText('-32%')).toBeInTheDocument()
     expect(screen.getByText('+34%')).toBeInTheDocument()
     expect(screen.queryByText(/32[.,]4/)).not.toBeInTheDocument()
   })
 
-  it('Monte Carlo passe ses paramètres en arguments positionnels', async () => {
-    // Le double porte les sept champs que `MonteCarloData` declare obligatoires.
-    // Il en omettait quatre, dont `simulations`, que l'onglet lit directement :
-    // le rendu levait un TypeError qui n'echouait aucun test -- React le
-    // rattrape -- mais faisait sortir vitest en erreur, et la CI avec lui.
-    getMonteCarloMock.mockResolvedValue({
-      percentiles: { p5: -12, p25: -3, p50: 8, p75: 19, p95: 34 },
-      expected_return: 8,
-      prob_positive: 62,
-      prob_loss_10: 18,
-      prob_ruin: 0.4,
-      simulations: 5000,
-      horizon_days: 365,
-    })
+  it('Monte Carlo omet les paramètres nuls de sa requête', async () => {
+    routes['GET /analytics/monte-carlo'] = monteCarlo({ p5: -12, p25: -3, p50: 8, p75: 19, p95: 34 })
     await ouvrirOnglet(/Monte Carlo/i)
 
     fireEvent.click(screen.getByRole('button', { name: /Simuler \(5 000 chemins\)/i }))
-    await waitFor(() => expect(getMonteCarloMock).toHaveBeenCalled())
+    await waitFor(() => expect(sent('/analytics/monte-carlo')).toBeDefined())
 
-    // `getMonteCarlo(horizon, _, retrait, ter, retraitMensuel)` : les zéros
-    // deviennent `undefined` via `|| undefined`, ce qui laisse le backend
-    // appliquer ses défauts plutôt que de forcer un retrait nul.
-    const [horizon, second, retrait, ter] = getMonteCarloMock.mock.calls[0]
-    expect(horizon).toBe(365)
-    expect(second).toBeUndefined()
-    expect(retrait).toBeUndefined()
-    expect(ter).toBe(0.25)
+    expect(sent('/analytics/monte-carlo')?.params).toEqual({ horizon: 365, ter_percentage: 0.25 })
   })
 })
 
 describe('SimulationsPage — sauvegarde de scénario', () => {
-  /**
-   * `buildScenarioPayload` refait, pour la sauvegarde, les conversions que la
-   * mutation FIRE fait pour l'affichage — le même `* 10000 / 100` apparaît deux
-   * fois dans le fichier, à 120 lignes d'écart.
-   *
-   * Un découpage qui n'emporterait qu'un des deux sites laisserait le scénario
-   * enregistré avec des taux en décimales, relus plus tard comme des
-   * pourcentages : un rendement de 7 % archivé, puis réaffiché à 0,07 %.
-   */
-  it("enregistre les hypothèses appliquées, taux reconvertis en pourcentages", async () => {
-    saveMock.mockResolvedValue({ id: 's1' })
+  it('enregistre les hypothèses appliquées, taux reconvertis en pourcentages', async () => {
     afficher()
     await screen.findByText(/Portefeuille actuel/)
 
     fireEvent.click(screen.getByRole('button', { name: /Simuler \(1 000 trajectoires\)/i }))
-    await waitFor(() => expect(fireProbabilisticMock).toHaveBeenCalled())
+    await waitFor(() => expect(sent('/simulations/fire-probabilistic')).toBeDefined())
 
     fireEvent.click(await screen.findByRole('button', { name: /Sauvegarder ce scénario/i }))
     fireEvent.change(await screen.findByLabelText(/Nom du scénario/i), {
@@ -354,10 +272,12 @@ describe('SimulationsPage — sauvegarde de scénario', () => {
     })
     fireEvent.click(screen.getByRole('button', { name: /^Enregistrer$/i }))
 
-    await waitFor(() => expect(saveMock).toHaveBeenCalled())
-    const { inputs } = saveMock.mock.calls[0][0].parameters
+    await waitFor(() => expect(calls.some((c) => c.method === 'POST' && c.url === '/simulations')).toBe(true))
+    const saved = calls.find((c) => c.method === 'POST' && c.url === '/simulations')?.body as {
+      parameters: { inputs: Record<string, unknown> }
+    }
+    const { inputs } = saved.parameters
 
-    // Le backend a renvoyé 0.07 et 0.04 ; le scénario archive 7 et 4.
     expect(inputs.expected_annual_return).toBe(7)
     expect(inputs.withdrawal_rate).toBe(4)
     expect(inputs.annual_volatility).toBe(15)
@@ -368,7 +288,7 @@ describe('SimulationsPage — sauvegarde de scénario', () => {
     await screen.findByText(/Portefeuille actuel/)
 
     fireEvent.click(screen.getByRole('button', { name: /Simuler \(1 000 trajectoires\)/i }))
-    await waitFor(() => expect(fireProbabilisticMock).toHaveBeenCalled())
+    await waitFor(() => expect(sent('/simulations/fire-probabilistic')).toBeDefined())
     fireEvent.click(await screen.findByRole('button', { name: /Sauvegarder ce scénario/i }))
 
     expect(await screen.findByRole('button', { name: /^Enregistrer$/i })).toBeDisabled()
