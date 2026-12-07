@@ -3,8 +3,17 @@ import { Bell, Calendar, ChevronRight, Clock } from 'lucide-react'
 import { AssetIconCompact } from '@/components/ui/asset-icon'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { EVENT_LABELS, TRANSACTION_LABELS, isOutflow, type Money } from '../labels'
+import { formatQuantity } from '@/lib/utils'
+import { EVENT_LABELS, MASK, TRANSACTION_LABELS, isOutflow, type Money } from '../labels'
 import type { ActiveAlert, RecentTransaction, UpcomingEvent } from '../types'
+
+function amount(tx: RecentTransaction, money: Money) {
+  if (tx.total === 0 && tx.quantity > 0) {
+    const quantity = money(1) === MASK ? MASK : `${formatQuantity(tx.quantity)} ${tx.symbol}`
+    return tx.transaction_type === 'staking' ? quantity : `+${quantity}`
+  }
+  return `${isOutflow(tx.transaction_type) ? '-' : '+'}${money(tx.total)}`
+}
 
 export function RecentTransactionsCard({ transactions, periodLabel, money }: { transactions: RecentTransaction[]; periodLabel: string; money: Money }) {
   const navigate = useNavigate()
@@ -28,7 +37,7 @@ export function RecentTransactionsCard({ transactions, periodLabel, money }: { t
                 </div>
                 <div className="text-right">
                   <p className={`text-sm font-medium ${isOutflow(tx.transaction_type) ? 'text-loss' : 'text-gain'}`}>
-                    {isOutflow(tx.transaction_type) ? '-' : '+'}{money(tx.total)}
+                    {amount(tx, money)}
                   </p>
                   <p className="text-xs text-muted-foreground">{new Date(tx.executed_at).toLocaleDateString('fr-FR')}</p>
                 </div>

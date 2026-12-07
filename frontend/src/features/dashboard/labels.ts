@@ -1,4 +1,4 @@
-import { formatCurrency } from '@/lib/utils'
+import { formatCurrency, formatPercent } from '@/lib/utils'
 
 export const PERIOD_OPTIONS = [
   { label: '24h', value: 1 },
@@ -15,6 +15,7 @@ export const TRANSACTION_LABELS: Record<string, string> = {
   transfer_in: 'Transfert entrant',
   transfer_out: 'Transfert sortant',
   staking_reward: 'Reward',
+  dividend: 'Dividende',
   airdrop: 'Airdrop',
   conversion_in: 'Conversion entrante',
   conversion_out: 'Conversion sortante',
@@ -34,6 +35,12 @@ export const EVENT_LABELS: Record<string, string> = {
 }
 
 export const MASK = '••••••'
+
+export const RETRY_LATER = 'Le serveur n’a pas répondu. Réessayez dans un instant.'
+
+export const pct = (value: number, digits = 1) => formatPercent(value, digits)
+
+export const signedPct = (value: number, digits = 2) => `${value >= 0 ? '+' : ''}${pct(value, digits)}`
 
 export function periodLabel(period: number) {
   if (period === 0) return 'Depuis le début'
@@ -60,3 +67,6 @@ export const moneyFormatter =
   (privacyMode: boolean, currency: string): Money =>
   (value) =>
     privacyMode ? MASK : formatCurrency(value, currency)
+
+export const decimal = (value: number, digits = 1) =>
+  value.toLocaleString('fr-FR', { minimumFractionDigits: digits, maximumFractionDigits: digits })

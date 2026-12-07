@@ -14,7 +14,7 @@ export default function AllocationGrid({ metrics, periodLabel, money }: { metric
     <div className="grid gap-4 lg:grid-cols-3">
       <Card elevation="raised">
         <CardHeader><CardTitle>Répartition par classe</CardTitle></CardHeader>
-        <CardContent><AllocationChart data={metrics.allocation} /></CardContent>
+        <CardContent><AllocationChart data={metrics.allocation} money={money} /></CardContent>
       </Card>
       <Card elevation="raised">
         <CardHeader><CardTitle>Crypto par catégorie</CardTitle></CardHeader>

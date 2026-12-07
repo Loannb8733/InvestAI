@@ -31,14 +31,14 @@ export function formatCurrency(
   }).format(num)
 }
 
-export function formatPercent(value: number | string | null | undefined): string {
+export function formatPercent(value: number | string | null | undefined, digits = 2): string {
   if (value == null) return "—"
   const num = typeof value === 'string' ? parseFloat(value) : value
   if (!Number.isFinite(num)) return "—"
   return new Intl.NumberFormat("fr-FR", {
     style: "percent",
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
   }).format(num / 100)
 }
 

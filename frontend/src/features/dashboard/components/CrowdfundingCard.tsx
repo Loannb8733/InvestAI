@@ -2,7 +2,8 @@ import { useNavigate } from 'react-router'
 import { Landmark } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import type { Money } from '../labels'
+import { counted } from '@/lib/utils'
+import { pct, type Money } from '../labels'
 import type { CrowdfundingSummary } from '../types'
 
 export default function CrowdfundingCard({ summary, money }: { summary: CrowdfundingSummary; money: Money }) {
@@ -14,7 +15,7 @@ export default function CrowdfundingCard({ summary, money }: { summary: Crowdfun
           <Landmark className="h-4 w-4 text-accent" />
           Crowdfunding
           <Badge variant="outline" className="ml-auto text-[10px]">
-            {summary.active_count} actif{summary.active_count > 1 ? 's' : ''}
+            {counted(summary.active_count, 'actif', 'actifs')}
           </Badge>
         </CardTitle>
       </CardHeader>
@@ -30,7 +31,7 @@ export default function CrowdfundingCard({ summary, money }: { summary: Crowdfun
           </div>
           <div>
             <p className="text-xs text-muted-foreground">Taux moyen</p>
-            <p className="text-lg font-bold">{summary.weighted_average_rate?.toFixed(1) ?? '0.0'}%</p>
+            <p className="text-lg font-bold">{pct(summary.weighted_average_rate ?? 0)}</p>
           </div>
         </div>
         {summary.next_maturity && (
@@ -38,6 +39,22 @@ export default function CrowdfundingCard({ summary, money }: { summary: Crowdfun
             Prochaine échéance : {new Date(summary.next_maturity).toLocaleDateString('fr-FR')}
           </p>
         )}
+      </CardContent>
+    </Card>
+  )
+}
+
+export function CrowdfundingUnavailable() {
+  return (
+    <Card elevation="raised">
+      <CardHeader className="pb-2">
+        <CardTitle className="text-sm font-medium flex items-center gap-2">
+          <Landmark className="h-4 w-4 text-accent" />
+          Crowdfunding
+        </CardTitle>
+      </CardHeader>
+      <CardContent>
+        <p role="status" className="text-sm text-muted-foreground">Crowdfunding indisponible pour le moment.</p>
       </CardContent>
     </Card>
   )

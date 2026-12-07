@@ -4,8 +4,8 @@ import { AssetIconCompact } from '@/components/ui/asset-icon'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { MIN_DISPLAY_VALUE } from '@/lib/constants'
-import { formatPercent } from '@/lib/utils'
-import { chartPeriodLabel, type Money } from '../labels'
+import { formatPercent, formatQuantity } from '@/lib/utils'
+import { chartPeriodLabel, pct, type Money } from '../labels'
 import type { AssetAllocation, BenchmarkSeries, HistoricalPoint } from '../types'
 import DashboardBenchmarkChart from './DashboardBenchmarkChart'
 import PerformanceChart from './PerformanceChart'
@@ -20,9 +20,10 @@ interface EvolutionPanelProps {
   showBenchmarks: boolean
   onToggleBenchmarks: () => void
   money: Money
+  privacyMode: boolean
 }
 
-function AssetRows({ assets, money }: { assets: AssetAllocation[]; money: Money }) {
+function AssetRows({ assets, money, privacyMode }: { assets: AssetAllocation[]; money: Money; privacyMode: boolean }) {
   return (
     <div className="space-y-3">
       {assets.filter((a) => a.value >= MIN_DISPLAY_VALUE).slice(0, 6).map((asset, i) => (
@@ -33,11 +34,11 @@ function AssetRows({ assets, money }: { assets: AssetAllocation[]; money: Money 
               <div className="flex items-center gap-1.5">
                 <p className="font-medium text-sm">{asset.symbol}</p>
               </div>
-              <p className="text-xs text-muted-foreground">{money(asset.value)}{asset.staked_quantity != null && asset.staked_quantity > 0 && <span className="ml-1 text-accent">(dont {asset.staked_quantity.toFixed(2)} en Staking)</span>}</p>
+              <p className="text-xs text-muted-foreground">{money(asset.value)}{!privacyMode && asset.staked_quantity != null && asset.staked_quantity > 0 && <span className="ml-1 text-accent">{`(dont ${formatQuantity(asset.staked_quantity)} en staking)`}</span>}</p>
             </div>
           </div>
           <div className="text-right">
-            <p className="font-medium text-sm">{asset.percentage.toFixed(1)}%</p>
+            <p className="font-medium text-sm">{pct(asset.percentage)}</p>
             <p className={`text-xs ${asset.gain_loss_percent >= 0 ? 'text-gain' : 'text-loss'}`}>{asset.gain_loss_percent >= 0 ? '▲ +' : '▼ -'}{formatPercent(Math.abs(asset.gain_loss_percent))}</p>
           </div>
         </div>
@@ -57,6 +58,7 @@ export default function EvolutionPanel({
   showBenchmarks,
   onToggleBenchmarks,
   money,
+  privacyMode,
 }: EvolutionPanelProps) {
   const navigate = useNavigate()
   return (
@@ -78,10 +80,10 @@ export default function EvolutionPanel({
         <Card elevation="raised">
           <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle>Répartition par actif <span className="text-xs font-normal text-muted-foreground">({periodLabel})</span></CardTitle>
-            <Button variant="ghost" size="sm" onClick={() => navigate('/analytics')}>Voir plus<ChevronRight className="h-4 w-4 ml-1" /></Button>
+            <Button variant="ghost" size="sm" onClick={() => navigate('/intelligence?tab=analytics')}>Voir plus<ChevronRight className="h-4 w-4 ml-1" /></Button>
           </CardHeader>
           <CardContent>
-            {assets.length > 0 ? <AssetRows assets={assets} money={money} /> : (<p className="text-muted-foreground text-center py-8">Aucun actif</p>)}
+            {assets.length > 0 ? <AssetRows assets={assets} money={money} privacyMode={privacyMode} /> : (<p className="text-muted-foreground text-center py-8">Aucun actif</p>)}
           </CardContent>
         </Card>
       </div>

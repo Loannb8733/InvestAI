@@ -1,12 +1,13 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { formatCurrency } from '@/lib/utils'
+import { counted, formatCurrency, formatQuantity } from '@/lib/utils'
+import { MASK, pct } from '../labels'
 import { Lock, TrendingUp } from 'lucide-react'
 import type { EarnSummary } from '../types'
 import { AssetIconCompact } from '@/components/ui/asset-icon'
 
 export default function DashboardEarnCard({ earnSummary, privacyMode }: { earnSummary: EarnSummary; privacyMode?: boolean }) {
-  const pc = (val: number) => privacyMode ? '••••••' : formatCurrency(val)
+  const pc = (val: number) => privacyMode ? MASK : formatCurrency(val)
 
   return (
     <Card elevation="raised" className="border-accent/20">
@@ -16,16 +17,15 @@ export default function DashboardEarnCard({ earnSummary, privacyMode }: { earnSu
           Earn / Staking
           {earnSummary.apr != null && earnSummary.apr > 0 && (
             <Badge className="bg-gain/10 text-gain border-gain/30 text-[10px]">
-              Yield {earnSummary.apr.toFixed(1)}%
+              Rendement {pct(earnSummary.apr)}
             </Badge>
           )}
           <Badge className="ml-auto bg-accent/10 text-accent border-accent/30 text-[10px]">
-            {earnSummary.assets.length} actif{earnSummary.assets.length > 1 ? 's' : ''}
+            {counted(earnSummary.assets.length, 'actif', 'actifs')}
           </Badge>
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-3">
-        {/* Total staked + rewards */}
         <div className="grid grid-cols-2 gap-4">
           <div>
             <p className="text-xs text-muted-foreground">Valeur en Staking</p>
@@ -34,7 +34,7 @@ export default function DashboardEarnCard({ earnSummary, privacyMode }: { earnSu
           <div>
             <p className="text-xs text-muted-foreground flex items-center gap-1">
               <TrendingUp className="h-3 w-3" />
-              Rewards cumules
+              Récompenses cumulées
             </p>
             <p className={`text-lg font-bold ${earnSummary.total_rewards > 0 ? 'text-gain' : 'text-muted-foreground'}`}>
               {earnSummary.total_rewards > 0 ? '+' : ''}{pc(earnSummary.total_rewards)}
@@ -42,7 +42,6 @@ export default function DashboardEarnCard({ earnSummary, privacyMode }: { earnSu
           </div>
         </div>
 
-        {/* Asset breakdown */}
         <div className="border-t border-border pt-3 space-y-2">
           {earnSummary.assets.map((asset) => (
             <div key={asset.symbol} className="flex items-center justify-between">
@@ -50,13 +49,13 @@ export default function DashboardEarnCard({ earnSummary, privacyMode }: { earnSu
                 <AssetIconCompact symbol={asset.symbol} name={asset.symbol} assetType="crypto" size={24} />
                 <span className="text-sm font-medium">{asset.symbol}</span>
                 <Badge className="bg-accent/10 text-accent border-accent/30 text-[10px] px-1.5 py-0">
-                  Staked
+                  En staking
                 </Badge>
               </div>
               <div className="text-right">
                 <p className="text-sm font-medium">{pc(asset.current_value)}</p>
                 <p className="text-[10px] text-muted-foreground">
-                  {privacyMode ? '••••' : asset.staked_quantity.toFixed(asset.staked_quantity < 1 ? 6 : 2)} {asset.symbol}
+                  {privacyMode ? MASK : `${formatQuantity(asset.staked_quantity)} ${asset.symbol}`}
                 </p>
               </div>
             </div>

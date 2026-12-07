@@ -1,19 +1,8 @@
 {
-  "toasts": [
-    {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    },
-    {
-      "variant": "destructive",
-      "title": "Erreur de chargement",
-      "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
-    }
-  ],
+  "toasts": [],
   "text": [
     "Impossible de charger le tableau de bord",
-    "La requête a échoué : Request failed with status code 500",
+    "Le serveur n’a pas répondu. Réessayez dans un instant.",
     "Réessayer"
   ]
 }

@@ -16,7 +16,7 @@
     "performers"
   ],
   "menu": [
-    "Personnaliser le dashboard",
+    "Personnaliser le tableau de bord",
     "Patrimoine & KPIs",
     "Résumé IA",
     "Munitions Disponibles",
@@ -30,7 +30,7 @@
     "Graphiques",
     "Exposition Devises",
     "Allocation & Transactions",
-    "Top / Worst performers",
+    "Meilleures et moins bonnes performances",
     "Réinitialiser"
   ],
   "hidden": [

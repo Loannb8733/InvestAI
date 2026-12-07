@@ -1,6 +1,7 @@
 import { memo } from 'react'
 import { getTrustColor, getTrustLabel, getTrustScore } from '@/lib/platforms'
 import { Shield, Loader2 } from 'lucide-react'
+import { decimal } from '../labels'
 import { usePlatformDistribution } from '../queries'
 
 export default memo(function SecurityBadge() {
@@ -30,7 +31,7 @@ export default memo(function SecurityBadge() {
       <div>
         <p className="text-xs text-muted-foreground">Score de résilience</p>
         <p className="text-sm font-semibold" style={{ color }}>
-          {avgScore.toFixed(1)}/10 — {label}
+          {decimal(avgScore)}/10 — {label}
         </p>
       </div>
     </div>

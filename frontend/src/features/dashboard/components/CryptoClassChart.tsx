@@ -1,7 +1,7 @@
 import { memo, useMemo } from 'react'
 import { ResponsivePie } from '@nivo/pie'
 import { motion, useReducedMotion } from 'motion/react'
-import { formatCurrency } from '@/lib/utils'
+import { formatCurrency, formatPercent } from '@/lib/utils'
 import {
   CRYPTO_ASSET_CLASSES,
   CRYPTO_CLASS_LABELS,
@@ -82,7 +82,7 @@ export default memo(function CryptoClassChart({ assets }: CryptoClassChartProps)
               <p className="text-sm font-medium">{datum.label}</p>
               <p className="mt-0.5 font-mono text-sm tabular-nums">{formatCurrency(datum.value)}</p>
               <p className="font-mono text-xs tabular-nums text-muted-foreground">
-                {(datum.data as { percentage: number }).percentage.toFixed(1)}%
+                {formatPercent((datum.data as { percentage: number }).percentage, 1)}
               </p>
             </div>
           )}
@@ -100,7 +100,7 @@ export default memo(function CryptoClassChart({ assets }: CryptoClassChartProps)
               <span className="truncate text-sm">{entry.label}</span>
             </span>
             <span className="font-mono text-sm tabular-nums text-muted-foreground">
-              {entry.percentage.toFixed(1)}%
+              {formatPercent(entry.percentage, 1)}
             </span>
           </div>
         ))}

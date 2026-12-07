@@ -1,7 +1,7 @@
 import { memo, useMemo } from 'react'
 import { ResponsivePie } from '@nivo/pie'
 import { motion, useReducedMotion } from 'motion/react'
-import { formatCurrency } from '@/lib/utils'
+import { formatCurrency, formatPercent } from '@/lib/utils'
 import { AlertTriangle } from 'lucide-react'
 import type { CurrencyExposure } from '../types'
 import { useNivoTheme } from '@/components/charts/nivo-theme'
@@ -85,7 +85,7 @@ export default memo(function CurrencyExposureChart({
               <p className="text-sm font-medium">{datum.label}</p>
               <p className="mt-0.5 font-mono text-sm tabular-nums">{formatCurrency(datum.value)}</p>
               <p className="font-mono text-xs tabular-nums text-muted-foreground">
-                {(datum.data as { percentage: number }).percentage.toFixed(1)}%
+                {formatPercent((datum.data as { percentage: number }).percentage, 1)}
               </p>
             </div>
           )}
@@ -103,7 +103,7 @@ export default memo(function CurrencyExposureChart({
               <span className="truncate text-sm">{entry.label}</span>
             </span>
             <span className="font-mono text-sm tabular-nums text-muted-foreground">
-              {entry.percentage.toFixed(1)}%
+              {formatPercent(entry.percentage, 1)}
             </span>
           </div>
         ))}
@@ -113,7 +113,7 @@ export default memo(function CurrencyExposureChart({
         <div className="mt-3 flex items-center gap-2 rounded-lg bg-warning/10 p-2 text-xs text-warning">
           <AlertTriangle className="h-4 w-4 shrink-0" />
           <span>
-            Exposition USD {usdExposure.toFixed(0)}% — risque de change significatif.
+            Exposition USD {formatPercent(usdExposure, 0)} — risque de change significatif.
             Diversifiez en EUR pour limiter l'impact des fluctuations dollar.
           </span>
         </div>

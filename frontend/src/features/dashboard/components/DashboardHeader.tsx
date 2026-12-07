@@ -11,6 +11,7 @@ import StalePriceBadge from './StalePriceBadge'
 interface DashboardHeaderProps {
   metrics: DashboardMetrics
   wsConnected: boolean
+  pricesFrozen: boolean
   period: number
   onPeriod: (period: number) => void
   layout: ReturnType<typeof useDashboardLayout>
@@ -23,6 +24,7 @@ interface DashboardHeaderProps {
 export default function DashboardHeader({
   metrics,
   wsConnected,
+  pricesFrozen,
   period,
   onPeriod,
   layout,
@@ -46,7 +48,7 @@ export default function DashboardHeader({
               Live
             </Badge>
           )}
-          <StalePriceBadge wsConnected={wsConnected} forexStale={metrics.forex_stale} unpricedSymbols={metrics.unpriced_symbols} />
+          <StalePriceBadge wsConnected={!pricesFrozen} forexStale={metrics.forex_stale} unpricedSymbols={metrics.unpriced_symbols} />
         </div>
       </div>
       <div className="flex flex-wrap items-center gap-2">

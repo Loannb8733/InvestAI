@@ -95,7 +95,7 @@ describe('Poche crypto — affichage', () => {
     await open()
     const before = widgets()
     fireEvent.click(screen.getByRole('button', { name: /Personnaliser/ }))
-    const menu = visibleText(panel('Personnaliser le dashboard'))
+    const menu = visibleText(panel('Personnaliser le tableau de bord'))
     fireEvent.click(screen.getByRole('button', { name: 'Munitions Disponibles' }))
     fireEvent.click(screen.getByRole('button', { name: 'Résumé IA' }))
     const hidden = widgets()
@@ -108,7 +108,7 @@ describe('Poche crypto — affichage', () => {
   it('bascule le rendement total et le barème progressif', async () => {
     await open()
     const card = () => visibleText(panel('Répartition des Plus/Moins-values'))
-    fireEvent.click(screen.getByRole('button', { name: 'Total Return' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Rendement total' }))
     const total = card()
     fireEvent.click(screen.getByRole('button', { name: 'Barème progressif' }))
     await golden('pnl_modes', { total, progressive: card() })
