@@ -8,30 +8,7 @@ export const dashboardApi = {
   },
 }
 
-// Analytics API
 const ANALYTICS_TIMEOUT = 120000 // 2 minutes — historical data fetches are slow
-
-export const analyticsApi = {
-  getMonteCarlo: async (
-    horizon: number = 90,
-    portfolioId?: string,
-    annualWithdrawalRate?: number,
-    terPercentage?: number,
-    monthlyWithdrawal?: number,
-  ) => {
-    const response = await api.get('/analytics/monte-carlo', {
-      params: {
-        horizon,
-        ...(portfolioId ? { portfolio_id: portfolioId } : {}),
-        ...(annualWithdrawalRate ? { annual_withdrawal_rate: annualWithdrawalRate } : {}),
-        ...(terPercentage ? { ter_percentage: terPercentage } : {}),
-        ...(monthlyWithdrawal ? { monthly_withdrawal: monthlyWithdrawal } : {}),
-      },
-      timeout: ANALYTICS_TIMEOUT,
-    })
-    return response.data
-  },
-}
 
 // Insights API
 export const insightsApi = {
@@ -183,77 +160,6 @@ export const reportsApi = {
   },
 }
 
-// Simulations API
-export const simulationsApi = {
-
-  // FIRE probabiliste (Monte Carlo) — taux en DÉCIMAL (0.04 = 4 %).
-  // Les champs omis sont pré-remplis côté backend (portefeuille live,
-  // profil investisseur) et la source est échouée dans assumptions.defaults_from.
-  fireProbabilistic: async (data: {
-    current_value?: number
-    monthly_contribution?: number
-    annual_expenses: number
-    withdrawal_rate?: number
-    annual_return_mean?: number
-    annual_volatility?: number
-    inflation?: number
-    index_contributions?: boolean
-    years_horizon?: number
-    n_paths?: number
-  }) => {
-    const response = await api.post('/simulations/fire-probabilistic', data)
-    return response.data
-  },
-
-  projectPortfolio: async (data: {
-    years?: number
-    expected_return?: number
-    expense_ratio?: number
-    monthly_contribution?: number
-    inflation_adjustment?: boolean
-    inflation_rate?: number
-  }) => {
-    const response = await api.post('/simulations/projection', data)
-    return response.data
-  },
-
-  simulateDCA: async (data: {
-    total_amount: number
-    frequency?: string
-    duration_months?: number
-    expected_volatility?: number
-    expected_return?: number
-  }) => {
-    const response = await api.post('/simulations/dca', data)
-    return response.data
-  },
-
-  list: async (simulation_type?: string) => {
-    const params = simulation_type ? { simulation_type } : {}
-    const response = await api.get('/simulations', { params })
-    return response.data
-  },
-
-  save: async (data: {
-    name: string
-    description?: string
-    simulation_type: string
-    parameters: Record<string, unknown>
-  }) => {
-    const response = await api.post('/simulations', data)
-    return response.data
-  },
-
-  get: async (id: string) => {
-    const response = await api.get(`/simulations/${id}`)
-    return response.data
-  },
-
-  delete: async (id: string) => {
-    await api.delete(`/simulations/${id}`)
-  },
-}
-
 // Notifications API
 export const notificationsApi = {
   list: async (unreadOnly: boolean = false, limit: number = 50) => {
@@ -276,52 +182,6 @@ export const notificationsApi = {
     return response.data
   },
 
-}
-
-// Goals API
-export const goalsApi = {
-  list: async () => {
-    const response = await api.get('/goals')
-    return response.data
-  },
-
-  create: async (data: {
-    name: string
-    goal_type?: string
-    target_amount: number
-    currency?: string
-    target_date?: string
-    deadline_date?: string
-    priority?: string
-    strategy_type?: string
-    icon?: string
-    color?: string
-    notes?: string
-  }) => {
-    const response = await api.post('/goals', data)
-    return response.data
-  },
-
-  update: async (id: string, data: Record<string, unknown>) => {
-    const response = await api.patch(`/goals/${id}`, data)
-    return response.data
-  },
-
-  sync: async (id: string) => {
-    const response = await api.post(`/goals/${id}/sync`)
-    return response.data
-  },
-
-  projection: async (id: string, monthlyContribution: number = 0) => {
-    const response = await api.get(`/goals/${id}/projection`, {
-      params: { monthly_contribution: monthlyContribution },
-    })
-    return response.data
-  },
-
-  delete: async (id: string) => {
-    await api.delete(`/goals/${id}`)
-  },
 }
 
 export const crowdfundingApi = {
