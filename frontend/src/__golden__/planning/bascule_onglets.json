@@ -1,0 +1,15 @@
+{
+  "steps": {
+    "Objectifs": [
+      "Adresse : /goals"
+    ],
+    "Simulations": [
+      "Adresse : /goals?tab=simulations"
+    ]
+  },
+  "calls": [
+    "GET /dashboard",
+    "GET /simulations",
+    "GET /goals"
+  ]
+}

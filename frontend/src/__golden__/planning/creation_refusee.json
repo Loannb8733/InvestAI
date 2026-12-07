@@ -1,0 +1,35 @@
+{
+  "empty": {
+    "calls": [],
+    "toasts": []
+  },
+  "refused": {
+    "calls": [
+      {
+        "method": "POST",
+        "url": "/goals",
+        "body": {
+          "name": "Voyage",
+          "goal_type": "asset",
+          "target_amount": 3000,
+          "priority": "medium",
+          "strategy_type": "moderate",
+          "color": "#34d399"
+        }
+      }
+    ],
+    "toasts": [
+      {
+        "title": "Erreur de validation",
+        "description": "La date limite doit être dans le futur",
+        "variant": "destructive"
+      },
+      {
+        "variant": "destructive",
+        "title": "Erreur",
+        "description": "La date limite doit être dans le futur"
+      }
+    ],
+    "dialogOpen": true
+  }
+}

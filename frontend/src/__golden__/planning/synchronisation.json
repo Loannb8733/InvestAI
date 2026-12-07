@@ -1,0 +1,39 @@
+{
+  "synced": {
+    "calls": [
+      {
+        "method": "POST",
+        "url": "/goals/6b1f0c2e-1a4d-4c55-9a51-0f3d2b7e8a01/sync"
+      },
+      {
+        "method": "GET",
+        "url": "/goals"
+      }
+    ],
+    "toasts": [
+      {
+        "title": "Objectif synchronisé avec le portefeuille"
+      }
+    ]
+  },
+  "failed": {
+    "calls": [
+      {
+        "method": "POST",
+        "url": "/goals/6b1f0c2e-1a4d-4c55-9a51-0f3d2b7e8a01/sync"
+      }
+    ],
+    "toasts": [
+      {
+        "title": "Erreur serveur",
+        "description": "boom",
+        "variant": "destructive"
+      },
+      {
+        "variant": "destructive",
+        "title": "Erreur",
+        "description": "Impossible de synchroniser l'objectif"
+      }
+    ]
+  }
+}

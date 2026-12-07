@@ -1,0 +1,80 @@
+{
+  "Projection": {
+    "calls": [
+      {
+        "method": "POST",
+        "url": "/simulations/projection",
+        "body": {
+          "years": 10,
+          "expected_return": 7,
+          "expense_ratio": 0.25,
+          "monthly_contribution": 500,
+          "inflation_rate": 2
+        }
+      }
+    ],
+    "toasts": [
+      {
+        "title": "Erreur serveur",
+        "description": "boom",
+        "variant": "destructive"
+      },
+      {
+        "variant": "destructive",
+        "title": "Erreur",
+        "description": "Impossible de calculer la projection."
+      }
+    ]
+  },
+  "Monte Carlo": {
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/analytics/monte-carlo",
+        "params": {
+          "horizon": 365,
+          "ter_percentage": 0.25
+        }
+      }
+    ],
+    "toasts": [
+      {
+        "title": "Erreur serveur",
+        "description": "boom",
+        "variant": "destructive"
+      },
+      {
+        "variant": "destructive",
+        "title": "Erreur",
+        "description": "Impossible de calculer le Monte Carlo."
+      }
+    ]
+  },
+  "DCA": {
+    "calls": [
+      {
+        "method": "POST",
+        "url": "/simulations/dca",
+        "body": {
+          "total_amount": 10000,
+          "frequency": "monthly",
+          "duration_months": 12,
+          "expected_volatility": 20,
+          "expected_return": 7
+        }
+      }
+    ],
+    "toasts": [
+      {
+        "title": "Erreur serveur",
+        "description": "boom",
+        "variant": "destructive"
+      },
+      {
+        "variant": "destructive",
+        "title": "Erreur",
+        "description": "Impossible de simuler le DCA."
+      }
+    ]
+  }
+}

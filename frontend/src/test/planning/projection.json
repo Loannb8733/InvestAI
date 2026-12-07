@@ -1,0 +1,31 @@
+{
+  "projections": [
+    {
+      "year": 1,
+      "nominal_value": 75120.4,
+      "real_value": 73647.5,
+      "contributions": 6000,
+      "returns": 5220.4
+    },
+    {
+      "year": 5,
+      "nominal_value": 125430.8,
+      "real_value": 113608.2,
+      "contributions": 30000,
+      "returns": 31530.8
+    },
+    {
+      "year": 10,
+      "nominal_value": 207815.6,
+      "real_value": 170482.9,
+      "contributions": 60000,
+      "returns": 83915.6
+    }
+  ],
+  "final_value": 207815.6,
+  "total_contributions": 60000,
+  "total_returns": 83915.6,
+  "real_final_value": 170482.9,
+  "current_value": 63900,
+  "currency": "EUR"
+}

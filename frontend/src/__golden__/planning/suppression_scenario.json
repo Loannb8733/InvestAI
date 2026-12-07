@@ -1,0 +1,25 @@
+{
+  "confirm": [
+    "Supprimer ce scénario ?",
+    "«",
+    "DCA 10 k sur un an",
+    "» sera définitivement supprimé. Cette action est irréversible.",
+    "Annuler",
+    "Supprimer"
+  ],
+  "calls": [
+    {
+      "method": "DELETE",
+      "url": "/simulations/5c0e9f4a-2b7d-4e1a-8f63-1d2c3b4a5e04"
+    },
+    {
+      "method": "GET",
+      "url": "/simulations"
+    }
+  ],
+  "toasts": [
+    {
+      "title": "Scénario supprimé"
+    }
+  ]
+}
