@@ -10,23 +10,19 @@
         "url": "/goals",
         "body": {
           "name": "Voyage",
-          "goal_type": "asset",
+          "goal_type": "ASSET",
           "target_amount": 3000,
-          "priority": "medium",
-          "strategy_type": "moderate",
+          "currency": "EUR",
+          "priority": "MEDIUM",
+          "strategy_type": "MODERATE",
           "color": "#34d399"
         }
       }
     ],
     "toasts": [
       {
-        "title": "Erreur de validation",
-        "description": "La date limite doit être dans le futur",
-        "variant": "destructive"
-      },
-      {
         "variant": "destructive",
-        "title": "Erreur",
+        "title": "Objectif non créé",
         "description": "La date limite doit être dans le futur"
       }
     ],

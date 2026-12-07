@@ -1,4 +1,6 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { formatSignedPercent } from '@/features/portfolio/format'
+import { formatPercent } from '@/lib/utils'
 import type { DCAResult } from '../types'
 
 interface Props {
@@ -33,7 +35,7 @@ export default function DcaResults({ result, formatCurrency }: Props) {
 
         <div className="grid grid-cols-2 gap-4">
           <div className="text-center p-4 rounded-lg bg-accent/10">
-            <p className="text-sm text-muted-foreground">Médiane Lump Sum</p>
+            <p className="text-sm text-muted-foreground">Investissement en une fois (médiane)</p>
             <p className="text-xl font-bold">{formatCurrency(result.lumpsum_p50)}</p>
             <p className="text-xs text-muted-foreground">
               p10-p90 : {formatCurrency(result.lumpsum_p10)} – {formatCurrency(result.lumpsum_p90)}
@@ -42,19 +44,18 @@ export default function DcaResults({ result, formatCurrency }: Props) {
           <div className="text-center p-4 rounded-lg bg-warning/10">
             <p className="text-sm text-muted-foreground">Rendement DCA (médiane)</p>
             <p className={`text-xl font-bold ${result.return_percent >= 0 ? 'text-gain' : 'text-loss'}`}>
-              {result.return_percent >= 0 ? '+' : ''}
-              {result.return_percent.toFixed(2)}%
+              {formatSignedPercent(result.return_percent, 2)}
             </p>
           </div>
         </div>
 
         <div className="p-4 rounded-lg bg-muted space-y-2">
-          <p className="text-sm font-medium">Médiane DCA vs Médiane Lump Sum</p>
+          <p className="text-sm font-medium">Progressif (DCA) ou en une fois : lequel fait mieux ?</p>
           <div className="flex justify-between text-sm">
             <span className="text-muted-foreground">
-              Dans {result.prob_dca_beats_ls.toFixed(0)} % des scénarios simulés
+              {`Dans ${formatPercent(result.prob_dca_beats_ls, 0)} des scénarios simulés`}
             </span>
-            <span className="font-medium">le DCA fait mieux que le Lump Sum</span>
+            <span className="font-medium">le DCA fait mieux que l’investissement en une fois</span>
           </div>
           <div className="h-2 bg-background rounded-full overflow-hidden">
             <div

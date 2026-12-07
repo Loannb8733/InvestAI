@@ -15,14 +15,9 @@
     ],
     "toasts": [
       {
-        "title": "Erreur serveur",
-        "description": "boom",
-        "variant": "destructive"
-      },
-      {
         "variant": "destructive",
-        "title": "Erreur",
-        "description": "Impossible de calculer la projection."
+        "title": "Projection non calculée",
+        "description": "Le serveur n’a pas répondu. Réessaie dans un instant."
       }
     ]
   },
@@ -39,14 +34,9 @@
     ],
     "toasts": [
       {
-        "title": "Erreur serveur",
-        "description": "boom",
-        "variant": "destructive"
-      },
-      {
         "variant": "destructive",
-        "title": "Erreur",
-        "description": "Impossible de calculer le Monte Carlo."
+        "title": "Monte Carlo non calculé",
+        "description": "Le serveur n’a pas répondu. Réessaie dans un instant."
       }
     ]
   },
@@ -66,14 +56,9 @@
     ],
     "toasts": [
       {
-        "title": "Erreur serveur",
-        "description": "boom",
-        "variant": "destructive"
-      },
-      {
         "variant": "destructive",
-        "title": "Erreur",
-        "description": "Impossible de simuler le DCA."
+        "title": "DCA non simulé",
+        "description": "Le serveur n’a pas répondu. Réessaie dans un instant."
       }
     ]
   }

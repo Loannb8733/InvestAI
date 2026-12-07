@@ -3,7 +3,7 @@ import { BarChart3, Calculator, Flame, LineChart } from 'lucide-react'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useAuthStore } from '@/stores/authStore'
 import { formatCurrency as formatCurrencyBase } from '@/lib/utils'
-import { INFLATION_BY_CURRENCY } from '@/features/planning/inflation'
+import { DEFAULT_INFLATION, INFLATION_BY_CURRENCY } from '@/features/planning/inflation'
 import { usePortfolioValue } from '@/features/planning/queries'
 import { useScenarioLibrary } from '@/features/planning/scenarioLibrary'
 import { useSimulationRuns } from '@/features/planning/simulationRuns'
@@ -22,7 +22,7 @@ export default function SimulationsPage() {
   const livePortfolioValue = usePortfolioValue()
   const userCurrency = user?.preferredCurrency || 'EUR'
   const formatCurrency = (value: number) => formatCurrencyBase(value, userCurrency)
-  const suggestedInflation = INFLATION_BY_CURRENCY[userCurrency]?.rate ?? 2.0
+  const suggestedInflation = INFLATION_BY_CURRENCY[userCurrency]?.rate ?? DEFAULT_INFLATION
 
   const { fire, projection, monteCarlo, dca, snapshot } = useSimulationRuns(livePortfolioValue, suggestedInflation)
   const { list, comparison, saveDialog, deleteDialog } = useScenarioLibrary(snapshot)
@@ -74,7 +74,12 @@ export default function SimulationsPage() {
           userCurrency={userCurrency}
           onSave={() => saveDialog.open('projection')}
         />
-        <MonteCarloTab {...monteCarlo} formatCurrency={formatCurrency} onSave={() => saveDialog.open('montecarlo')} />
+        <MonteCarloTab
+          {...monteCarlo}
+          formatCurrency={formatCurrency}
+          userCurrency={userCurrency}
+          onSave={() => saveDialog.open('montecarlo')}
+        />
         <DcaTab {...dca} formatCurrency={formatCurrency} onSave={() => saveDialog.open('dca')} />
       </Tabs>
 

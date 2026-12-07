@@ -23,7 +23,7 @@
   },
   "dialog": [
     "Nouvel objectif",
-    "Définissez un objectif financier avec stratégie et échéance",
+    "Définis un objectif financier, sa stratégie et son échéance.",
     "Type d'objectif",
     "Investissement (actifs risqués)",
     "Nom",
@@ -32,7 +32,7 @@
     "Priorité",
     "Moyenne",
     "Stratégie",
-    "Modéré",
+    "Modérée",
     "Couleur",
     "Créer",
     "Fermer"

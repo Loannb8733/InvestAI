@@ -3,20 +3,25 @@ import { queryKeys } from '@/lib/queryKeys'
 import { apiClient } from '@/shared/api/client'
 import type { Goal, GoalProjection, SavedScenario } from './types'
 
+const QUIET = { meta: { suppressGlobalError: true } }
+
 export function useGoals() {
   return useQuery<Goal[]>({
+    ...QUIET,
     queryKey: queryKeys.goals.list,
-    queryFn: () => apiClient.get('/goals'),
+    queryFn: () => apiClient.get('/goals', { silent: true }),
   })
 }
 
 export function useGoalProjection(goalId: string, monthlyContribution: number) {
   return useQuery<GoalProjection>({
+    ...QUIET,
     queryKey: queryKeys.goals.projection(goalId, monthlyContribution),
     queryFn: () =>
       apiClient.get('/goals/{goal_id}/projection', {
         path: { goal_id: goalId },
         query: { monthly_contribution: monthlyContribution },
+        silent: true,
       }),
     staleTime: 60_000,
     placeholderData: (prev) => prev,
@@ -33,7 +38,8 @@ export function usePortfolioValue() {
 
 export function useSavedScenarios() {
   return useQuery<SavedScenario[]>({
+    meta: { suppressGlobalError: true },
     queryKey: queryKeys.simulations.list,
-    queryFn: () => apiClient.get('/simulations') as Promise<SavedScenario[]>,
+    queryFn: () => apiClient.get('/simulations', { silent: true }) as Promise<SavedScenario[]>,
   })
 }

@@ -6,24 +6,13 @@
         "url": "/goals"
       }
     ],
-    "toasts": [
-      {
-        "title": "Erreur serveur",
-        "description": "boom",
-        "variant": "destructive"
-      },
-      {
-        "variant": "destructive",
-        "title": "Erreur de chargement",
-        "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
-      }
-    ],
+    "toasts": [],
     "text": [
       "Objectifs et simulations",
       "Objectifs",
       "Simulations",
-      "Impossible de charger les objectifs",
-      "La requête a échoué : Request failed with status code 500",
+      "Impossible de charger tes objectifs",
+      "Le serveur n’a pas répondu. Réessaie dans un instant.",
       "Réessayer",
       "Adresse : /goals"
     ],
@@ -46,23 +35,19 @@
       "Nouvel objectif",
       "Apport résidence principale",
       "Haute",
-      "Modéré",
+      "Stratégie modérée",
       "24 300,00 €",
       "60 000,00 €",
-      "40.5",
-      "%",
-      "987",
-      "j restants",
-      "1 081,82 €",
-      "/mois nécessaire",
+      "40,5 %",
+      "987 jours restants",
+      "1 081,82 €/mois nécessaires sans rendement",
       "Fonds d'urgence 6 mois",
       "Épargne",
       "Résilient",
-      "Conservateur",
+      "Stratégie prudente",
       "9 000,00 €",
       "15 000,00 €",
-      "60",
-      "%",
+      "60,0 %",
       "Objectifs atteints",
       "Premiers 10 000 €",
       "10 000,00 €",

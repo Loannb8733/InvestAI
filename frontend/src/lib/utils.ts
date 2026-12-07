@@ -31,6 +31,11 @@ export function formatCurrency(
   }).format(num)
 }
 
+export function currencySymbol(currency = "EUR"): string {
+  const parts = new Intl.NumberFormat("fr-FR", { style: "currency", currency }).formatToParts(0)
+  return parts.find((part) => part.type === "currency")?.value ?? currency
+}
+
 export function formatPercent(value: number | string | null | undefined, digits = 2): string {
   if (value == null) return "—"
   const num = typeof value === 'string' ? parseFloat(value) : value

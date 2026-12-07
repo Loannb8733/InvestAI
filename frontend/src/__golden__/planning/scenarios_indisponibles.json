@@ -12,18 +12,7 @@
       "url": "/simulations"
     }
   ],
-  "toasts": [
-    {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    },
-    {
-      "variant": "destructive",
-      "title": "Erreur de chargement",
-      "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
-    }
-  ],
+  "toasts": [],
   "text": [
     "Objectifs et simulations",
     "Objectifs",
@@ -37,21 +26,20 @@
     "Monte Carlo",
     "DCA",
     "Calculateur FIRE probabiliste",
-    "Financial Independence, Retire Early — au lieu d'un chiffre unique, une simulation Monte Carlo estime vos chances d'atteindre l'indépendance financière année par année.",
+    "FIRE (indépendance financière, retraite anticipée) : au lieu d’un chiffre unique, une simulation Monte Carlo estime tes chances d’atteindre l’indépendance financière année par année.",
     "Valeur actuelle du portefeuille",
     "Valeur live :",
     "63 900,00 €",
     "Épargne mensuelle",
-    "Vide = DCA mensuel de votre profil investisseur",
+    "Vide = DCA mensuel de ton profil investisseur",
     "Dépenses mensuelles prévues à la retraite",
     "Rendement annuel attendu (%)",
-    "Vide = selon votre profil de risque",
+    "Vide = selon ton profil de risque",
     "Volatilité annuelle (%)",
     "Écart-type des rendements annuels",
     "Inflation (%)",
     "EUR",
-    "Taux auto-suggéré pour",
-    "EUR",
+    "Taux suggéré pour EUR : 2,0 % (zone euro)",
     "Taux de retrait (%)",
     "Entre 2 % et 8 % (règle des 4 %)",
     "Horizon (années)",
@@ -61,9 +49,9 @@
     "Simuler (1 000 trajectoires)",
     "Sauvegarder ce scénario",
     "Scénarios enregistrés",
-    "Sauvegardez vos calculs pour les retrouver plus tard, puis sélectionnez 2 scénarios du même type pour les comparer côte à côte.",
+    "Sauvegarde tes calculs pour les retrouver plus tard, puis sélectionne 2 scénarios du même type pour les comparer côte à côte.",
     "Impossible de charger les scénarios",
-    "La requête a échoué : Request failed with status code 500",
+    "Tes scénarios n’ont pas pu être chargés. Réessaie dans un instant.",
     "Réessayer",
     "Adresse : /goals?tab=simulations"
   ],

@@ -48,11 +48,11 @@ export default function FireForm({
         <CardTitle className="flex items-center gap-2">
           <Flame className="h-5 w-5 text-warning" />
           Calculateur FIRE probabiliste
-          {profileDefaults.length > 0 && <Badge variant="accent">Pré-rempli depuis votre profil investisseur</Badge>}
+          {profileDefaults.length > 0 && <Badge variant="accent">Pré-rempli depuis ton profil investisseur</Badge>}
         </CardTitle>
         <CardDescription>
-          Financial Independence, Retire Early — au lieu d'un chiffre unique, une simulation
-          Monte Carlo estime vos chances d'atteindre l'indépendance financière année par année.
+          FIRE (indépendance financière, retraite anticipée) : au lieu d’un chiffre unique, une
+          simulation Monte Carlo estime tes chances d’atteindre l’indépendance financière année par année.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -90,7 +90,7 @@ export default function FireForm({
               value={params.monthly_contribution ?? ''}
               onChange={(e) => setParams({ ...params, monthly_contribution: nullableNumber(e.target.value) })}
             />
-            <p className="text-xs text-muted-foreground">Vide = DCA mensuel de votre profil investisseur</p>
+            <p className="text-xs text-muted-foreground">Vide = DCA mensuel de ton profil investisseur</p>
           </div>
         </div>
 
@@ -117,7 +117,7 @@ export default function FireForm({
               value={params.expected_annual_return ?? ''}
               onChange={(e) => setParams({ ...params, expected_annual_return: nullableNumber(e.target.value) })}
             />
-            <p className="text-xs text-muted-foreground">Vide = selon votre profil de risque</p>
+            <p className="text-xs text-muted-foreground">Vide = selon ton profil de risque</p>
           </div>
           <div className="space-y-2">
             <Label htmlFor="fire-volatility">Volatilité annuelle (%)</Label>

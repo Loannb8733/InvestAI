@@ -22,10 +22,10 @@ export default function DcaForm({ params, setParams, mutation, canSave, onSave }
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Calculator className="h-5 w-5 text-accent" />
-          Simulateur DCA
+          Investissement progressif (DCA)
         </CardTitle>
         <CardDescription>
-          Dollar Cost Averaging - Comparez investissement programmé vs lump sum
+          Compare un investissement étalé dans le temps à un investissement en une fois,
           sur 500 trajectoires de marché simulées (résultats en médiane et fourchette p10-p90).
         </CardDescription>
       </CardHeader>
@@ -100,8 +100,8 @@ export default function DcaForm({ params, setParams, mutation, canSave, onSave }
           <span>
             Cette simulation est hypothétique (rendement et volatilité supposés).
             Pour un test sur données historiques réelles :{' '}
-            <Link to="/intelligence" className="text-accent underline underline-offset-2">
-              Backtest DCA (Analyses IA &rsaquo; Signaux Alpha)
+            <Link to="/reports?tab=optimisations" className="text-accent underline underline-offset-2">
+              Backtest DCA (Rapports &rsaquo; Optimisations)
             </Link>
             .
           </span>

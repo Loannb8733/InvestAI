@@ -61,13 +61,13 @@ describe('Objectifs — lecture', () => {
     const container = await open(shown('Créer mon premier objectif'))
     const empty = snapshot(container)
     fireEvent.click(screen.getByRole('button', { name: /Créer mon premier objectif/ }))
-    await until(shown('Définissez un objectif financier avec stratégie et échéance'))
+    await until(shown('Définis un objectif financier, sa stratégie et son échéance.'))
     await golden('aucun_objectif', { empty, dialog: visibleText(screen.getByRole('dialog')) })
   })
 
   it('signale des objectifs indisponibles puis réessaie', async () => {
     routes['GET /goals'] = failure
-    const container = await open(shown('Impossible de charger les objectifs'))
+    const container = await open(shown('Impossible de charger tes objectifs'))
     await pause(200)
     const failed = snapshot(container)
     routes['GET /goals'] = goalsRoutes()['GET /goals']
@@ -84,18 +84,17 @@ describe('Objectifs — projection', () => {
     const container = await open()
     calls.length = 0
     fireEvent.click(goalButtons(GOALS[0].name)[0])
-    await until(() => shown(/Courbe/)() && calls.length >= 2 && shown(/Régime :/)())
+    await until(() => shown(/Courbe/)() && calls.length >= 1 && shown(/Contexte de marché/)())
     await golden('projection_objectif', snapshot(container))
   })
 
-  it('relance la projection quand le DCA bouge', async () => {
+  it('relance la projection quand l’effort mensuel change', async () => {
     const container = await open()
     fireEvent.click(goalButtons(GOALS[0].name)[0])
-    await until(() => shown(/Courbe/)() && shown(/Régime :/)())
+    await until(() => shown(/Courbe/)() && shown(/Contexte de marché/)())
     calls.length = 0
-    const slider = screen.getByRole('slider')
-    for (let i = 0; i < 3; i += 1) fireEvent.keyDown(slider, { key: 'ArrowLeft' })
-    await until(() => calls.length > 0 && shown(/Régime :/)())
+    fireEvent.change(screen.getByLabelText(/Ton effort mensuel/), { target: { value: '1500' } })
+    await until(() => calls.length > 0 && shown(/Projection avec 1/)())
     await golden('projection_dca', snapshot(container))
   })
 
@@ -113,7 +112,7 @@ describe('Objectifs — projection', () => {
     const container = await open()
     calls.length = 0
     fireEvent.click(goalButtons(GOALS[0].name)[0])
-    await until(() => calls.length > 0 && toasts.length > 0)
+    await until(() => calls.length > 0 && shown('Projection indisponible pour le moment.')())
     await pause(300)
     await golden('projection_indisponible', snapshot(container))
   })
@@ -124,7 +123,7 @@ describe('Objectifs — actions', () => {
     await open()
     fireEvent.click(screen.getByRole('button', { name: /Nouvel objectif/ }))
     const dialog = await screen.findByRole('dialog')
-    chooseOption(within(dialog).getAllByRole('combobox')[0], 'Épargne de Sécurité (cash/stables)')
+    chooseOption(within(dialog).getAllByRole('combobox')[0], 'Épargne de sécurité (liquidités, stablecoins)')
     fireEvent.change(within(dialog).getByLabelText('Nom'), { target: { value: 'Coussin voiture' } })
     fireEvent.change(within(dialog).getByLabelText('Montant cible (€)'), { target: { value: '4500' } })
     fireEvent.change(within(dialog).getByLabelText('Date limite'), { target: { value: '2027-09-30' } })

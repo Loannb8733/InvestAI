@@ -6,13 +6,18 @@ export type GoalCreate = Schema<'GoalCreate'>
 export type MonteCarloData = Schema<'MonteCarloResponse'>
 export type SimulationType = Schema<'SimulationType'>
 
+export type GoalKind = Lowercase<Schema<'GoalType'>>
+export type GoalPriority = Lowercase<Schema<'GoalPriority'>>
+export type GoalStrategy = Lowercase<Schema<'GoalStrategy'>>
+
 export interface GoalDraft {
   name: string
-  goal_type: string
+  goal_type: GoalKind
   target_amount: number
+  currency: string
   deadline_date?: string
-  priority: string
-  strategy_type: string
+  priority: GoalPriority
+  strategy_type: GoalStrategy
   color: string
 }
 

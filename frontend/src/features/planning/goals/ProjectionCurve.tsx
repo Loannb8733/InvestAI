@@ -6,12 +6,14 @@ import type { GoalProjection } from '../types'
 
 type ProjectionPoint = GoalProjection['curve'][number]
 
+const compact = new Intl.NumberFormat('fr-FR', { notation: 'compact', maximumFractionDigits: 1 })
+
 function resolveColor(input: string, colorFn: (name: string) => string): string {
   const m = input.match(/var\((--[\w-]+)\)/)
   return m ? colorFn(m[1]) : input
 }
 
-export function ProjectionCurve({ curve, color }: { curve: ProjectionPoint[]; color: string }) {
+export function ProjectionCurve({ curve, color, currency }: { curve: ProjectionPoint[]; color: string; currency: string }) {
   const uid = useId().replace(/:/g, '')
   const { theme, color: tokenColor } = useNivoTheme()
   const lineColor = resolveColor(color, tokenColor)
@@ -81,7 +83,7 @@ export function ProjectionCurve({ curve, color }: { curve: ProjectionPoint[]; co
         axisLeft={{
           tickSize: 0,
           tickPadding: 6,
-          format: (v) => ((v as number) >= 1000 ? `${((v as number) / 1000).toFixed(1)}k` : `${v}`),
+          format: (v) => compact.format(v as number),
         }}
         layers={['grid', 'markers', 'areas', ConfidenceBand, 'lines', 'slices', 'axes', 'points', 'mesh']}
         enableSlices="x"
@@ -91,8 +93,8 @@ export function ProjectionCurve({ curve, color }: { curve: ProjectionPoint[]; co
           if (!point) return null
           const rows: Array<{ label: string; value: number; color: string }> = [
             { label: 'Projection médiane', value: point.projected_p50, color: lineColor },
-            { label: 'P75 (optimiste)', value: point.projected_p75, color: lineColor },
-            { label: 'P25 (pessimiste)', value: point.projected_p25, color: lineColor },
+            { label: 'Scénario favorable', value: point.projected_p75, color: lineColor },
+            { label: 'Scénario défavorable', value: point.projected_p25, color: lineColor },
             { label: 'Cible', value: point.target_line, color: targetColor },
           ]
           return (
@@ -104,7 +106,7 @@ export function ProjectionCurve({ curve, color }: { curve: ProjectionPoint[]; co
                     <span className="h-2 w-2 rounded-[2px]" style={{ backgroundColor: r.color }} />
                     <span className="text-xs text-muted-foreground">{r.label}</span>
                   </span>
-                  <span className="font-mono text-sm tabular-nums">{formatCurrency(r.value)}</span>
+                  <span className="font-mono text-sm tabular-nums">{formatCurrency(r.value, currency)}</span>
                 </div>
               ))}
             </div>

@@ -1,9 +1,10 @@
 import { ResponsiveLine, type CommonCustomLayerProps, type LineSeries } from '@nivo/line'
 import { useNivoTheme } from '@/components/charts/nivo-theme'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { formatSignedPercent } from '@/features/portfolio/format'
 import type { MonteCarloData } from '../types'
 
-const formatPercentile = (value: number) => `${value >= 0 ? '+' : ''}${Math.round(value)}%`
+const formatPercentile = (value: number) => formatSignedPercent(Math.round(value), 0)
 
 export default function MonteCarloChart({ result }: { result: MonteCarloData }) {
   const { theme, color } = useNivoTheme()

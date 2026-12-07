@@ -4,6 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { currencySymbol } from '@/lib/utils'
 import type { MonteCarloParams, Runner } from '../types'
 import SaveScenarioButton from './SaveScenarioButton'
 
@@ -11,11 +12,12 @@ interface Props {
   params: MonteCarloParams
   setParams: (p: MonteCarloParams) => void
   mutation: Runner<MonteCarloParams>
+  userCurrency: string
   canSave: boolean
   onSave: () => void
 }
 
-export default function MonteCarloForm({ params, setParams, mutation, canSave, onSave }: Props) {
+export default function MonteCarloForm({ params, setParams, mutation, userCurrency, canSave, onSave }: Props) {
   return (
     <Card elevation="raised">
       <CardHeader>
@@ -24,7 +26,7 @@ export default function MonteCarloForm({ params, setParams, mutation, canSave, o
           Simulation Monte Carlo
         </CardTitle>
         <CardDescription>
-          5 000 simulations stochastiques basées sur la volatilité historique de votre portefeuille.
+          5 000 simulations aléatoires fondées sur la volatilité passée de ton portefeuille.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -53,7 +55,7 @@ export default function MonteCarloForm({ params, setParams, mutation, canSave, o
               value={params.annual_withdrawal_rate}
               onChange={(e) => setParams({ ...params, annual_withdrawal_rate: parseFloat(e.target.value) || 0 })}
             />
-            <p className="text-xs text-muted-foreground">0 = buy & hold</p>
+            <p className="text-xs text-muted-foreground">0 = aucun retrait, tu conserves tout</p>
           </div>
           <div className="space-y-2">
             <Label htmlFor="mc-ter">TER / Frais annuels (%)</Label>
@@ -69,7 +71,7 @@ export default function MonteCarloForm({ params, setParams, mutation, canSave, o
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="mc-monthly-withdrawal">Retrait mensuel (€/mois)</Label>
+          <Label htmlFor="mc-monthly-withdrawal">{`Retrait mensuel (${currencySymbol(userCurrency)}/mois)`}</Label>
           <Input
             id="mc-monthly-withdrawal"
             type="number"
@@ -87,8 +89,9 @@ export default function MonteCarloForm({ params, setParams, mutation, canSave, o
         <div className="flex items-start gap-2 p-3 rounded-lg bg-accent/5 text-sm text-muted-foreground">
           <Info className="h-4 w-4 mt-0.5 shrink-0 text-accent" />
           <span>
-            Les rendements sont corrélés (Cholesky) avec shrinkage de volatilité pour les horizons longs.
-            Les retraits et frais sont appliqués proportionnellement chaque jour.
+            Les rendements de tes actifs varient ensemble, selon leurs corrélations passées, et la
+            volatilité est atténuée pour les horizons longs. Les retraits et les frais sont appliqués
+            chaque jour, au prorata.
           </span>
         </div>
 
