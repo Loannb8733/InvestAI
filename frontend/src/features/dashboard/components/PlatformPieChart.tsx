@@ -1,7 +1,7 @@
 import { memo, useMemo, useState } from 'react'
 import { ResponsivePie } from '@nivo/pie'
 import { motion, useReducedMotion } from 'motion/react'
-import { formatCurrency } from '@/lib/utils'
+import { formatCurrency, formatPercent } from '@/lib/utils'
 import { getTrustColor, getTrustLabel, getTrustScore } from '@/lib/platforms'
 import { Loader2, Shield } from 'lucide-react'
 import { useNivoTheme } from '@/components/charts/nivo-theme'
@@ -17,7 +17,7 @@ export default memo(function PlatformPieChart({ onPlatformClick }: PlatformPieCh
   const { theme, color } = useNivoTheme()
   const [activeName, setActiveName] = useState<string | null>(null)
 
-  const { data, isLoading } = usePlatformDistribution()
+  const { data, isLoading, isError } = usePlatformDistribution()
 
   const chartData = useMemo(
     () =>
@@ -40,6 +40,14 @@ export default memo(function PlatformPieChart({ onPlatformClick }: PlatformPieCh
       <div className="flex h-[300px] items-center justify-center">
         <Loader2 className="h-6 w-6 animate-spin text-primary" />
       </div>
+    )
+  }
+
+  if (isError) {
+    return (
+      <p role="status" className="flex h-[300px] items-center justify-center text-sm text-muted-foreground">
+        Répartition par plateforme indisponible pour le moment.
+      </p>
     )
   }
 
@@ -101,7 +109,7 @@ export default memo(function PlatformPieChart({ onPlatformClick }: PlatformPieCh
                 <p className="text-sm font-medium">{datum.label}</p>
                 <p className="mt-0.5 font-mono text-sm tabular-nums">{formatCurrency(datum.value)}</p>
                 <p className="font-mono text-xs tabular-nums text-muted-foreground">
-                  {(datum.data as { percentage: number }).percentage.toFixed(1)}%
+                  {formatPercent((datum.data as { percentage: number }).percentage, 1)}
                 </p>
                 <div className="mt-1 flex items-center gap-1">
                   <Shield className="h-3 w-3" style={{ color: getTrustColor(score) }} />
@@ -134,7 +142,7 @@ export default memo(function PlatformPieChart({ onPlatformClick }: PlatformPieCh
               <span className="truncate text-sm">{entry.label}</span>
             </span>
             <span className="font-mono text-sm tabular-nums text-muted-foreground">
-              {entry.percentage.toFixed(1)}%
+              {formatPercent(entry.percentage, 1)}
             </span>
           </button>
         ))}

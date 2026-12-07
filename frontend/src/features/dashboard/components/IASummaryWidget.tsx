@@ -15,6 +15,7 @@ import {
   Loader2,
   ChevronRight,
 } from 'lucide-react'
+import { signedPct } from '../labels'
 import { useSmartSummary } from '../queries'
 import { Button } from '@/components/ui/button'
 import EmptyState from '@/components/ui/empty-state'
@@ -105,10 +106,10 @@ export default function IASummaryWidget() {
           <div className="col-span-3 sm:col-span-2 grid grid-cols-3 gap-2">
             <FlashCard
               icon={Target}
-              label="Breakeven"
+              label="Seuil de rentabilité"
               value={
                 data.breakeven_pct != null
-                  ? `${data.breakeven_pct >= 0 ? '+' : ''}${data.breakeven_pct.toFixed(1)}%`
+                  ? signedPct(data.breakeven_pct, 1)
                   : '—'
               }
               subtext="vs coût de revient"

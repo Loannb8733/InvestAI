@@ -12,7 +12,7 @@ const riskMetrics = {
 describe('DashboardRiskCards', () => {
   it('affiche le Sharpe quand la période le permet', () => {
     render(<DashboardRiskCards riskMetrics={riskMetrics} />)
-    expect(screen.getByText('1.50')).toBeInTheDocument()
+    expect(screen.getByText('1,50')).toBeInTheDocument()
     expect(screen.getByText('Bon')).toBeInTheDocument()
   })
 

@@ -5,7 +5,7 @@ import type { WidgetId } from '../layout'
 import type { BenchmarkSeries, CrowdfundingSummary, DashboardMetrics } from '../types'
 import AllocationDriftCard from './AllocationDriftCard'
 import AllocationGrid from './AllocationGrid'
-import CrowdfundingCard from './CrowdfundingCard'
+import CrowdfundingCard, { CrowdfundingUnavailable } from './CrowdfundingCard'
 import CurrencyExposureChart from './CurrencyExposureChart'
 import { DraggableWidget } from './CustomizePanel'
 import DashboardEarnCard from './DashboardEarnCard'
@@ -25,6 +25,7 @@ export interface DashboardWidgetsProps {
   widgets: readonly WidgetId[]
   onMove: (from: number, to: number) => void
   crowdfunding: CrowdfundingSummary | undefined
+  crowdfundingFailed: boolean
   benchmarks: BenchmarkSeries[] | undefined
   showBenchmarks: boolean
   onToggleBenchmarks: () => void
@@ -71,6 +72,7 @@ function renderWidget(id: WidgetId, props: DashboardWidgetsProps): ReactNode {
     case 'earn':
       return metrics.earn_summary ? <DashboardEarnCard earnSummary={metrics.earn_summary} privacyMode={privacyMode} /> : null
     case 'crowdfunding':
+      if (props.crowdfundingFailed) return <CrowdfundingUnavailable />
       if (!crowdfunding || (crowdfunding.active_count === 0 && crowdfunding.completed_count === 0)) return null
       return <CrowdfundingCard summary={crowdfunding} money={money} />
     case 'pnl':
@@ -96,6 +98,7 @@ function renderWidget(id: WidgetId, props: DashboardWidgetsProps): ReactNode {
           showBenchmarks={props.showBenchmarks}
           onToggleBenchmarks={props.onToggleBenchmarks}
           money={money}
+          privacyMode={privacyMode}
         />
       )
     case 'currency-exposure':

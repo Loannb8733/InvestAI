@@ -6,12 +6,13 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Button } from '@/components/ui/button'
 import { formatCurrency } from '@/lib/utils'
 import { cn } from '@/lib/utils'
+import { decimal } from '../labels'
 
 const DRIFT_WARN = 5
 const DRIFT_ALERT = 10
 
 export default function AllocationDriftCard() {
-  const { data, isLoading } = useAllocationDrift()
+  const { data, isLoading, isError } = useAllocationDrift()
 
   if (isLoading) {
     return (
@@ -28,6 +29,22 @@ export default function AllocationDriftCard() {
     )
   }
 
+  if (isError) {
+    return (
+      <Card elevation="raised">
+        <CardHeader className="pb-2">
+          <CardTitle className="text-sm font-medium flex items-center gap-2">
+            <Target className="h-4 w-4" aria-hidden />
+            Allocation cible
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p role="status" className="text-sm text-muted-foreground">Allocation cible indisponible pour le moment.</p>
+        </CardContent>
+      </Card>
+    )
+  }
+
   if (!data?.targets) {
     return (
       <Card elevation="raised">
@@ -39,8 +56,8 @@ export default function AllocationDriftCard() {
         </CardHeader>
         <CardContent className="flex flex-col items-start gap-3">
           <p className="text-sm text-muted-foreground">
-            Définis une allocation cible par classe (L1, DeFi, Stablecoins…) pour
-            suivre tes écarts et savoir quoi rééquilibrer.
+            Définissez une allocation cible par classe (L1, DeFi, Stablecoins…) pour
+            suivre vos écarts et savoir quoi rééquilibrer.
           </p>
           <Button asChild size="sm" variant="outline">
             <Link to="/reports?tab=strategy">
@@ -72,9 +89,9 @@ export default function AllocationDriftCard() {
               severity === 'warn' && 'bg-warning/10 text-warning',
               severity === 'ok' && 'bg-gain/10 text-gain'
             )}
-            aria-label={`Écart maximal ${maxDrift.toFixed(1)} points`}
+            aria-label={`Écart maximal ${decimal(maxDrift)} points`}
           >
-            max {maxDrift.toFixed(1)} pts
+            max {decimal(maxDrift)} pts
           </span>
         </div>
       </CardHeader>
@@ -89,17 +106,17 @@ export default function AllocationDriftCard() {
               <div className="flex items-baseline justify-between text-xs">
                 <span className="font-medium">{c.label}</span>
                 <span className="tabular">
-                  {c.current_pct.toFixed(1)} % / cible {c.target_pct.toFixed(1)} %{' '}
+                  {decimal(c.current_pct)} % / cible {decimal(c.target_pct)} %{' '}
                   <span className={cn('font-semibold', tone)}>
                     ({drift >= 0 ? '+' : ''}
-                    {drift.toFixed(1)} pt)
+                    {decimal(drift)} pt)
                   </span>
                 </span>
               </div>
               <div
                 className="relative mt-1 h-1.5 w-full overflow-hidden rounded-full bg-muted"
                 role="img"
-                aria-label={`${c.label} : ${c.current_pct.toFixed(1)} % du portefeuille, cible ${c.target_pct.toFixed(1)} %`}
+                aria-label={`${c.label} : ${decimal(c.current_pct)} % du portefeuille, cible ${decimal(c.target_pct)} %`}
               >
                 <div
                   className={cn(

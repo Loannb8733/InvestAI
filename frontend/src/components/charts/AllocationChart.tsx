@@ -1,7 +1,7 @@
 import { memo, useMemo, useState } from 'react'
 import { ResponsivePie } from '@nivo/pie'
 import { motion, useReducedMotion } from 'motion/react'
-import { formatCurrency } from '@/lib/utils'
+import { formatCurrency, formatPercent } from '@/lib/utils'
 import { useNivoTheme } from './nivo-theme'
 
 interface AllocationItem {
@@ -12,6 +12,7 @@ interface AllocationItem {
 
 interface AllocationChartProps {
   data: AllocationItem[]
+  money?: (value: number) => string
 }
 
 const TOKENS: Record<string, string> = {
@@ -34,7 +35,7 @@ const LABELS: Record<string, string> = {
   other: 'Autres',
 }
 
-export default memo(function AllocationChart({ data }: AllocationChartProps) {
+export default memo(function AllocationChart({ data, money = (value) => formatCurrency(value) }: AllocationChartProps) {
   const reduceMotion = useReducedMotion()
   const { theme, color } = useNivoTheme()
   const [activeId, setActiveId] = useState<string | null>(null)
@@ -99,24 +100,22 @@ export default memo(function AllocationChart({ data }: AllocationChartProps) {
           tooltip={({ datum }) => (
             <div className="rounded-lg border border-border bg-popover px-3 py-2 shadow-md">
               <p className="text-sm font-medium">{datum.label}</p>
-              <p className="mt-0.5 font-mono text-sm tabular-nums">{formatCurrency(datum.value)}</p>
+              <p className="mt-0.5 font-mono text-sm tabular-nums">{money(datum.value)}</p>
               <p className="font-mono text-xs tabular-nums text-muted-foreground">
-                {(datum.data as { percentage: number }).percentage.toFixed(1)}%
+                {formatPercent((datum.data as { percentage: number }).percentage, 1)}
               </p>
             </div>
           )}
         />
 
-        {/* Center total */}
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
           <span className="text-xs uppercase tracking-wider text-muted-foreground">Total</span>
           <span className="font-serif text-xl font-medium tabular-nums tracking-tight">
-            {formatCurrency(total)}
+            {money(total)}
           </span>
         </div>
       </div>
 
-      {/* Editorial legend */}
       <div className="mt-5 grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
         {chartData.map((entry) => (
           <div
@@ -133,7 +132,7 @@ export default memo(function AllocationChart({ data }: AllocationChartProps) {
               <span className="truncate text-sm">{entry.label}</span>
             </span>
             <span className="font-mono text-sm tabular-nums text-muted-foreground">
-              {entry.percentage.toFixed(1)}%
+              {formatPercent(entry.percentage, 1)}
             </span>
           </div>
         ))}

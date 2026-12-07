@@ -9,6 +9,7 @@ import {
 } from '@/components/ui/tooltip'
 import { formatCurrency } from '@/lib/utils'
 import { Zap, AlertTriangle, CheckCircle2, Info, ArrowRight } from 'lucide-react'
+import { pct } from '../labels'
 import { useMunitions } from '../queries'
 
 const profileLabel: Record<string, string> = {
@@ -77,8 +78,8 @@ export default function DashboardMunitionsCard({ availableLiquidity, totalValue,
 
         <div className="space-y-1">
           <div className="flex justify-between text-[10px] text-muted-foreground">
-            <span>Investi ({invested_pct}%)</span>
-            <span>Munitions ({liquidity_pct}%)</span>
+            <span>{`Investi (${pct(invested_pct)})`}</span>
+            <span>{`Munitions (${pct(liquidity_pct)})`}</span>
           </div>
           <div className="h-2.5 bg-muted rounded-full overflow-hidden flex">
             <div

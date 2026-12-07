@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { ResponsiveLine, type LineSeries } from '@nivo/line'
+import { decimal } from '../labels'
 import type { BenchmarkSeries } from '../types'
 import { useNivoTheme } from '@/components/charts/nivo-theme'
 
@@ -77,7 +78,7 @@ export default function DashboardBenchmarkChart({ benchmarks }: DashboardBenchma
                         <span className="text-xs text-muted-foreground">{name}</span>
                       </span>
                       <span className="font-mono text-sm tabular-nums">
-                        {(p.data.y as number).toFixed(1)}
+                        {decimal(p.data.y as number)}
                       </span>
                     </div>
                   )

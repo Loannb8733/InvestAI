@@ -4,13 +4,13 @@ import { ArrowRightLeft, Bell, Plus, RefreshCw, ShieldAlert, Wallet } from 'luci
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import EmptyState from '@/components/ui/empty-state'
-import QueryErrorState from '@/components/ui/query-error-state'
 import { Skeleton, SkeletonStatCard } from '@/components/ui/skeleton'
 import DashboardHeader from '@/features/dashboard/components/DashboardHeader'
 import DashboardWidgets from '@/features/dashboard/components/DashboardWidgets'
-import { moneyFormatter } from '@/features/dashboard/labels'
+import { RETRY_LATER, moneyFormatter } from '@/features/dashboard/labels'
 import { useDashboardLayout } from '@/features/dashboard/layout'
 import { useBenchmarks, useCrowdfundingSummary, useDashboardMetrics } from '@/features/dashboard/queries'
+import type { DashboardMetrics } from '@/features/dashboard/types'
 import { useExportPdf } from '@/hooks/useExportPdf'
 import { usePageVisibility } from '@/hooks/usePageVisibility'
 import { useRealtimePrices } from '@/hooks/useRealtimePrices'
@@ -61,30 +61,28 @@ export default function DashboardPage() {
   const [privacyMode, setPrivacyMode] = useState(() => localStorage.getItem(PRIVACY_KEY) === 'true')
   const currency = useAuthStore((s) => s.user?.preferredCurrency || 'EUR')
 
-  const { data: metrics, isLoading, error, refetch } = useDashboardMetrics(period, currency, pageVisible)
-  const { data: crowdfunding } = useCrowdfundingSummary()
-  const { data: benchmarks } = useBenchmarks(period, currency, showBenchmarks)
+  const { data: fresh, isLoading, isPlaceholderData, error, refetch } = useDashboardMetrics(period, currency, pageVisible)
+  const [kept, setKept] = useState<{ metrics: DashboardMetrics; period: number } | null>(null)
+  if (fresh && !isPlaceholderData && kept?.metrics !== fresh) setKept({ metrics: fresh, period })
+  const metrics = fresh ?? kept?.metrics
+  const shownPeriod = fresh ? period : kept?.period ?? period
+  const { data: crowdfunding, isError: crowdfundingFailed } = useCrowdfundingSummary()
+  const { data: benchmarks } = useBenchmarks(shownPeriod, currency, showBenchmarks)
 
   const symbols = useMemo(() => metrics?.asset_allocation.map((a) => a.symbol) ?? [], [metrics?.asset_allocation])
   const { prices: livePrices, connected: wsConnected } = useRealtimePrices(symbols, currency)
+  const [streamed, setStreamed] = useState(false)
+  if (wsConnected && !streamed) setStreamed(true)
 
   if (isLoading) return <DashboardSkeleton />
 
   if (error && !metrics) {
-    return <QueryErrorState error={error} onRetry={refetch} title="Impossible de charger le tableau de bord" />
-  }
-
-  if (error) {
     return (
       <EmptyState
         variant="error"
-        title="Erreur lors du chargement des données"
-        action={
-          <Button onClick={() => refetch()}>
-            <RefreshCw className="h-4 w-4 mr-2" />
-            Réessayer
-          </Button>
-        }
+        title="Impossible de charger le tableau de bord"
+        description={RETRY_LATER}
+        action={<Button onClick={() => refetch()}>Réessayer</Button>}
       />
     )
   }
@@ -115,6 +113,7 @@ export default function DashboardPage() {
       <DashboardHeader
         metrics={metrics}
         wsConnected={wsConnected}
+        pricesFrozen={streamed && !wsConnected}
         period={period}
         onPeriod={setPeriod}
         layout={layout}
@@ -128,19 +127,29 @@ export default function DashboardPage() {
           <Alert variant="destructive" className="border-loss/50 bg-loss/10">
             <ShieldAlert className="h-4 w-4" />
             <AlertDescription>
-              Alerte concentration : {concentration.top_asset} représente {concentration.top_concentration}% de votre portefeuille.
+              Alerte concentration : {concentration.top_asset} représente {(concentration.top_concentration ?? 0).toLocaleString('fr-FR')} % de votre portefeuille.
               Envisagez de diversifier vos investissements.
             </AlertDescription>
           </Alert>
         </div>
       )}
+      {error && (
+        <div className="flex items-center gap-3">
+          <p role="status" className="text-sm text-muted-foreground">Actualisation impossible pour le moment : les chiffres affichés peuvent dater.</p>
+          <Button variant="outline" size="sm" onClick={() => refetch()}>
+            <RefreshCw className="h-4 w-4 mr-1" />
+            Réessayer
+          </Button>
+        </div>
+      )}
       <QuickActions />
       <DashboardWidgets
         metrics={metrics}
-        period={period}
+        period={shownPeriod}
         widgets={layout.visibleWidgets}
         onMove={layout.moveWidget}
         crowdfunding={crowdfunding}
+        crowdfundingFailed={crowdfundingFailed}
         benchmarks={benchmarks}
         showBenchmarks={showBenchmarks}
         onToggleBenchmarks={() => setShowBenchmarks((v) => !v)}

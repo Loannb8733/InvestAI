@@ -35,7 +35,7 @@ export const WIDGET_LABELS: Record<WidgetId, string> = {
   'charts': 'Graphiques',
   'currency-exposure': 'Exposition Devises',
   'allocation-transactions-alerts': 'Allocation & Transactions',
-  'performers': 'Top / Worst performers',
+  'performers': 'Meilleures et moins bonnes performances',
 }
 
 interface DashboardLayout {
