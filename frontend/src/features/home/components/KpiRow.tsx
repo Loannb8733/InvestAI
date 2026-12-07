@@ -67,7 +67,7 @@ export default function KpiRow({ totalInvested, pnl, cryptoCagr, cfValue, cfCont
         </Kpi>
         <Kpi
           icon={pnl >= 0 ? <TrendingUp className="h-3.5 w-3.5 text-gain" /> : <TrendingDown className="h-3.5 w-3.5 text-loss" />}
-          label="P&L Net"
+          label="Résultat net"
         >
           <AnimatedNumber
             value={pnl}

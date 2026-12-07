@@ -3,8 +3,8 @@ import { cleanup, fireEvent, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router'
 import MasterDashboardPage from '@/pages/MasterDashboardPage'
 import { http } from '@/shared/api/http'
-import { NOW, SECONDARY, homeRoutes } from '@/test/homeFixtures'
-import { createFakeServer, polyfillRadixPointer, visibleText } from '@/test/fakeServer'
+import { CROWDFUNDING_EMPTY, METRICS_EMPTY, NOW, SECONDARY, homeRoutes } from '@/test/homeFixtures'
+import { createFakeServer, ok, polyfillRadixPointer, visibleText } from '@/test/fakeServer'
 import { resetAuth, SIGNED_IN_USER } from '@/test/identityFixtures'
 import { reduceMotion, renderWithQuery } from '@/test/render'
 
@@ -22,7 +22,7 @@ vi.mock('@/hooks/use-toast', () => {
 
 const DONE_KEY = 'investai-onboarding-done-u1'
 const server = createFakeServer()
-const { calls } = server
+const { calls, routes } = server
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 const urls = () => calls.map((c) => `${c.method} ${c.url}`)
 const loaded = () => ['GET /dashboard', ...SECONDARY].every((route) => urls().includes(route))
@@ -89,7 +89,7 @@ describe('Accueil — graphique', () => {
 describe('Accueil — navigation', () => {
   it('mène aux pages liées', async () => {
     const targets: Record<string, string | null> = {}
-    for (const name of ['Nouvel Audit', 'Signaux Alpha', 'Simuler DCA']) {
+    for (const name of ['Nouvel audit', 'Signaux Alpha', 'Simuler DCA']) {
       await open()
       calls.length = 0
       fireEvent.click(screen.getByText(name))
@@ -101,10 +101,17 @@ describe('Accueil — navigation', () => {
   })
 })
 
+function startEmpty() {
+  routes['GET /dashboard'] = ok(METRICS_EMPTY)
+  routes['GET /crowdfunding/dashboard'] = ok(CROWDFUNDING_EMPTY)
+  routes['GET /crowdfunding/audits'] = ok([])
+}
+
 describe('Accueil — guide de démarrage', () => {
   it('déroule le guide puis mène au portefeuille', async () => {
     localStorage.removeItem(DONE_KEY)
-    await open(() => charted() && shown('Passer le guide'))
+    startEmpty()
+    await open(() => loaded() && shown('Passer le guide'))
     const steps = [wizard()]
     for (let i = 0; i < 3; i += 1) {
       fireEvent.click(screen.getByRole('button', { name: /Suivant/ }))
@@ -117,7 +124,8 @@ describe('Accueil — guide de démarrage', () => {
 
   it('passe le guide et ne le remontre plus', async () => {
     localStorage.removeItem(DONE_KEY)
-    await open(() => charted() && shown('Passer le guide'))
+    startEmpty()
+    await open(() => loaded() && shown('Passer le guide'))
     fireEvent.click(screen.getByText('Passer le guide'))
     await pause(50)
     const skipped = { where: where(), stored: localStorage.getItem(DONE_KEY) }

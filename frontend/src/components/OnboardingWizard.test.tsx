@@ -59,7 +59,7 @@ describe('Le guide est monté là où arrive un nouveau venu', () => {
     // condition par `false` laissait le test au vert alors que le guide ne
     // s'affichait plus. Constaté par canari.
     const rendu = ACCUEIL.slice(ACCUEIL.indexOf('return ('))
-    expect(rendu).toMatch(/\{onboardingVisible && \(/)
+    expect(rendu).toMatch(/\{onboardingVisible && !hasHoldings && \(/)
     expect(ACCUEIL).toMatch(/useState\(showOnboarding\)/)
   })
 

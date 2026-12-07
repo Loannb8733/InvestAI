@@ -17,7 +17,7 @@ export default function AttentionCard({ items }: { items: AttentionItem[] }) {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Bell className="h-5 w-5" />
-            Points d'Attention
+            Points d’attention
           </CardTitle>
         </CardHeader>
         <CardContent>

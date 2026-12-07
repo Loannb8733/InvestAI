@@ -1,8 +1,8 @@
 {
   "targets": {
-    "Nouvel Audit": "/crowdfunding/audit-lab",
+    "Nouvel audit": "/crowdfunding/audit-lab",
     "Signaux Alpha": "/intelligence?tab=market",
-    "Simuler DCA": "/strategy?tab=simulations"
+    "Simuler DCA": "/goals?tab=simulations"
   },
   "calls": []
 }

@@ -31,7 +31,7 @@ describe('MasterDashboardPage — metrics error state', () => {
       </MemoryRouter>,
     )
 
-    expect(await screen.findByText(/Impossible de charger votre patrimoine/i)).toBeInTheDocument()
+    expect(await screen.findByText(/Impossible de charger ton patrimoine/i)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /Réessayer/i })).toBeInTheDocument()
   })
 })
