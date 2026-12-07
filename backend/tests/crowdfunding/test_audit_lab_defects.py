@@ -57,7 +57,8 @@ async def test_audit_values_the_portfolio_like_the_dashboard(
     with time_machine.travel(FROZEN_NOW, tick=False):
         headers, _ = await _setup(client, db_session, regular_user)
         audit = (await client.post(f"{BASE}/analyze", headers=headers, files=_deck())).json()
-    ticket = audit["suggested_investment"]
+    wealth = 63600 + 1840 + 1000
+    base = wealth * 0.05
     share = audit["portfolio_concentration"]["asset_type"]["score"]
-    assert ticket == 920.0
-    assert share == round((1000 + ticket) / (63600 + 1840 + 1000 + ticket), 2)
+    assert audit["suggested_investment"] == 1200
+    assert share == round((1000 + base) / (wealth + base), 2)

@@ -201,7 +201,11 @@ function AuditResults({ audit }: { audit: ProjectAudit }) {
                   <p className="text-2xl font-serif font-medium text-accent">
                     {formatCurrency(audit.suggested_investment)}
                   </p>
-                  <p className="text-xs text-muted-foreground">max 5% du capital</p>
+                  <p className="text-xs text-muted-foreground">
+                    {Number(audit.suggested_investment) > 0
+                      ? 'Montant conseillé, par tranches de 100 € — calcul détaillé dans les points de vigilance'
+                      : 'Rien à investir sur ce projet — raison dans les points de vigilance'}
+                  </p>
                 </div>
               )}
             </div>
