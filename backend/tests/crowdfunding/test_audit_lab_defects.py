@@ -57,7 +57,20 @@ async def test_audit_values_the_portfolio_like_the_dashboard(
     with time_machine.travel(FROZEN_NOW, tick=False):
         headers, _ = await _setup(client, db_session, regular_user)
         audit = (await client.post(f"{BASE}/analyze", headers=headers, files=_deck())).json()
-    ticket = audit["suggested_investment"]
+    wealth = 63600 + 1840 + 1000
+    base = wealth * 0.05
     share = audit["portfolio_concentration"]["asset_type"]["score"]
-    assert ticket == 920.0
-    assert share == round((1000 + ticket) / (63600 + 1840 + 1000 + ticket), 2)
+    assert audit["suggested_investment"] == 1200
+    assert share == round((1000 + base) / (wealth + base), 2)
+
+
+async def test_audit_sizes_on_the_declared_global_wealth(
+    client: AsyncClient, db_session: AsyncSession, regular_user: User
+) -> None:
+    with time_machine.travel(FROZEN_NOW, tick=False):
+        headers, _ = await _setup(client, db_session, regular_user)
+        profile = await client.patch("/api/v1/auth/me", headers=headers, json={"declared_net_worth_eur": 400000})
+        audit = (await client.post(f"{BASE}/analyze", headers=headers, files=_deck())).json()
+    assert profile.json()["declared_net_worth_eur"] == 400000
+    assert audit["suggested_investment"] == 7500
+    assert audit["points_vigilance"][0].startswith("Montant suggéré : 7 500 € — 5 % du patrimoine global déclaré")

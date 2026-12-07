@@ -18235,6 +18235,17 @@
             ],
             "title": "Monthly Dca Eur"
           },
+          "declared_net_worth_eur": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Declared Net Worth Eur"
+          },
           "created_at": {
             "type": "string",
             "title": "Created At"
@@ -18354,6 +18365,19 @@
               }
             ],
             "title": "Monthly Dca Eur"
+          },
+          "declared_net_worth_eur": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 999999999999.99,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Declared Net Worth Eur"
           }
         },
         "type": "object",

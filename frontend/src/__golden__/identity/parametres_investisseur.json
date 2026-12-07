@@ -6,7 +6,8 @@
       "body": {
         "tmi_rate": 0.3,
         "risk_profile": "aggressive",
-        "monthly_dca_eur": 400
+        "monthly_dca_eur": 400,
+        "declared_net_worth_eur": null
       }
     }
   ],

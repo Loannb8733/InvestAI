@@ -11,4 +11,5 @@ export interface InvestorProfile {
   tmi_rate: number | null
   risk_profile: RiskProfile | null
   monthly_dca_eur: number | null
+  declared_net_worth_eur: number | null
 }

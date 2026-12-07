@@ -1,5 +1,5 @@
 import { beforeAll, beforeEach, describe, it, expect, vi } from 'vitest'
-import { screen } from '@testing-library/react'
+import { fireEvent, screen } from '@testing-library/react'
 import { http } from '@/shared/api/http'
 import { createFakeServer, ok } from '@/test/fakeServer'
 import { PROFILE, resetAuth, SIGNED_IN_USER } from '@/test/identityFixtures'
@@ -121,5 +121,18 @@ describe('SettingsPage — profil investisseur indisponible (UX-04)', () => {
     renderWithProviders()
     expect(await screen.findByText('Enregistrer le profil investisseur')).toBeInTheDocument()
     expect(screen.queryByText('Profil investisseur indisponible')).not.toBeInTheDocument()
+  })
+
+  it('enregistre le patrimoine global déclaré', async () => {
+    server.routes['GET /auth/me'] = profile({ declared_net_worth_eur: 250000 })
+    server.routes['PATCH /auth/me'] = (config) => ok({ ...PROFILE, ...JSON.parse(String(config.data)) })(config)
+    renderWithProviders()
+    const field = (await screen.findByLabelText('Patrimoine global (€)')) as HTMLInputElement
+    await vi.waitFor(() => expect(field.value).toBe('250000'))
+    fireEvent.change(field, { target: { value: '400000' } })
+    fireEvent.click(screen.getByText('Enregistrer le profil investisseur'))
+    await vi.waitFor(() => expect(server.calls.some((call) => call.method === 'PATCH')).toBe(true))
+    const sent = server.calls.find((call) => call.method === 'PATCH')
+    expect(sent?.body).toMatchObject({ declared_net_worth_eur: 400000 })
   })
 })

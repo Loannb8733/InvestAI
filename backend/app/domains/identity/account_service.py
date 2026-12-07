@@ -18,7 +18,7 @@ from app.domains.identity.schemas import (
 from app.domains.identity.tokens import TokenPair, issue_pair
 
 RESET_LIFETIME = timedelta(hours=1)
-DECIMAL_PLACES = {"tmi_rate": 3, "monthly_dca_eur": 2}
+DECIMAL_PLACES = {"tmi_rate": 3, "monthly_dca_eur": 2, "declared_net_worth_eur": 2}
 
 
 class ResetOutcome(enum.Enum):
@@ -41,6 +41,7 @@ def profile_of(user: User) -> ProfileResponse:
         tmi_rate=float(user.tmi_rate) if user.tmi_rate is not None else None,
         risk_profile=user.risk_profile,
         monthly_dca_eur=float(user.monthly_dca_eur) if user.monthly_dca_eur is not None else None,
+        declared_net_worth_eur=float(user.declared_net_worth_eur) if user.declared_net_worth_eur is not None else None,
         created_at=user.created_at.isoformat(),
     )
 
