@@ -58,7 +58,6 @@ comments	frontend/src/pages/CrowdfundingPerformancePage.tsx
 comments	frontend/src/pages/CrowdfundingProjectsPage.tsx
 comments	frontend/src/pages/GoalsPage.tsx
 comments	frontend/src/pages/IntelligencePage.tsx
-comments	frontend/src/pages/MasterDashboardPage.tsx
 comments	frontend/src/pages/ReportsPage.tsx
 comments	frontend/src/pages/SimulationsPage.tsx
 comments	frontend/src/pages/crowdfunding-projets.ts
@@ -66,7 +65,6 @@ comments	frontend/src/pages/intelligenceTabs.ts
 comments	frontend/src/services/api.ts
 comments	frontend/src/setupTests.ts
 comments	frontend/src/types/crowdfunding.ts
-comments	frontend/src/types/dashboard.ts
 comments	frontend/src/types/index.ts
 comments	frontend/src/types/simulations.ts
 too-long	backend/app/core/redis_client.py
@@ -81,7 +79,6 @@ too-long	frontend/src/pages/CrowdfundingDashboardPage.tsx
 too-long	frontend/src/pages/CrowdfundingPerformancePage.tsx
 too-long	frontend/src/pages/CrowdfundingProjectsPage.tsx
 too-long	frontend/src/pages/GoalsPage.tsx
-too-long	frontend/src/pages/MasterDashboardPage.tsx
 too-long	frontend/src/pages/ReportsPage.tsx
 too-long	frontend/src/pages/SimulationsPage.tsx
 too-long	frontend/src/services/api.ts

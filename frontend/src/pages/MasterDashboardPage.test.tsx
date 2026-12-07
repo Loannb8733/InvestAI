@@ -1,42 +1,37 @@
-import { describe, it, expect, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
+import { screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router'
 import MasterDashboardPage from './MasterDashboardPage'
+import { http } from '@/shared/api/http'
+import { CROWDFUNDING_EMPTY } from '@/test/homeFixtures'
+import { createFakeServer, ok } from '@/test/fakeServer'
+import { renderWithQuery } from '@/test/render'
 
-// The net-worth query fails; the crowdfunding queries resolve empty so only the
-// metrics error path is under test.
-vi.mock('@/services/api', () => ({
-  dashboardApi: { getMetrics: vi.fn().mockRejectedValue(new Error('network down')) },
-  crowdfundingApi: {
-    getDashboard: vi.fn().mockResolvedValue({ total_invested: 0 }),
-    listAudits: vi.fn().mockResolvedValue([]),
-  },
-}))
+vi.mock('@/hooks/use-toast', () => ({ toast: vi.fn(), useToast: () => ({ toast: vi.fn() }) }))
 
-vi.mock('@/stores/authStore', () => ({
-  useAuthStore: (selector: (s: unknown) => unknown) =>
-    selector({ user: { preferredCurrency: 'EUR' } }),
-}))
+const server = createFakeServer()
 
-vi.mock('react-router', () => ({ useNavigate: () => vi.fn() }))
+beforeAll(() => {
+  http.defaults.adapter = server.adapter
+})
 
-function renderPage() {
-  const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } })
-  return render(
-    <QueryClientProvider client={qc}>
-      <MasterDashboardPage />
-    </QueryClientProvider>,
-  )
-}
+beforeEach(() => {
+  server.reset({
+    'GET /dashboard': () => ({ status: 500, data: { detail: 'network down' } }),
+    'GET /crowdfunding/dashboard': ok(CROWDFUNDING_EMPTY),
+    'GET /crowdfunding/audits': ok([]),
+  })
+})
 
 describe('MasterDashboardPage — metrics error state', () => {
   it('shows an explicit error + retry instead of a silent €0 net worth', async () => {
-    renderPage()
+    renderWithQuery(
+      <MemoryRouter>
+        <MasterDashboardPage />
+      </MemoryRouter>,
+    )
 
-    // The trust-critical assertion: an error surface appears, not a €0 dashboard.
-    expect(
-      await screen.findByText(/Impossible de charger votre patrimoine/i),
-    ).toBeInTheDocument()
+    expect(await screen.findByText(/Impossible de charger votre patrimoine/i)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /Réessayer/i })).toBeInTheDocument()
   })
 })
