@@ -1,0 +1,89 @@
+{
+  "7j": {
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/dashboard",
+        "params": {
+          "days": 7
+        }
+      }
+    ],
+    "text": [
+      "Patrimoine global",
+      "Où en est ton histoire patrimoniale aujourd'hui.",
+      "24h",
+      "7j",
+      "30j",
+      "90j",
+      "1an",
+      "Tout",
+      "Patrimoine total",
+      "67 153,33 €",
+      "1,67 %",
+      "(",
+      "1 066,33 €",
+      ")",
+      "Sur les 7 derniers jours, ta poche marchés a progressé de 1 066,33 € (1.67 %).",
+      "dont crowdfunding"
+    ]
+  },
+  "24h": {
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/dashboard",
+        "params": {
+          "days": 1
+        }
+      }
+    ],
+    "text": [
+      "Patrimoine global",
+      "Où en est ton histoire patrimoniale aujourd'hui.",
+      "24h",
+      "7j",
+      "30j",
+      "90j",
+      "1an",
+      "Tout",
+      "Patrimoine total",
+      "67 153,33 €",
+      "0,00 %",
+      "(",
+      "0,00 €",
+      ")",
+      "Sur les dernières 24 heures, ta poche marchés a progressé de 0,00 € (0.00 %).",
+      "dont crowdfunding"
+    ]
+  },
+  "Tout": {
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/dashboard",
+        "params": {
+          "days": 0
+        }
+      }
+    ],
+    "text": [
+      "Patrimoine global",
+      "Où en est ton histoire patrimoniale aujourd'hui.",
+      "24h",
+      "7j",
+      "30j",
+      "90j",
+      "1an",
+      "Tout",
+      "Patrimoine total",
+      "67 153,33 €",
+      "56,10 %",
+      "(",
+      "26 725,00 €",
+      ")",
+      "Depuis le début, ta poche marchés a progressé de 26 725,00 € (56.10 %).",
+      "dont crowdfunding"
+    ]
+  }
+}

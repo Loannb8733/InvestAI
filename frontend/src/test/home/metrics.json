@@ -1,0 +1,592 @@
+{
+  "active_alerts": [
+    {
+      "condition": "price_above",
+      "current_price": 60000,
+      "id": "id0",
+      "name": "BTC haut",
+      "symbol": "BTC",
+      "threshold": 80000
+    },
+    {
+      "condition": "price_below",
+      "current_price": 3000,
+      "id": "id1",
+      "name": "ETH bas",
+      "symbol": "ETH",
+      "threshold": 1000
+    }
+  ],
+  "advanced_metrics": {
+    "concentration": {
+      "hhi": 4128,
+      "interpretation": "Forte concentration",
+      "is_concentrated": true,
+      "top_asset": "BTC",
+      "top_concentration": 61
+    },
+    "pnl_breakdown": {
+      "net_pnl": 26725,
+      "realized_pnl": 5487,
+      "total_fees": 35,
+      "total_pnl": 26725,
+      "unrealized_pnl": 21238
+    },
+    "risk_metrics": {
+      "alpha": null,
+      "beta": null,
+      "max_drawdown": {
+        "max_drawdown_percent": 0,
+        "peak_date": null,
+        "peak_value": null,
+        "trough_date": null,
+        "trough_value": null
+      },
+      "sharpe_ratio": null,
+      "var_95": {
+        "confidence_level": 0.95,
+        "var_amount": 0,
+        "var_percent": 0
+      },
+      "volatility": 0.73
+    },
+    "roi_annualized": 28.44,
+    "stress_tests": [
+      {
+        "current_value": 63900,
+        "potential_loss": 12780,
+        "potential_loss_percent": 20,
+        "scenario_name": "Correction -20%",
+        "stressed_value": 51120
+      },
+      {
+        "current_value": 63900,
+        "potential_loss": 25560,
+        "potential_loss_percent": 40,
+        "scenario_name": "Correction -40%",
+        "stressed_value": 38340
+      }
+    ]
+  },
+  "allocation": [
+    {
+      "percentage": 93.7402,
+      "type": "crypto",
+      "value": 59900
+    },
+    {
+      "percentage": 6.2598,
+      "type": "stock",
+      "value": 4000
+    }
+  ],
+  "asset_allocation": [
+    {
+      "asset_type": "crypto",
+      "avg_buy_price": 37712.3077,
+      "gain_loss_percent": 5.94,
+      "name": null,
+      "percentage": 61.03,
+      "staked_quantity": null,
+      "symbol": "BTC",
+      "value": 39000
+    },
+    {
+      "asset_type": "crypto",
+      "avg_buy_price": 1968.1967,
+      "gain_loss_percent": 20.38,
+      "name": null,
+      "percentage": 14.32,
+      "staked_quantity": 0.75,
+      "symbol": "ETH",
+      "value": 9150
+    },
+    {
+      "asset_type": "crypto",
+      "avg_buy_price": 100.8235,
+      "gain_loss_percent": -1.49,
+      "name": null,
+      "percentage": 11.97,
+      "staked_quantity": null,
+      "symbol": "SOL",
+      "value": 7650
+    },
+    {
+      "asset_type": "stock",
+      "avg_buy_price": 170.05,
+      "gain_loss_percent": 3.04,
+      "name": null,
+      "percentage": 6.26,
+      "staked_quantity": null,
+      "symbol": "AAPL",
+      "value": 4000
+    },
+    {
+      "asset_type": "crypto",
+      "avg_buy_price": 7.005,
+      "gain_loss_percent": -12.96,
+      "name": null,
+      "percentage": 2.82,
+      "staked_quantity": null,
+      "symbol": "UNI",
+      "value": 1800
+    },
+    {
+      "asset_type": "crypto",
+      "avg_buy_price": 0.1001,
+      "gain_loss_percent": -37.1,
+      "name": null,
+      "percentage": 2.35,
+      "staked_quantity": null,
+      "symbol": "DOGE",
+      "value": 1500
+    },
+    {
+      "asset_type": "crypto",
+      "avg_buy_price": 1.201,
+      "gain_loss_percent": 35.32,
+      "name": null,
+      "percentage": 1.25,
+      "staked_quantity": null,
+      "symbol": "ARB",
+      "value": 800
+    }
+  ],
+  "assets_count": 7,
+  "available_liquidity": 1849.2,
+  "currency_exposure": [
+    {
+      "currency": "USD",
+      "percentage": 93.7,
+      "value": 59900
+    },
+    {
+      "currency": "EUR",
+      "percentage": 6.3,
+      "value": 4000
+    }
+  ],
+  "daily_change": 0,
+  "daily_change_percent": 0,
+  "earn_summary": {
+    "apr": 7.42,
+    "assets": [
+      {
+        "current_value": 2250,
+        "staked_quantity": 0.75,
+        "symbol": "ETH"
+      },
+      {
+        "current_value": 460,
+        "staked_quantity": 500,
+        "symbol": "USDC"
+      }
+    ],
+    "total_rewards": 159.2,
+    "total_staked_value": 2710
+  },
+  "forex_stale": true,
+  "historical_data": [
+    {
+      "date": "17 sept.",
+      "full_date": "2026-09-17T00:00:00",
+      "gain_loss": 21910.41,
+      "invested": 49360,
+      "is_estimated": false,
+      "net_capital": 38860,
+      "value": 60770.41
+    },
+    {
+      "date": "18 sept.",
+      "full_date": "2026-09-18T00:00:00",
+      "gain_loss": 21981.26,
+      "invested": 49360,
+      "is_estimated": false,
+      "net_capital": 38860,
+      "value": 60841.26
+    },
+    {
+      "date": "19 sept.",
+      "full_date": "2026-09-19T00:00:00",
+      "gain_loss": 22054.23,
+      "invested": 49360,
+      "is_estimated": false,
+      "net_capital": 38860,
+      "value": 60914.23
+    },
+    {
+      "date": "20 sept.",
+      "full_date": "2026-09-20T00:00:00",
+      "gain_loss": 22129.13,
+      "invested": 49360,
+      "is_estimated": false,
+      "net_capital": 38860,
+      "value": 60989.13
+    },
+    {
+      "date": "21 sept.",
+      "full_date": "2026-09-21T00:00:00",
+      "gain_loss": 22205.83,
+      "invested": 49360,
+      "is_estimated": false,
+      "net_capital": 38860,
+      "value": 61065.83
+    },
+    {
+      "date": "22 sept.",
+      "full_date": "2026-09-22T00:00:00",
+      "gain_loss": 22284.2,
+      "invested": 49360,
+      "is_estimated": false,
+      "net_capital": 38860,
+      "value": 61144.2
+    },
+    {
+      "date": "23 sept.",
+      "full_date": "2026-09-23T00:00:00",
+      "gain_loss": 22364.21,
+      "invested": 49360,
+      "is_estimated": false,
+      "net_capital": 38860,
+      "value": 61224.21
+    },
+    {
+      "date": "24 sept.",
+      "full_date": "2026-09-24T00:00:00",
+      "gain_loss": 22445.84,
+      "invested": 49360,
+      "is_estimated": false,
+      "net_capital": 38860,
+      "value": 61305.84
+    },
+    {
+      "date": "25 sept.",
+      "full_date": "2026-09-25T00:00:00",
+      "gain_loss": 22529.1,
+      "invested": 49360,
+      "is_estimated": false,
+      "net_capital": 38860,
+      "value": 61389.1
+    },
+    {
+      "date": "26 sept.",
+      "full_date": "2026-09-26T00:00:00",
+      "gain_loss": 22614.04,
+      "invested": 49360,
+      "is_estimated": false,
+      "net_capital": 38860,
+      "value": 61474.04
+    },
+    {
+      "date": "27 sept.",
+      "full_date": "2026-09-27T00:00:00",
+      "gain_loss": 22700.75,
+      "invested": 49360,
+      "is_estimated": false,
+      "net_capital": 38860,
+      "value": 61560.75
+    },
+    {
+      "date": "28 sept.",
+      "full_date": "2026-09-28T00:00:00",
+      "gain_loss": 22789.32,
+      "invested": 49360,
+      "is_estimated": false,
+      "net_capital": 38860,
+      "value": 61649.32
+    },
+    {
+      "date": "29 sept.",
+      "full_date": "2026-09-29T00:00:00",
+      "gain_loss": 22879.92,
+      "invested": 49360,
+      "is_estimated": false,
+      "net_capital": 38860,
+      "value": 61739.92
+    },
+    {
+      "date": "30 sept.",
+      "full_date": "2026-09-30T00:00:00",
+      "gain_loss": 22972.67,
+      "invested": 49360,
+      "is_estimated": false,
+      "net_capital": 38860,
+      "value": 61832.67
+    },
+    {
+      "date": "01 oct.",
+      "full_date": "2026-10-01T00:00:00",
+      "gain_loss": 23067.75,
+      "invested": 49360,
+      "is_estimated": false,
+      "net_capital": 38860,
+      "value": 61927.75
+    },
+    {
+      "date": "02 oct.",
+      "full_date": "2026-10-02T00:00:00",
+      "gain_loss": 23165.35,
+      "invested": 49360,
+      "is_estimated": false,
+      "net_capital": 38860,
+      "value": 62025.35
+    },
+    {
+      "date": "03 oct.",
+      "full_date": "2026-10-03T00:00:00",
+      "gain_loss": 23265.67,
+      "invested": 49360,
+      "is_estimated": false,
+      "net_capital": 38860,
+      "value": 62125.67
+    },
+    {
+      "date": "04 oct.",
+      "full_date": "2026-10-04T00:00:00",
+      "gain_loss": 23368.89,
+      "invested": 49360,
+      "is_estimated": false,
+      "net_capital": 38860,
+      "value": 62228.89
+    },
+    {
+      "date": "05 oct.",
+      "full_date": "2026-10-05T00:00:00",
+      "gain_loss": 23475.19,
+      "invested": 49360,
+      "is_estimated": false,
+      "net_capital": 38860,
+      "value": 62335.19
+    },
+    {
+      "date": "06 oct.",
+      "full_date": "2026-10-06T00:00:00",
+      "gain_loss": 23584.77,
+      "invested": 49360,
+      "is_estimated": false,
+      "net_capital": 38860,
+      "value": 62444.77
+    },
+    {
+      "date": "07 oct.",
+      "full_date": "2026-10-07T00:00:00",
+      "gain_loss": 23697.8,
+      "invested": 49360,
+      "is_estimated": false,
+      "net_capital": 38860,
+      "value": 62557.8
+    },
+    {
+      "date": "08 oct.",
+      "full_date": "2026-10-08T00:00:00",
+      "gain_loss": 23814.45,
+      "invested": 49360,
+      "is_estimated": false,
+      "net_capital": 38860,
+      "value": 62674.45
+    },
+    {
+      "date": "09 oct.",
+      "full_date": "2026-10-09T00:00:00",
+      "gain_loss": 23934.85,
+      "invested": 49360,
+      "is_estimated": false,
+      "net_capital": 38860,
+      "value": 62794.85
+    },
+    {
+      "date": "10 oct.",
+      "full_date": "2026-10-10T00:00:00",
+      "gain_loss": 24059.11,
+      "invested": 49360,
+      "is_estimated": false,
+      "net_capital": 38860,
+      "value": 62919.11
+    },
+    {
+      "date": "11 oct.",
+      "full_date": "2026-10-11T00:00:00",
+      "gain_loss": 24187.34,
+      "invested": 49360,
+      "is_estimated": false,
+      "net_capital": 38860,
+      "value": 63047.34
+    },
+    {
+      "date": "12 oct.",
+      "full_date": "2026-10-12T00:00:00",
+      "gain_loss": 24319.58,
+      "invested": 49360,
+      "is_estimated": false,
+      "net_capital": 38860,
+      "value": 63179.58
+    },
+    {
+      "date": "13 oct.",
+      "full_date": "2026-10-13T00:00:00",
+      "gain_loss": 24455.9,
+      "invested": 49360,
+      "is_estimated": false,
+      "net_capital": 38860,
+      "value": 63315.9
+    },
+    {
+      "date": "14 oct.",
+      "full_date": "2026-10-14T00:00:00",
+      "gain_loss": 24596.27,
+      "invested": 49360,
+      "is_estimated": false,
+      "net_capital": 38860,
+      "value": 63456.27
+    },
+    {
+      "date": "15 oct.",
+      "full_date": "2026-10-15T00:00:00",
+      "gain_loss": 24755.75,
+      "invested": 49500,
+      "is_estimated": false,
+      "net_capital": 39000,
+      "value": 63755.75
+    },
+    {
+      "date": "16 oct.",
+      "full_date": "2026-10-16T00:00:00",
+      "gain_loss": 24902.68,
+      "invested": 49500,
+      "is_estimated": false,
+      "net_capital": 39000,
+      "value": 63902.68
+    },
+    {
+      "date": "17 oct.",
+      "full_date": "2026-10-17T00:00:00",
+      "gain_loss": 25053.43,
+      "invested": 49500,
+      "is_estimated": false,
+      "net_capital": 39000,
+      "value": 64053.43
+    }
+  ],
+  "index_comparison": [
+    {
+      "change_percent": 5.9402,
+      "name": "Bitcoin",
+      "price": 60000,
+      "symbol": "BTC"
+    },
+    {
+      "change_percent": 20.3841,
+      "name": "Ethereum",
+      "price": 3000,
+      "symbol": "ETH"
+    },
+    {
+      "change_percent": -1.4948,
+      "name": "Solana",
+      "price": 150,
+      "symbol": "SOL"
+    }
+  ],
+  "is_data_estimated": false,
+  "last_updated": "2026-10-17T12:00:00+00:00",
+  "net_capital": 37140,
+  "net_gain_loss": 26725,
+  "net_gain_loss_percent": 56.0978,
+  "period_change": 3681.5997,
+  "period_change_percent": 5.7615,
+  "period_days": 30,
+  "period_label": "30j",
+  "period_twr_percent": 5.17,
+  "portfolios_count": 1,
+  "recent_transactions": [
+    {
+      "asset_type": "crypto",
+      "executed_at": "2026-10-15T10:00:00+00:00",
+      "id": "id2",
+      "price": 140,
+      "quantity": 1,
+      "symbol": "SOL",
+      "total": 140,
+      "transaction_type": "buy"
+    },
+    {
+      "asset_type": "stock",
+      "executed_at": "2026-09-20T10:00:00+00:00",
+      "id": "id3",
+      "price": 20,
+      "quantity": 1,
+      "symbol": "AAPL",
+      "total": 20,
+      "transaction_type": "dividend"
+    }
+  ],
+  "top_performers": [
+    {
+      "asset_type": "crypto",
+      "current_value": 39000,
+      "gain_loss_percent": 5.94,
+      "name": null,
+      "symbol": "BTC"
+    },
+    {
+      "asset_type": "crypto",
+      "current_value": 9150,
+      "gain_loss_percent": 20.38,
+      "name": null,
+      "symbol": "ETH"
+    },
+    {
+      "asset_type": "crypto",
+      "current_value": 800,
+      "gain_loss_percent": 35.32,
+      "name": null,
+      "symbol": "ARB"
+    },
+    {
+      "asset_type": "stock",
+      "current_value": 4000,
+      "gain_loss_percent": 3.04,
+      "name": null,
+      "symbol": "AAPL"
+    }
+  ],
+  "total_dividend_income": 20,
+  "total_gain_loss": 26725,
+  "total_gain_loss_percent": 56.0978,
+  "total_invested": 47640,
+  "total_return": 26745,
+  "total_value": 63900,
+  "unpriced_symbols": [],
+  "upcoming_events": [
+    {
+      "amount": 20,
+      "event_date": "2026-11-01T09:00:00+00:00",
+      "event_type": "dividend",
+      "id": "id4",
+      "title": "Dividende AAPL"
+    }
+  ],
+  "worst_performers": [
+    {
+      "asset_type": "crypto",
+      "current_value": 1500,
+      "gain_loss_percent": -37.1,
+      "name": null,
+      "symbol": "DOGE"
+    },
+    {
+      "asset_type": "crypto",
+      "current_value": 1800,
+      "gain_loss_percent": -12.96,
+      "name": null,
+      "symbol": "UNI"
+    },
+    {
+      "asset_type": "crypto",
+      "current_value": 7650,
+      "gain_loss_percent": -1.49,
+      "name": null,
+      "symbol": "SOL"
+    }
+  ]
+}
