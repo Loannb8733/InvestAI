@@ -59,9 +59,9 @@ describe('SettingsPage', () => {
     expect(screen.getByText('Sombre')).toBeInTheDocument()
   })
 
-  it('renders API keys section', () => {
+  it('laisse la gestion des clés API à la page Exchanges', () => {
     renderWithProviders()
-    expect(screen.getByText('Clés API Exchanges')).toBeInTheDocument()
+    expect(screen.queryByText('Clés API Exchanges')).not.toBeInTheDocument()
   })
 
   it('shows MFA activate button when MFA is disabled', () => {
