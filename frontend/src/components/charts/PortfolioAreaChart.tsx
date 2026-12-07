@@ -16,11 +16,11 @@ import { resolveChartTheme } from './lightweight-theme'
 
 interface DataPoint {
   date: string
-  full_date?: string
+  full_date?: string | null
   value: number
-  invested?: number
-  net_capital?: number
-  gain_loss?: number
+  invested?: number | null
+  net_capital?: number | null
+  gain_loss?: number | null
 }
 
 interface PortfolioAreaChartProps {
