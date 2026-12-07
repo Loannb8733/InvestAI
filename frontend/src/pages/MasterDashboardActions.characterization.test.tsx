@@ -10,6 +10,9 @@ import { reduceMotion, renderWithQuery } from '@/test/render'
 
 const toasts = vi.hoisted(() => [] as Array<Record<string, unknown>>)
 
+vi.mock('@/components/charts/PortfolioAreaChart', () => ({
+  default: ({ data, period }: { data: unknown[]; period: number }) => <p>{`Courbe : ${data.length} points, période ${period} j`}</p>,
+}))
 vi.mock('@/hooks/use-toast', () => {
   const toast = (props: Record<string, unknown>) => {
     toasts.push(props)
@@ -77,9 +80,9 @@ afterEach(() => {
 
 describe('Accueil — graphique', () => {
   it('charge le graphique de performance à la demande', async () => {
-    const container = await open()
-    const chart = container.querySelector('div.relative > div.w-full')
-    await golden('graphique', { calls, fallback: shown('Chargement du graphique…'), chart: chart !== null })
+    await open()
+    const chart = screen.queryByText(/^Courbe :/)?.textContent ?? null
+    await golden('graphique', { calls, fallback: shown('Chargement du graphique…'), chart })
   })
 })
 

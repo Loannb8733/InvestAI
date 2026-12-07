@@ -10,6 +10,9 @@ import { reduceMotion, renderWithQuery } from '@/test/render'
 
 const toasts = vi.hoisted(() => [] as Array<Record<string, unknown>>)
 
+vi.mock('@/components/charts/PortfolioAreaChart', () => ({
+  default: ({ data, period }: { data: unknown[]; period: number }) => <p>{`Courbe : ${data.length} points, période ${period} j`}</p>,
+}))
 vi.mock('@/hooks/use-toast', () => {
   const toast = (props: Record<string, unknown>) => {
     toasts.push(props)
