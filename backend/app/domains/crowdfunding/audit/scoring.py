@@ -8,6 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.domains.crowdfunding.dashboard import capital_outstanding
 from app.domains.crowdfunding.repository import repayments_by_project, user_projects
 from app.domains.dashboard.metrics.service import metrics_service
+from app.domains.identity.models import User
 
 MAX_LTV = 80
 MIN_MARGIN = 10
@@ -19,7 +20,11 @@ VERDICT_FACTORS = {"INVESTIR": 1.0, "VIGILANCE": 0.5}
 RISK_FACTORS = ((3, 1.0), (5, 0.75), (7, 0.5))
 RISKIEST_FACTOR = 0.25
 TIMES = " \u00d7 "
-KNOWN_BASE = "5 % du patrimoine (seuil ECSP art. 21-7)"
+KNOWN_BASE = (
+    "5 % du patrimoine suivi dans l'application (seuil ECSP art. 21-7 ; "
+    "déclarez votre patrimoine global dans les Réglages)"
+)
+DECLARED_BASE = "5 % du patrimoine global déclaré (seuil ECSP art. 21-7)"
 UNKNOWN_BASE = "1 000 € (seuil ECSP art. 21-7, patrimoine inconnu)"
 CAPPED = "pour garder le crowdfunding sous 10 % du patrimoine (capacité à supporter des pertes, art. 21-5)"
 
@@ -94,16 +99,24 @@ class Exposure:
     cash: float = 0.0
     crowdfunding: float = 0.0
     platforms: list[str] = field(default_factory=list)
+    declared: bool = False
 
 
 async def portfolio_exposure(db: AsyncSession, user_id: uuid.UUID) -> Exposure:
-    """Patrimoine de l'utilisateur ; les plateformes de ses projets servent de zones géographiques."""
+    """Patrimoine global déclaré par l'utilisateur, à défaut celui suivi dans l'application.
+
+    Les plateformes de ses projets servent de zones géographiques.
+    """
     metrics = await metrics_service.get_user_dashboard_metrics(db, str(user_id), currency="EUR", days=0)
     cash = float(metrics.get("available_liquidity") or 0.0)
     projects = await user_projects(db, user_id)
     crowdfunding = capital_outstanding(projects, await repayments_by_project(db, [p.id for p in projects]))
+    platforms = [project.platform for project in projects]
+    user = await db.get(User, user_id)
+    if user is not None and user.declared_net_worth_eur is not None:
+        return Exposure(float(user.declared_net_worth_eur), cash, crowdfunding, platforms, declared=True)
     total = float(metrics.get("total_value") or 0.0) + cash + crowdfunding
-    return Exposure(total, cash, crowdfunding, [project.platform for project in projects])
+    return Exposure(total, cash, crowdfunding, platforms)
 
 
 def _allocation(exposure: Exposure) -> float:
@@ -199,7 +212,7 @@ def suggest_investment(data: dict[str, Any], exposure: Exposure) -> dict[str, An
     amount = max(0.0, min(amount, room))
     suggested = int(amount // TICKET) * TICKET
     data["suggested_investment"] = suggested
-    origin = KNOWN_BASE if exposure.total > 0 else UNKNOWN_BASE
+    origin = (DECLARED_BASE if exposure.declared else KNOWN_BASE) if exposure.total > 0 else UNKNOWN_BASE
     steps = TIMES.join(f"{factor:g} ({label})".replace(".", ",") for factor, label in factors)
     explanation = f"Montant suggéré : {_euros(suggested)} — {origin} = {_euros(base)}{TIMES}{steps}"
     if exposure.total > 0 and room <= amount:

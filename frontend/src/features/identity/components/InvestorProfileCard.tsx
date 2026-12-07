@@ -33,12 +33,14 @@ export default function InvestorProfileCard() {
   const [tmiRate, setTmiRate] = useState('')
   const [riskProfile, setRiskProfile] = useState('')
   const [monthlyDca, setMonthlyDca] = useState('')
+  const [netWorth, setNetWorth] = useState('')
 
   useEffect(() => {
     if (profile.data) {
       setTmiRate(profile.data.tmi_rate != null ? String(profile.data.tmi_rate) : '')
       setRiskProfile(profile.data.risk_profile ?? '')
       setMonthlyDca(profile.data.monthly_dca_eur != null ? String(profile.data.monthly_dca_eur) : '')
+      setNetWorth(profile.data.declared_net_worth_eur != null ? String(profile.data.declared_net_worth_eur) : '')
     }
   }, [profile.data])
 
@@ -50,10 +52,15 @@ export default function InvestorProfileCard() {
         return
       }
     }
+    if (netWorth !== '' && !(Number(netWorth) >= 0)) {
+      toast({ title: 'Montant invalide', description: 'Le patrimoine global doit être un montant positif ou nul.', variant: 'destructive' })
+      return
+    }
     update.mutate({
       tmi_rate: tmiRate === '' ? null : Number(tmiRate),
       risk_profile: riskProfile === '' ? null : (riskProfile as RiskProfile),
       monthly_dca_eur: monthlyDca === '' ? null : Number(monthlyDca),
+      declared_net_worth_eur: netWorth === '' ? null : Number(netWorth),
     })
   }
 
@@ -127,6 +134,20 @@ export default function InvestorProfileCard() {
                   onChange={(e) => setMonthlyDca(e.target.value)}
                 />
                 <p className="text-xs text-muted-foreground">Pré-remplit les simulateurs de projection</p>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="netWorth">Patrimoine global (€)</Label>
+                <Input
+                  id="netWorth"
+                  type="number"
+                  min={0}
+                  step={1000}
+                  inputMode="decimal"
+                  placeholder="ex : 250000"
+                  value={netWorth}
+                  onChange={(e) => setNetWorth(e.target.value)}
+                />
+                <p className="text-xs text-muted-foreground">Tout votre patrimoine, y compris hors application (comptes, livrets, immobilier…) : base du montant conseillé par l’Audit Lab</p>
               </div>
             </div>
             <Button onClick={save} disabled={update.isPending}>

@@ -6157,6 +6157,8 @@ export interface components {
             risk_profile?: string | null;
             /** Monthly Dca Eur */
             monthly_dca_eur?: number | null;
+            /** Declared Net Worth Eur */
+            declared_net_worth_eur?: number | null;
             /** Created At */
             created_at: string;
         };
@@ -6181,6 +6183,8 @@ export interface components {
             risk_profile?: ("conservative" | "moderate" | "aggressive") | null;
             /** Monthly Dca Eur */
             monthly_dca_eur?: number | null;
+            /** Declared Net Worth Eur */
+            declared_net_worth_eur?: number | null;
         };
         /**
          * ProfitTakingParams

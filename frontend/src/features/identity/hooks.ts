@@ -12,6 +12,7 @@ const toInvestorProfile = (profile: Profile): InvestorProfile => ({
   tmi_rate: profile.tmi_rate ?? null,
   risk_profile: (profile.risk_profile as RiskProfile | null | undefined) ?? null,
   monthly_dca_eur: profile.monthly_dca_eur ?? null,
+  declared_net_worth_eur: profile.declared_net_worth_eur ?? null,
 })
 
 export function useInvestorProfile(staleTime: number) {

@@ -54,3 +54,10 @@ def test_the_amount_is_explained() -> None:
     explanation = _suggest(verdict="VIGILANCE")["points_vigilance"][0]
     assert explanation.startswith("Montant suggéré : 2 500 €")
     assert "ECSP" in explanation
+
+
+def test_the_explanation_says_which_wealth_was_used() -> None:
+    declared = _suggest(Exposure(total=100_000.0, declared=True))["points_vigilance"][0]
+    tracked = _suggest()["points_vigilance"][0]
+    assert "patrimoine global déclaré" in declared
+    assert "déclarez votre patrimoine global dans les Réglages" in tracked

@@ -16,6 +16,7 @@ export const PROFILE = {
   tmi_rate: 0.3,
   risk_profile: 'moderate',
   monthly_dca_eur: 250,
+  declared_net_worth_eur: null,
   created_at: '2026-01-10T08:00:00Z',
 }
 

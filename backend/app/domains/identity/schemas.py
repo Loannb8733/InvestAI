@@ -85,6 +85,7 @@ class ProfileResponse(BaseModel):
     tmi_rate: float | None = None
     risk_profile: str | None = None
     monthly_dca_eur: float | None = None
+    declared_net_worth_eur: float | None = None
     created_at: str
 
 
@@ -99,6 +100,7 @@ class ProfileUpdate(BaseModel):
     tmi_rate: float | None = None
     risk_profile: Literal["conservative", "moderate", "aggressive"] | None = None
     monthly_dca_eur: float | None = Field(None, ge=0, le=99_999_999.99)
+    declared_net_worth_eur: float | None = Field(None, ge=0, le=999_999_999_999.99)
 
     @field_validator("tmi_rate")
     @classmethod

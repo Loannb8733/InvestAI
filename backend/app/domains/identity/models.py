@@ -44,6 +44,7 @@ class User(Base):
     tmi_rate: Mapped[Decimal | None] = mapped_column(Numeric(4, 3), nullable=True)
     risk_profile: Mapped[str | None] = mapped_column(String(20), nullable=True)
     monthly_dca_eur: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True)
+    declared_net_worth_eur: Mapped[Decimal | None] = mapped_column(Numeric(14, 2), nullable=True)
     password_reset_token: Mapped[str | None] = mapped_column(String(255), nullable=True)
     password_reset_expires: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     token_version: Mapped[int] = mapped_column(Integer, default=0, nullable=False, server_default="0")
