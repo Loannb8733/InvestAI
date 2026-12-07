@@ -1,12 +1,12 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { formatCurrency } from '@/lib/utils'
+import { counted, formatCurrency, formatPercent } from '@/lib/utils'
 import { BarChart3, Calendar, PiggyBank, RefreshCw, Shield, Trash2, TrendingUp } from 'lucide-react'
 import type { Goal } from '../types'
-import { priorityBadge, strategyLabel } from './badges'
-import { ProjectionChart } from './ProjectionChart'
-import { ScenarioCard } from './ScenarioCard'
+import { priorityBadge } from './badges'
+import { GoalPlanner } from './GoalPlanner'
+import { strategyOf } from './scenario'
 
 interface GoalCardProps {
   goal: Goal
@@ -18,6 +18,7 @@ interface GoalCardProps {
 }
 
 export function GoalCard({ goal, isExpanded, isSyncing, onToggle, onSync, onDelete }: GoalCardProps) {
+  const quoted = `« ${goal.name} »`
   return (
     <Card elevation="raised" className="overflow-hidden">
       <CardHeader className="pb-2">
@@ -37,17 +38,30 @@ export function GoalCard({ goal, isExpanded, isSyncing, onToggle, onSync, onDele
             )}
             {priorityBadge(goal.priority)}
             <span className="text-xs font-normal text-muted-foreground">
-              {strategyLabel(goal.strategy_type)}
+              {`Stratégie ${strategyOf(goal.strategy_type).adjective}`}
             </span>
           </span>
           <div className="flex gap-1">
-            <Button variant="ghost" size="sm" className="h-7 w-7 p-0" onClick={onToggle}>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-7 w-7 p-0"
+              aria-label={`Voir la projection de ${quoted}`}
+              aria-expanded={isExpanded}
+              onClick={onToggle}
+            >
               <BarChart3 className="h-3 w-3" />
             </Button>
-            <Button variant="ghost" size="sm" className="h-7 w-7 p-0" onClick={onSync}>
+            <Button variant="ghost" size="sm" className="h-7 w-7 p-0" aria-label={`Synchroniser ${quoted}`} onClick={onSync}>
               <RefreshCw className={`h-3 w-3 ${isSyncing ? 'animate-spin' : ''}`} />
             </Button>
-            <Button variant="ghost" size="sm" className="h-7 w-7 p-0 text-destructive" onClick={onDelete}>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-7 w-7 p-0 text-destructive"
+              aria-label={`Supprimer ${quoted}`}
+              onClick={onDelete}
+            >
               <Trash2 className="h-3 w-3" />
             </Button>
           </div>
@@ -56,8 +70,8 @@ export function GoalCard({ goal, isExpanded, isSyncing, onToggle, onSync, onDele
       <CardContent className="space-y-3">
         <div>
           <div className="flex justify-between text-sm mb-1">
-            <span className="font-medium">{formatCurrency(goal.current_amount)}</span>
-            <span className="text-muted-foreground">{formatCurrency(goal.target_amount)}</span>
+            <span className="font-medium">{formatCurrency(goal.current_amount, goal.currency)}</span>
+            <span className="text-muted-foreground">{formatCurrency(goal.target_amount, goal.currency)}</span>
           </div>
           <div className="h-3 bg-muted rounded-full overflow-hidden">
             <div
@@ -69,7 +83,7 @@ export function GoalCard({ goal, isExpanded, isSyncing, onToggle, onSync, onDele
             />
           </div>
           <div className="flex justify-between mt-1">
-            <p className="text-xs text-muted-foreground">{goal.progress_percent}%</p>
+            <p className="text-xs text-muted-foreground">{formatPercent(goal.progress_percent, 1)}</p>
           </div>
         </div>
 
@@ -77,21 +91,20 @@ export function GoalCard({ goal, isExpanded, isSyncing, onToggle, onSync, onDele
           {goal.days_remaining !== null && (
             <span className="flex items-center gap-1">
               <Calendar className="h-3 w-3" />
-              {goal.days_remaining}j restants
+              {counted(goal.days_remaining, 'jour restant', 'jours restants')}
             </span>
           )}
           {goal.monthly_needed !== null && (
             <span className="flex items-center gap-1">
               <TrendingUp className="h-3 w-3" />
-              {formatCurrency(goal.monthly_needed)}/mois nécessaire
+              {`${formatCurrency(goal.monthly_needed, goal.currency)}/mois nécessaires sans rendement`}
             </span>
           )}
         </div>
 
         {isExpanded && (
-          <div className="pt-2 border-t border-border/50 space-y-4">
-            <ScenarioCard goal={goal} />
-            <ProjectionChart goalId={goal.id} color={goal.color} />
+          <div className="pt-2 border-t border-border/50">
+            <GoalPlanner goal={goal} />
           </div>
         )}
       </CardContent>

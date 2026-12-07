@@ -35,14 +35,9 @@
   ],
   "toasts": [
     {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    },
-    {
       "variant": "destructive",
-      "title": "Erreur",
-      "description": "Impossible d'enregistrer le scénario."
+      "title": "Scénario non enregistré",
+      "description": "Le serveur n’a pas répondu. Réessaie dans un instant."
     }
   ],
   "dialogOpen": true

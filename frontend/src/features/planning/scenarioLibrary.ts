@@ -31,7 +31,7 @@ export function useScenarioLibrary(snapshot: SimulationSnapshot) {
     if (!name) return
     const payload = buildScenarioPayload(saveKind, name, snapshot)
     if (!payload) {
-      toast({ variant: 'destructive', title: 'Erreur', description: "Lancez d'abord un calcul avant de sauvegarder." })
+      toast({ variant: 'destructive', title: 'Scénario non enregistré', description: 'Lance d’abord un calcul avant de sauvegarder.' })
       return
     }
     saveMutation.mutate(payload)

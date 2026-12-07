@@ -13,9 +13,3 @@ export const priorityBadge = (p: string) => {
   if (p === 'low') return <Badge variant="outline" className="text-[10px] px-1.5">Basse</Badge>
   return null
 }
-
-export const strategyLabel = (s: string) => {
-  if (s === 'aggressive') return 'Agressif'
-  if (s === 'conservative') return 'Conservateur'
-  return 'Modéré'
-}

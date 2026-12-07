@@ -2,6 +2,8 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { toast } from '@/hooks/use-toast'
 import { queryKeys } from '@/lib/queryKeys'
 import { apiClient, type Schema } from '@/shared/api/client'
+import { clientErrorMessage, validationMessage } from '@/shared/api/errors'
+import { failed, SILENT } from './notify'
 import type {
   DCAResult,
   DcaParams,
@@ -15,8 +17,6 @@ import type {
 } from './types'
 
 const MONTE_CARLO_TIMEOUT_MS = 120000
-
-const failed = (description: string) => () => toast({ variant: 'destructive', title: 'Erreur', description })
 
 function fireBody(p: FireParams): Schema<'FIREProbabilisticParameters'> {
   return {
@@ -44,73 +44,74 @@ function monteCarloQuery(p: MonteCarloParams) {
 export function useFireRun(onDone: (data: FIREProbResult) => void) {
   return useMutation({
     mutationFn: (p: FireParams) =>
-      apiClient.post('/simulations/fire-probabilistic', { body: fireBody(p) }) as unknown as Promise<FIREProbResult>,
+      apiClient.post('/simulations/fire-probabilistic', { body: fireBody(p), ...SILENT }) as unknown as Promise<FIREProbResult>,
     onSuccess: (data) => {
       onDone(data)
       toast({ title: 'Simulation FIRE calculée' })
     },
-    onError: failed('Impossible de calculer le FIRE.'),
+    onError: failed('FIRE non calculé', validationMessage),
   })
 }
 
 export function useProjectionRun(onDone: (data: ProjectionResult) => void) {
   return useMutation({
     mutationFn: (body: ProjectionParams) =>
-      apiClient.post('/simulations/projection', { body }) as unknown as Promise<ProjectionResult>,
+      apiClient.post('/simulations/projection', { body, ...SILENT }) as unknown as Promise<ProjectionResult>,
     onSuccess: (data) => {
       onDone(data)
       toast({ title: 'Projection calculée' })
     },
-    onError: failed('Impossible de calculer la projection.'),
+    onError: failed('Projection non calculée', validationMessage),
   })
 }
 
 export function useMonteCarloRun(onDone: (data: MonteCarloData, applied: MonteCarloParams) => void) {
   return useMutation({
     mutationFn: (p: MonteCarloParams) =>
-      apiClient.get('/analytics/monte-carlo', { query: monteCarloQuery(p), timeout: MONTE_CARLO_TIMEOUT_MS }),
+      apiClient.get('/analytics/monte-carlo', { query: monteCarloQuery(p), timeout: MONTE_CARLO_TIMEOUT_MS, ...SILENT }),
     onSuccess: (data, applied) => {
       onDone(data, applied)
       toast({ title: 'Simulation Monte Carlo calculée' })
     },
-    onError: failed('Impossible de calculer le Monte Carlo.'),
+    onError: failed('Monte Carlo non calculé', validationMessage),
   })
 }
 
 export function useDcaRun(onDone: (data: DCAResult) => void) {
   return useMutation({
     mutationFn: (body: DcaParams) =>
-      apiClient.post('/simulations/dca', { body: body as Schema<'DCAParameters'> }) as unknown as Promise<DCAResult>,
+      apiClient.post('/simulations/dca', { body: body as Schema<'DCAParameters'>, ...SILENT }) as unknown as Promise<DCAResult>,
     onSuccess: (data) => {
       onDone(data)
       toast({ title: 'Simulation DCA calculée' })
     },
-    onError: failed('Impossible de simuler le DCA.'),
+    onError: failed('DCA non simulé', validationMessage),
   })
 }
 
 export function useSaveScenario(onDone: () => void) {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (body: ScenarioPayload) => apiClient.post('/simulations', { body }),
+    mutationFn: (body: ScenarioPayload) => apiClient.post('/simulations', { body, ...SILENT }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.simulations.all })
       onDone()
       toast({ title: 'Scénario enregistré' })
     },
-    onError: failed("Impossible d'enregistrer le scénario."),
+    onError: failed('Scénario non enregistré', validationMessage),
   })
 }
 
 export function useDeleteScenario(onDone: (id: string) => void) {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (id: string) => apiClient.delete('/simulations/{simulation_id}', { path: { simulation_id: id } }),
+    mutationFn: (id: string) =>
+      apiClient.delete('/simulations/{simulation_id}', { path: { simulation_id: id }, ...SILENT }),
     onSuccess: (_data, id) => {
       queryClient.invalidateQueries({ queryKey: queryKeys.simulations.all })
       onDone(id)
       toast({ title: 'Scénario supprimé' })
     },
-    onError: failed('Impossible de supprimer le scénario.'),
+    onError: failed('Scénario non supprimé', clientErrorMessage),
   })
 }

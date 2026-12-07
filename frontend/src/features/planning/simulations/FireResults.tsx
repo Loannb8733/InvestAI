@@ -1,5 +1,6 @@
 import { CheckCircle, Clock, DollarSign, Flame, Percent, Target } from 'lucide-react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { formatPercent } from '@/lib/utils'
 import type { FIREProbResult } from '../types'
 
 interface Props {
@@ -62,12 +63,11 @@ export default function FireResults({ result, formatCurrency }: Props) {
           <div className="flex items-center justify-between">
             <p className="text-sm font-medium flex items-center gap-1.5">
               <Percent className="h-4 w-4" />
-              Survie post-FIRE : {(result.survival_prob_30y * 100).toFixed(1)} % sur 30
-              ans de retraits
+              Survie post-FIRE : {formatPercent(result.survival_prob_30y * 100, 1)} sur 30 ans de retraits
             </p>
           </div>
           <p className="mt-1 text-xs text-muted-foreground">
-            Simulation séparée façon Trinity study : départ au nombre FIRE, retraits de vos
+            Simulation séparée, sur le modèle de l’étude Trinity : départ au nombre FIRE, retraits de tes
             dépenses indexées sur l'inflation pendant 30 ans, sans aucune épargne. C'est le
             pourcentage de trajectoires où le capital n'est jamais épuisé.
           </p>
@@ -76,14 +76,14 @@ export default function FireResults({ result, formatCurrency }: Props) {
         {result.prob_by_year[0]?.prob === 1 && (
           <div className="flex items-center gap-2 p-4 rounded-lg bg-gain/20 text-gain">
             <CheckCircle className="h-5 w-5" />
-            <span className="font-medium">Félicitations ! Votre portefeuille atteint déjà le nombre FIRE.</span>
+            <span className="font-medium">Félicitations ! Ton portefeuille atteint déjà le nombre FIRE.</span>
           </div>
         )}
 
         <div className="space-y-2">
           <div className="flex justify-between text-sm">
             <span>Progression vers le nombre FIRE</span>
-            <span>{progress.toFixed(1)}%</span>
+            <span>{formatPercent(progress, 1)}</span>
           </div>
           <div className="h-3 bg-muted rounded-full overflow-hidden">
             <div className="h-full bg-gain transition-all" style={{ width: `${progress}%` }} />

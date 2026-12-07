@@ -194,7 +194,7 @@ describe('SimulationsPage — traduction des paramètres FIRE', () => {
 
     fireEvent.click(await screen.findByRole('button', { name: /Simuler \(1 000 trajectoires\)/i }))
 
-    expect(await screen.findByText(/Pré-rempli depuis votre profil investisseur/i)).toBeInTheDocument()
+    expect(await screen.findByText(/Pré-rempli depuis ton profil investisseur/i)).toBeInTheDocument()
   })
 })
 
@@ -242,8 +242,8 @@ describe('SimulationsPage — les trois autres onglets', () => {
     fireEvent.click(screen.getByRole('button', { name: /Simuler \(5 000 chemins\)/i }))
     await waitFor(() => expect(sent('/analytics/monte-carlo')).toBeDefined())
 
-    expect(await screen.findByText('-32%')).toBeInTheDocument()
-    expect(screen.getByText('+34%')).toBeInTheDocument()
+    expect(await screen.findByText('-32 %')).toBeInTheDocument()
+    expect(screen.getByText('+34 %')).toBeInTheDocument()
     expect(screen.queryByText(/32[.,]4/)).not.toBeInTheDocument()
   })
 

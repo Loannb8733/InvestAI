@@ -11,6 +11,7 @@ interface Props {
   applied: MonteCarloParams | null
   mutation: Runner<MonteCarloParams>
   formatCurrency: (v: number) => string
+  userCurrency: string
   onSave: () => void
 }
 

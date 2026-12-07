@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import EmptyState from '@/components/ui/empty-state'
 import QueryErrorState from '@/components/ui/query-error-state'
 import { Plus, Target } from 'lucide-react'
+import { RETRY_LATER } from '@/features/planning/notify'
 import { useGoals } from '@/features/planning/queries'
 import type { Goal } from '@/features/planning/types'
 import { useDeleteGoal, useSyncGoal } from '@/features/planning/goalMutations'
@@ -17,7 +18,7 @@ export default function GoalsPage() {
   const [showAdd, setShowAdd] = useState(false)
   const [deleteTarget, setDeleteTarget] = useState<Goal | null>(null)
   const [expandedGoal, setExpandedGoal] = useState<string | null>(null)
-  const { data: goals = [], isLoading, error: goalsError, refetch: refetchGoals } = useGoals()
+  const { data: goals = [], isLoading, isError: goalsError, refetch: refetchGoals } = useGoals()
   const form = useGoalForm(() => setShowAdd(false))
   const { sync, syncing } = useSyncGoal()
   const deleteMutation = useDeleteGoal()
@@ -38,7 +39,13 @@ export default function GoalsPage() {
   }
 
   if (goalsError) {
-    return <QueryErrorState error={goalsError} onRetry={refetchGoals} title="Impossible de charger les objectifs" />
+    return (
+      <QueryErrorState
+        onRetry={refetchGoals}
+        title="Impossible de charger tes objectifs"
+        description={RETRY_LATER}
+      />
+    )
   }
 
   return (

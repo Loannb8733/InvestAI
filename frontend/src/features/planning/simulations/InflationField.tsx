@@ -1,7 +1,7 @@
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { INFLATION_BY_CURRENCY } from '../inflation'
+import { formatRate, INFLATION_BY_CURRENCY, suggestedInflationHint } from '../inflation'
 
 interface Props {
   id: string
@@ -35,13 +35,13 @@ export default function InflationField({ id, value, onChange, userCurrency }: Pr
           <SelectContent>
             {Object.entries(INFLATION_BY_CURRENCY).map(([code, info]) => (
               <SelectItem key={code} value={code}>
-                {code} ({info.rate}%)
+                {code} ({formatRate(info.rate)})
               </SelectItem>
             ))}
           </SelectContent>
         </Select>
       </div>
-      <p className="text-xs text-muted-foreground">Taux auto-suggéré pour {userCurrency}</p>
+      <p className="text-xs text-muted-foreground">{suggestedInflationHint(userCurrency)}</p>
     </div>
   )
 }

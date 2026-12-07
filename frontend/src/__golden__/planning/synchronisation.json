@@ -25,14 +25,9 @@
     ],
     "toasts": [
       {
-        "title": "Erreur serveur",
-        "description": "boom",
-        "variant": "destructive"
-      },
-      {
         "variant": "destructive",
-        "title": "Erreur",
-        "description": "Impossible de synchroniser l'objectif"
+        "title": "Objectif non synchronisé",
+        "description": "Le serveur n’a pas répondu. Réessaie dans un instant."
       }
     ]
   }

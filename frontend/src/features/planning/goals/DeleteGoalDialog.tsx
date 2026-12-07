@@ -23,7 +23,7 @@ export function DeleteGoalDialog({ target, onClose, onConfirm }: DeleteGoalDialo
         <AlertDialogHeader>
           <AlertDialogTitle>Supprimer cet objectif ?</AlertDialogTitle>
           <AlertDialogDescription>
-            Vous êtes sur le point de supprimer l'objectif{' '}
+            Tu es sur le point de supprimer l’objectif{' '}
             <strong>{target?.name}</strong>. Cette action est irréversible.
           </AlertDialogDescription>
         </AlertDialogHeader>

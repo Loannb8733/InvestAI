@@ -50,7 +50,13 @@ function ScenarioRow({ sim, selectedIds, firstSelectedKind, toggle, onDelete }: 
 
 function ScenarioListBody({ scenarios, isLoading, error, refetch, ...rows }: Props) {
   if (error) {
-    return <QueryErrorState error={error} onRetry={refetch} title="Impossible de charger les scénarios" />
+    return (
+      <QueryErrorState
+        onRetry={refetch}
+        title="Impossible de charger les scénarios"
+        description="Tes scénarios n’ont pas pu être chargés. Réessaie dans un instant."
+      />
+    )
   }
   if (isLoading) {
     return (
@@ -63,7 +69,7 @@ function ScenarioListBody({ scenarios, isLoading, error, refetch, ...rows }: Pro
   if (scenarios.length === 0) {
     return (
       <div className="py-8 text-center text-sm text-muted-foreground">
-        Aucun scénario enregistré pour le moment. Lancez un calcul puis cliquez sur
+        Aucun scénario enregistré pour le moment. Lance un calcul puis clique sur
         «&nbsp;Sauvegarder ce scénario&nbsp;».
       </div>
     )
@@ -75,7 +81,7 @@ function ScenarioListBody({ scenarios, isLoading, error, refetch, ...rows }: Pro
       ))}
       {rows.selectedIds.length === 1 && (
         <p className="pt-1 text-xs text-muted-foreground">
-          Sélectionnez un second scénario{' '}
+          Sélectionne un second scénario{' '}
           {rows.firstSelectedKind ? `de type ${SCENARIO_KIND_META[rows.firstSelectedKind].label} ` : ''}
           pour lancer la comparaison.
         </p>
@@ -93,7 +99,7 @@ export default function SavedScenarios(props: Props) {
           Scénarios enregistrés
         </CardTitle>
         <CardDescription>
-          Sauvegardez vos calculs pour les retrouver plus tard, puis sélectionnez 2 scénarios du
+          Sauvegarde tes calculs pour les retrouver plus tard, puis sélectionne 2 scénarios du
           même type pour les comparer côte à côte.
         </CardDescription>
       </CardHeader>

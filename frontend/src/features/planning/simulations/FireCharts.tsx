@@ -1,6 +1,7 @@
 import { ResponsiveLine, type CommonCustomLayerProps, type LineSeries } from '@nivo/line'
 import { useNivoTheme } from '@/components/charts/nivo-theme'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { formatPercent } from '@/lib/utils'
 import type { FIREProbResult } from '../types'
 
 interface Props {
@@ -22,7 +23,7 @@ export function FireProbabilityChart({ result }: Pick<Props, 'result'>) {
       <CardHeader>
         <CardTitle>Probabilité d'être FIRE, année par année</CardTitle>
         <CardDescription>
-          Probabilité CUMULÉE d'avoir atteint le nombre FIRE (une fois atteint, l'état est
+          Probabilité cumulée d’avoir atteint le nombre FIRE (une fois atteint, l’état est
           acquis) — {result.n_paths.toLocaleString('fr-FR')} trajectoires simulées.
         </CardDescription>
       </CardHeader>
@@ -51,7 +52,7 @@ export function FireProbabilityChart({ result }: Pick<Props, 'result'>) {
               return (
                 <div className="rounded-lg border border-border bg-popover px-3 py-2 shadow-md">
                   <p className="mb-1 text-xs text-muted-foreground">En {year}</p>
-                  <span className="font-mono text-sm tabular-nums">{(point.prob * 100).toFixed(1)} %</span>
+                  <span className="font-mono text-sm tabular-nums">{formatPercent(point.prob * 100, 1)}</span>
                   <span className="ml-1 text-xs text-muted-foreground">de chances d'avoir atteint le FIRE</span>
                 </div>
               )

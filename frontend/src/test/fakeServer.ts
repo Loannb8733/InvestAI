@@ -1,6 +1,6 @@
 import { AxiosError, AxiosHeaders, type AxiosAdapter, type InternalAxiosRequestConfig } from 'axios'
 
-export type Call = { method: string; url: string; params?: unknown; body?: unknown }
+export type Call = { method: string; url: string; params?: unknown; body?: unknown; timeout?: number }
 export type Reply = { status: number; data?: unknown }
 export type Handler = (config: InternalAxiosRequestConfig) => Reply
 
@@ -12,7 +12,7 @@ function formFields(form: FormData) {
   return Object.fromEntries([...form.entries()].map(([key, value]) => [key, value instanceof File ? value.name : value]))
 }
 
-export function createFakeServer() {
+export function createFakeServer({ recordTimeout = false } = {}) {
   const calls: Call[] = []
   const routes: Record<string, Handler> = {}
 
@@ -23,6 +23,7 @@ export function createFakeServer() {
     if (config.params && Object.keys(config.params).length > 0) call.params = config.params
     if (config.data instanceof FormData) call.body = formFields(config.data)
     else if (config.data !== undefined) call.body = JSON.parse(String(config.data))
+    if (recordTimeout) call.timeout = config.timeout
     calls.push(call)
     const handler = routes[`${method} ${url}`]
     const reply = handler ? handler(config) : { status: 404, data: { detail: 'Not Found' } }

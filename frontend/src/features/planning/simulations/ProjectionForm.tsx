@@ -24,7 +24,7 @@ export default function ProjectionForm({ params, setParams, mutation, userCurren
           <LineChart className="h-5 w-5 text-accent" />
           Projection de portefeuille
         </CardTitle>
-        <CardDescription>Projetez la croissance de votre portefeuille dans le temps.</CardDescription>
+        <CardDescription>Projette la croissance de ton portefeuille dans le temps.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="grid grid-cols-2 gap-4">

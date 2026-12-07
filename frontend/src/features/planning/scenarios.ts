@@ -95,9 +95,9 @@ export const SCENARIO_FIELDS: Record<ScenarioKind, { params: ScenarioField[]; re
       { key: 'dca_p50', label: 'Médiane DCA', format: 'currency' },
       { key: 'dca_p10', label: 'DCA p10', format: 'currency' },
       { key: 'dca_p90', label: 'DCA p90', format: 'currency' },
-      { key: 'lumpsum_p50', label: 'Médiane Lump Sum', format: 'currency' },
+      { key: 'lumpsum_p50', label: 'Médiane en une fois', format: 'currency' },
       { key: 'return_percent', label: 'Rendement DCA (médiane)', format: 'percent' },
-      { key: 'prob_dca_beats_ls', label: 'Prob. DCA > Lump Sum', format: 'percent' },
+      { key: 'prob_dca_beats_ls', label: 'Prob. DCA meilleur qu’en une fois', format: 'percent' },
     ],
   },
 }

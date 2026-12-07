@@ -1,15 +1,15 @@
 {
   "form": [
     "Nouvel objectif",
-    "Définissez un objectif financier avec stratégie et échéance",
+    "Définis un objectif financier, sa stratégie et son échéance.",
     "Type d'objectif",
-    "Épargne de Sécurité (cash/stables)",
+    "Épargne de sécurité (liquidités, stablecoins)",
     "Nom",
     "Montant cible (€)",
     "Date limite",
     "Priorité",
     "Moyenne",
-    "Les objectifs d'épargne utilisent une stratégie conservatrice et ne comptent que la liquidité (cash, stablecoins).",
+    "Un objectif d’épargne suit une stratégie prudente et ne compte que tes liquidités (espèces, stablecoins).",
     "Couleur",
     "Créer",
     "Fermer"
@@ -20,11 +20,12 @@
       "url": "/goals",
       "body": {
         "name": "Coussin voiture",
-        "goal_type": "savings",
+        "goal_type": "SAVINGS",
         "target_amount": 4500,
+        "currency": "EUR",
         "deadline_date": "2027-09-30",
-        "priority": "medium",
-        "strategy_type": "conservative",
+        "priority": "MEDIUM",
+        "strategy_type": "CONSERVATIVE",
         "color": "#34d399"
       }
     },

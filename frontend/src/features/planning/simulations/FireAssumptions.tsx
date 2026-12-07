@@ -1,5 +1,6 @@
 import { Info } from 'lucide-react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { formatPercent } from '@/lib/utils'
 import type { FIREProbResult } from '../types'
 
 interface Props {
@@ -7,7 +8,7 @@ interface Props {
   formatCurrency: (v: number) => string
 }
 
-const rate = (value: number) => `${(value * 100).toFixed(1)} %`
+const rate = (value: number) => formatPercent(value * 100, 1)
 
 export default function FireAssumptions({ result, formatCurrency }: Props) {
   const a = result.assumptions
@@ -33,8 +34,8 @@ export default function FireAssumptions({ result, formatCurrency }: Props) {
           Hypothèses de la simulation
         </CardTitle>
         <CardDescription>
-          Toutes les hypothèses réellement appliquées par le moteur — modifiez les champs
-          ci-dessus pour tester votre propre scénario.
+          Toutes les hypothèses réellement appliquées par le moteur — modifie les champs
+          ci-dessus pour tester ton propre scénario.
         </CardDescription>
       </CardHeader>
       <CardContent>

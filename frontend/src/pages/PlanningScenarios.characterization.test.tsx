@@ -107,7 +107,7 @@ describe('Scénarios — liste', () => {
     const container = await open()
     fireEvent.click(scenarioBox(SCENARIOS[0].name))
     await pause(50)
-    const oneSelected = { text: visibleText(container).filter((l) => l.startsWith('Sélectionnez')), disabled: disabledControls(container) }
+    const oneSelected = { text: visibleText(container).filter((l) => l.startsWith('Sélectionne')), disabled: disabledControls(container) }
     fireEvent.click(scenarioBox(SCENARIOS[1].name))
     await until(shown('Comparaison de scénarios'))
     const table = screen.getByRole('table')

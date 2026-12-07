@@ -40,7 +40,7 @@ export default function DcaChart({ result, formatCurrency }: Props) {
   return (
     <Card elevation="raised">
       <CardHeader>
-        <CardTitle>DCA vs Lump Sum</CardTitle>
+        <CardTitle>Progressif (DCA) ou en une fois</CardTitle>
         <CardDescription>
           Trajectoires médianes sur {result.n_paths ?? 500} scénarios simulés —
           bande p10-p90 pour le DCA
@@ -70,7 +70,7 @@ export default function DcaChart({ result, formatCurrency }: Props) {
               const rows = [
                 { label: 'DCA (médiane)', value: point.current_value, color: cDca },
                 { label: 'DCA p10-p90', value: null, color: cDca },
-                { label: 'Lump Sum (médiane)', value: point.lump_sum_value, color: cLump },
+                { label: 'En une fois (médiane)', value: point.lump_sum_value, color: cLump },
                 { label: 'Capital investi', value: point.total_invested, color: cInvested },
               ]
               return (
@@ -104,7 +104,7 @@ export default function DcaChart({ result, formatCurrency }: Props) {
                 itemTextColor: color('--muted-foreground'),
                 data: [
                   { id: 'current_value', label: 'DCA (médiane)', color: cDca },
-                  { id: 'lump_sum_value', label: 'Lump Sum (médiane)', color: cLump },
+                  { id: 'lump_sum_value', label: 'En une fois (médiane)', color: cLump },
                   { id: 'total_invested', label: 'Capital investi', color: cInvested },
                 ],
               },
