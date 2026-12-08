@@ -17,8 +17,7 @@
       "5"
     ],
     "total": [
-      "100",
-      "%"
+      "100 %"
     ],
     "disabled": []
   },
@@ -34,11 +33,5 @@
       "timeout": 60000
     }
   ],
-  "toasts": [
-    {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    }
-  ]
+  "toasts": []
 }

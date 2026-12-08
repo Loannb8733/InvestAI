@@ -11,13 +11,9 @@
     "downloads": [],
     "toasts": [
       {
-        "title": "Erreur serveur",
-        "description": "boom",
-        "variant": "destructive"
-      },
-      {
-        "title": "Erreur lors du téléchargement",
-        "variant": "destructive"
+        "variant": "destructive",
+        "title": "Téléchargement impossible",
+        "description": "Le serveur n’a pas répondu. Réessaie dans un instant."
       }
     ],
     "disabled": []
@@ -34,8 +30,9 @@
     "downloads": [],
     "toasts": [
       {
-        "title": "Erreur lors du téléchargement",
-        "variant": "destructive"
+        "variant": "destructive",
+        "title": "Téléchargement impossible",
+        "description": "Ce rapport est introuvable sur le serveur. Réessaie plus tard."
       }
     ],
     "disabled": []

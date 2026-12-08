@@ -18,19 +18,15 @@
   ],
   "toasts": [
     {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    },
-    {
-      "title": "Erreur lors du calcul",
-      "variant": "destructive"
+      "variant": "destructive",
+      "title": "Rééquilibrage non calculé",
+      "description": "Le serveur n’a pas répondu. Réessaie dans un instant."
     }
   ],
   "downloads": [],
   "text": [
-    "100",
-    "%",
+    "Total :",
+    "100 %",
     "Définir comme cible",
     "Calculer"
   ],

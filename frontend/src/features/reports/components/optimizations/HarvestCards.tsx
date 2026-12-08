@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 import { AlertTriangle } from 'lucide-react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { formatCurrency } from '@/lib/utils'
 import type { HarvestRow } from '../../types'
 import HarvestTable from './HarvestTable'
+import { money } from './format'
 
 function Notice({ children }: { children: ReactNode }) {
   return (
@@ -26,42 +26,42 @@ export function CryptoHarvestCard({ rows, fiscalYear, netPlusValueYtd }: CryptoP
       <CardHeader>
         <CardTitle>Opportunités crypto</CardTitle>
         <CardDescription>
-          Art. 150 VH bis : les moins-values crypto ne s'imputent que sur les plus-values crypto
-          de la même année ({fiscalYear}) — aucun report possible. Économie plafonnée à la PV nette
-          imposable restante ({netPlusValueYtd !== null ? formatCurrency(netPlusValueYtd) : 'indisponible'} en {fiscalYear}).
+          Art. 150 VH bis : les moins-values crypto ne s’imputent que sur les plus-values crypto
+          de la même année ({fiscalYear}) — aucun report possible. Économie plafonnée à la plus-value nette
+          imposable restante ({netPlusValueYtd !== null ? money(netPlusValueYtd) : 'indisponible'} en {fiscalYear}).
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">
         {netPlusValueYtd !== null && netPlusValueYtd <= 0 && (
           <Notice>
-            Aucune PV crypto imposable en {fiscalYear} à compenser — les MV crypto ne se reportent pas.
-            Vendre ces positions maintenant n'apporterait aucune économie d'impôt.
+            Aucune plus-value crypto imposable en {fiscalYear} à compenser — les moins-values crypto ne se reportent pas.
+            Vendre ces positions maintenant n’apporterait aucune économie d’impôt.
           </Notice>
         )}
         {netPlusValueYtd === null && (
           <Notice>
-            Synthèse fiscale {fiscalYear} indisponible : le plafond d'imputation crypto ne peut pas
-            être calculé. Aucune économie n'est affichée pour éviter un chiffre surestimé.
+            Synthèse fiscale {fiscalYear} indisponible : le plafond d’imputation crypto ne peut pas
+            être calculé. Aucune économie n’est affichée pour éviter un chiffre surestimé.
           </Notice>
         )}
         <HarvestTable rows={rows} />
         <p className="text-xs text-muted-foreground">
-          Vendre contre un stablecoin ou du fiat uniquement (une cession crypto→crypto n'est pas un
-          fait générateur d'imposition et ne cristallise donc pas la moins-value).
-          Attention : c'est une cession imposable au sens de l'art. 150 VH bis.
+          Pour réaliser la moins-value, vends contre des euros ou une autre monnaie officielle : un échange
+          contre une autre crypto, stablecoins compris, est en sursis d’imposition et ne réalise rien.
+          La vente contre des euros est une cession imposable au sens de l’art. 150 VH bis.
         </p>
       </CardContent>
     </Card>
   )
 }
 
-export function TitresHarvestCard({ rows }: { rows: HarvestRow[] }) {
+export function TitresHarvestCard({ rows, rateText }: { rows: HarvestRow[]; rateText: string }) {
   return (
     <Card elevation="raised">
       <CardHeader>
         <CardTitle>Opportunités titres (actions, ETF…)</CardTitle>
         <CardDescription>
-          Positions en moins-value pouvant réduire votre impôt (flat tax 30 %)
+          Positions en moins-value pouvant réduire ton impôt ({rateText})
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">

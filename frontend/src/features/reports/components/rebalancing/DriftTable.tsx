@@ -1,9 +1,10 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { CRYPTO_CLASS_COLORS } from '@/lib/constants'
-import { formatCurrency } from '@/lib/utils'
+import { currencySymbol, formatCurrency } from '@/lib/utils'
 import type { RebalanceCategory } from '../../types'
+import { classLabel, percent, signedPercent } from './format'
 
-function DriftRow({ cat }: { cat: RebalanceCategory }) {
+function DriftRow({ cat, currency }: { cat: RebalanceCategory; currency: string }) {
   return (
     <tr className="border-b last:border-0">
       <td className="py-2 px-3 flex items-center gap-2">
@@ -11,28 +12,28 @@ function DriftRow({ cat }: { cat: RebalanceCategory }) {
           className="w-2.5 h-2.5 rounded-full"
           style={{ backgroundColor: CRYPTO_CLASS_COLORS[cat.category] || 'oklch(var(--muted-foreground))' }}
         />
-        {cat.label}
+        {classLabel(cat.category)}
       </td>
-      <td className="text-right py-2 px-3">{formatCurrency(cat.current_value)}</td>
-      <td className="text-right py-2 px-3">{cat.current_pct.toFixed(1)}%</td>
-      <td className="text-right py-2 px-3">{cat.target_pct.toFixed(1)}%</td>
+      <td className="text-right py-2 px-3">{formatCurrency(cat.current_value, currency)}</td>
+      <td className="text-right py-2 px-3">{percent(cat.current_pct)}</td>
+      <td className="text-right py-2 px-3">{percent(cat.target_pct)}</td>
       <td className={`text-right py-2 px-3 font-medium ${
         Math.abs(cat.drift_pct) < 3
           ? 'text-gain'
           : 'text-loss'
       }`}>
-        {cat.drift_pct > 0 ? '+' : ''}{cat.drift_pct.toFixed(1)}%
+        {signedPercent(cat.drift_pct)}
       </td>
       <td className={`text-right py-2 px-3 ${
         cat.drift_eur > 0 ? 'text-loss' : 'text-gain'
       }`}>
-        {cat.drift_eur > 0 ? '+' : ''}{formatCurrency(cat.drift_eur)}
+        {cat.drift_eur > 0 ? '+' : ''}{formatCurrency(cat.drift_eur, currency)}
       </td>
     </tr>
   )
 }
 
-export default function DriftTable({ categories }: { categories: RebalanceCategory[] }) {
+export default function DriftTable({ categories, currency }: { categories: RebalanceCategory[]; currency: string }) {
   return (
     <Card>
       <CardHeader>
@@ -48,12 +49,12 @@ export default function DriftTable({ categories }: { categories: RebalanceCatego
                 <th scope="col" className="text-right py-2 px-3">Actuel</th>
                 <th scope="col" className="text-right py-2 px-3">Cible</th>
                 <th scope="col" className="text-right py-2 px-3">Écart</th>
-                <th scope="col" className="text-right py-2 px-3">Écart EUR</th>
+                <th scope="col" className="text-right py-2 px-3">{`Écart (${currencySymbol(currency)})`}</th>
               </tr>
             </thead>
             <tbody>
               {categories.map((cat) => (
-                <DriftRow key={cat.category} cat={cat} />
+                <DriftRow key={cat.category} cat={cat} currency={currency} />
               ))}
             </tbody>
           </table>

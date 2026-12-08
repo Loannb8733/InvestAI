@@ -65,7 +65,7 @@ afterEach(() => {
 
 describe('Rapports — page et onglets', () => {
   it('ouvre l’onglet Exports par défaut', async () => {
-    const { container } = await openReports('/reports', shown('Historique des Transactions'))
+    const { container } = await openReports('/reports', shown('Historique des transactions'))
     await pause(200)
     await golden('vue_exports', { tab: selectedTab(), ...snapshot(container) })
   })
@@ -83,7 +83,7 @@ describe('Rapports — page et onglets', () => {
     await golden('liens_profonds', result)
   })
 
-  it('bascule d’onglet sans toucher l’adresse', async () => {
+  it('bascule d’onglet et l’inscrit dans l’adresse', async () => {
     await openReports('/reports?tab=fiscal', shown(/Synthèse fiscale/))
     await pause(200)
     const steps: Record<string, unknown>[] = []
@@ -99,7 +99,7 @@ describe('Rapports — page et onglets', () => {
 
 describe('Rapports — exports', () => {
   it('télécharge chaque export et bloque les boutons pendant le téléchargement', async () => {
-    await openReports('/reports', shown('Historique des Transactions'))
+    await openReports('/reports', shown('Historique des transactions'))
     await pause(200)
     const result: Record<string, unknown> = {}
     for (const [index, label] of LABELS.entries()) {
@@ -117,7 +117,7 @@ describe('Rapports — exports', () => {
   it('relaie un export en échec', async () => {
     routes['GET /reports/performance/pdf'] = failure
     routes['GET /reports/transactions/csv'] = () => ({ status: 404, data: { detail: 'Not Found' } })
-    await openReports('/reports', shown('Historique des Transactions'))
+    await openReports('/reports', shown('Historique des transactions'))
     await pause(200)
     const result: Record<string, unknown> = {}
     for (const [label, index] of [['Performance PDF (500)', 0], ['Transactions CSV (404)', 4]] as const) {

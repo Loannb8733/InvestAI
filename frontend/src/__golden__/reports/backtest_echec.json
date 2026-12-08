@@ -7,37 +7,29 @@
         "symbol": "BTC",
         "asset_type": "crypto",
         "monthly_amount": 100,
-        "start_year": 2021,
+        "start_year": 2022,
         "start_month": 1
       },
       "timeout": 120000
     }
   ],
-  "toasts": [
-    {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    },
-    {
-      "variant": "destructive",
-      "title": "Erreur de chargement",
-      "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
-    }
+  "toasts": [],
+  "result": [
+    "Backtest impossible",
+    "Le serveur n’a pas répondu. Réessaie dans un instant."
   ],
-  "result": [],
   "form": {
     "values": [
       "BTC",
       "100",
-      "2021"
+      "2022"
     ],
     "type": "Crypto",
     "names": [
-      "(sans nom)",
-      "(sans nom)",
-      "(sans nom)",
-      "(sans nom)"
+      "Symbole",
+      "Montant par mois (€)",
+      "Depuis",
+      "Type"
     ],
     "disabled": []
   }

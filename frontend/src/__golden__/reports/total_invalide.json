@@ -18,9 +18,8 @@
         "5"
       ],
       "total": [
-        "90",
-        "%",
-        "Doit être 100%"
+        "90 %",
+        "Le total doit faire 100 %"
       ],
       "disabled": [
         "Définir comme cible",
@@ -45,8 +44,7 @@
         "5"
       ],
       "total": [
-        "100",
-        "%"
+        "100 %"
       ],
       "disabled": []
     },
@@ -68,9 +66,8 @@
         "5"
       ],
       "total": [
-        "85",
-        "%",
-        "Doit être 100%"
+        "85 %",
+        "Le total doit faire 100 %"
       ],
       "disabled": [
         "Définir comme cible",
@@ -95,9 +92,8 @@
         "5"
       ],
       "total": [
-        "185",
-        "%",
-        "Doit être 100%"
+        "185 %",
+        "Le total doit faire 100 %"
       ],
       "disabled": [
         "Définir comme cible",
@@ -122,8 +118,7 @@
         "5"
       ],
       "total": [
-        "100",
-        "%"
+        "100 %"
       ],
       "disabled": []
     }

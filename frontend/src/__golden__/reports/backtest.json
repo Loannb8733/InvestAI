@@ -4,14 +4,14 @@
       "values": [
         "BTC",
         "100",
-        "2021"
+        "2022"
       ],
       "type": "Crypto",
       "names": [
-        "(sans nom)",
-        "(sans nom)",
-        "(sans nom)",
-        "(sans nom)"
+        "Symbole",
+        "Montant par mois (€)",
+        "Depuis",
+        "Type"
       ],
       "disabled": [
         "Lancer"
@@ -27,7 +27,7 @@
         "symbol": "BTC",
         "asset_type": "crypto",
         "monthly_amount": 100,
-        "start_year": 2021,
+        "start_year": 2022,
         "start_month": 1
       },
       "timeout": 120000
@@ -36,36 +36,34 @@
   "toasts": [],
   "text": [
     "Frais",
-    "Fiscalité TLH",
+    "Moins-values",
     "Revenus passifs",
     "Backtest DCA",
     "Configuration du backtest DCA",
-    "Simulez un investissement mensuel automatique sur un actif",
+    "Simule un investissement mensuel automatique sur un actif, sur les 5 dernières années au plus.",
     "Symbole",
     "Type",
     "Crypto",
-    "Montant/mois (EUR)",
+    "Montant par mois (€)",
     "Depuis",
     "Lancer",
     "Total investi",
-    "6 100,00 €",
-    "61",
+    "5 800,00 €",
+    "58",
     "mois",
     "Valeur actuelle",
-    "9 189,49 €",
+    "8 432,80 €",
     "Plus-value",
     "+",
-    "3 089,49 €",
-    "+",
-    "50.65",
-    "%",
+    "2 632,80 €",
+    "+45,39 %",
     "Prix moyen",
-    "55 468,02 €",
-    "vs",
+    "57 472,57 €",
+    "contre",
     "83 561,13 €",
-    "actuel",
-    "Evolution : investissement vs valeur",
-    "Courbe : invested 61 points, value 61 points (axe 12k€, repères 2021-10, 2022-08, 2023-06, 2024-04, 2025-02, 2025-12, 2026-10)"
+    "aujourd’hui",
+    "Évolution : montant investi et valeur",
+    "Courbe : invested 58 points, value 58 points (axe 12 000 €, repères janv. 2022, oct. 2022, juil. 2023, avr. 2024, janv. 2025, oct. 2025, juil. 2026)"
   ],
   "disabled": []
 }

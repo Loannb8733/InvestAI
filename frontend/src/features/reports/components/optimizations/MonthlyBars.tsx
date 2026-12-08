@@ -1,7 +1,7 @@
 import { ResponsiveBar } from '@nivo/bar'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { useNivoTheme } from '@/components/charts/nivo-theme'
-import { formatCurrency } from '@/lib/utils'
+import { axisMoney, money, monthLabel } from './format'
 
 interface Props {
   title: string
@@ -13,7 +13,7 @@ interface Props {
 export default function MonthlyBars({ title, byMonth, seriesKey, chartColor }: Props) {
   const { theme, color } = useNivoTheme()
   const monthlyData = Object.entries(byMonth ?? {}).map(([month, value]) => ({
-    month,
+    month: monthLabel(month),
     [seriesKey]: value,
   }))
 
@@ -36,12 +36,12 @@ export default function MonthlyBars({ title, byMonth, seriesKey, chartColor }: P
             enableLabel={false}
             enableGridY
             axisBottom={{ tickSize: 0, tickPadding: 8 }}
-            axisLeft={{ tickSize: 0, tickPadding: 6, format: (v) => `${v}€` }}
+            axisLeft={{ tickSize: 0, tickPadding: 6, format: axisMoney }}
             valueScale={{ type: 'linear' }}
             tooltip={({ indexValue, value }) => (
               <div className="rounded-lg border border-border bg-popover px-3 py-2 shadow-md">
                 <p className="mb-0.5 text-xs text-muted-foreground">{indexValue}</p>
-                <p className="font-mono text-sm tabular-nums">{formatCurrency(value)}</p>
+                <p className="font-mono text-sm tabular-nums">{money(value)}</p>
               </div>
             )}
             animate

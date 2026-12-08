@@ -5,7 +5,7 @@
       "Stratégie"
     ],
     "address": [
-      "Adresse : /reports?tab=fiscal"
+      "Adresse : /reports?tab=strategy"
     ],
     "calls": [
       "GET /reports/rebalancing/targets"
@@ -17,7 +17,7 @@
       "Optimisations"
     ],
     "address": [
-      "Adresse : /reports?tab=fiscal"
+      "Adresse : /reports?tab=optimisations"
     ],
     "calls": [
       "GET /insights/fees",
@@ -30,7 +30,7 @@
       "Exports"
     ],
     "address": [
-      "Adresse : /reports?tab=fiscal"
+      "Adresse : /reports?tab=exports"
     ],
     "calls": []
   },

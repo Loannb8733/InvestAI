@@ -27,7 +27,7 @@ export default function ExportsTab({ cards, years, loadingReport }: Props) {
               <ul className="text-sm text-muted-foreground space-y-1">
                 <li>• Les rapports PDF sont optimisés pour l'impression et l'archivage</li>
                 <li>• Les fichiers Excel permettent une analyse détaillée et personnalisée</li>
-                <li>• Les données sont calculées en temps réel à partir de vos transactions</li>
+                <li>• Les données sont calculées en temps réel à partir de tes transactions</li>
               </ul>
             </div>
           </div>

@@ -1,14 +1,14 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { formatCurrency } from '@/lib/utils'
 import StatCard from '@/components/ui/stat-card'
 import SpotlightGroup from '@/components/ui/spotlight-group'
 import { usePassiveIncome } from '../../queries'
 import type { PassiveIncome } from '../../types'
 import MonthlyBars from './MonthlyBars'
-import { Loader, SectionEmptyState } from './shared'
+import { money } from './format'
+import { Loader, SectionEmptyState, SectionError } from './shared'
 
 const TYPE_LABELS: Record<string, string> = {
-  staking_reward: 'Reward',
+  staking_reward: 'Récompenses de staking',
   airdrop: 'Airdrops',
   dividend: 'Dividendes',
   interest: 'Intérêts',
@@ -25,7 +25,7 @@ function IncomeBreakdown({ data }: { data: PassiveIncome }) {
           {Object.entries(data.by_type ?? {}).map(([type, value]) => (
             <div key={type} className="flex items-center justify-between">
               <span className="text-sm font-medium">{TYPE_LABELS[type] || type}</span>
-              <span className="text-sm font-mono text-gain">{formatCurrency(value)}</span>
+              <span className="text-sm font-mono text-gain">{money(value)}</span>
             </div>
           ))}
           {Object.keys(data.by_asset ?? {}).length > 0 && (
@@ -35,7 +35,7 @@ function IncomeBreakdown({ data }: { data: PassiveIncome }) {
                 {Object.entries(data.by_asset ?? {}).map(([sym, val]) => (
                   <div key={sym} className="flex items-center justify-between py-1">
                     <span className="text-sm">{sym}</span>
-                    <span className="text-xs font-mono">{formatCurrency(val)}</span>
+                    <span className="text-xs font-mono">{money(val)}</span>
                   </div>
                 ))}
               </div>
@@ -48,9 +48,13 @@ function IncomeBreakdown({ data }: { data: PassiveIncome }) {
 }
 
 export default function PassiveIncomeSection() {
-  const { data, isLoading } = usePassiveIncome()
+  const { data, isLoading, isError, isFetching, refetch } = usePassiveIncome()
 
   if (isLoading) return <Loader />
+
+  if (isError && !data) {
+    return <SectionError title="Impossible de charger tes revenus passifs" retrying={isFetching} onRetry={() => refetch()} />
+  }
 
   if (!data || data.nb_events === 0) {
     return <SectionEmptyState message="Aucun revenu passif enregistré" />
@@ -64,7 +68,7 @@ export default function PassiveIncomeSection() {
             <CardTitle className="text-sm font-medium">Total revenus passifs</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-serif font-medium text-gain">{formatCurrency(data.total_income)}</div>
+            <div className="text-2xl font-serif font-medium text-gain">{money(data.total_income)}</div>
             <p className="text-xs text-muted-foreground">
               {data.nb_events} versements
               {data.nb_sans_cours > 0 && ` dont ${data.nb_sans_cours} sans cours, non comptés`}
@@ -75,7 +79,7 @@ export default function PassiveIncomeSection() {
           className="spot-card"
           label="Moyenne mensuelle"
           value={data.avg_monthly}
-          format={formatCurrency}
+          format={money}
           hint="par mois"
         />
         <Card elevation="raised" className="spot-card">
@@ -83,7 +87,7 @@ export default function PassiveIncomeSection() {
             <CardTitle className="text-sm font-medium">Projection annuelle</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-serif font-medium text-accent">{formatCurrency(data.projected_annual)}</div>
+            <div className="text-2xl font-serif font-medium text-accent">{money(data.projected_annual)}</div>
             <p className="text-xs text-muted-foreground">basé sur les 3 derniers mois</p>
           </CardContent>
         </Card>

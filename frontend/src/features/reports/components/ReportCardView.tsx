@@ -46,11 +46,11 @@ export default function ReportCardView({ report, years, loadingReport }: Props) 
       <CardContent className="flex-1 flex flex-col justify-end">
         {report.yearSelector && report.yearValue !== undefined && report.onYearChange && (
           <div className="mb-4">
-            <label className="text-sm font-medium mb-2 block">
+            <p className="text-sm font-medium mb-2">
               Année fiscale
-            </label>
+            </p>
             <Select value={report.yearValue} onValueChange={report.onYearChange}>
-              <SelectTrigger>
+              <SelectTrigger aria-label={`Année fiscale de la déclaration — ${report.title}`}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -71,7 +71,7 @@ export default function ReportCardView({ report, years, loadingReport }: Props) 
               variant="outline"
               className="flex-1"
               onClick={action.onClick}
-              disabled={loadingReport !== null}
+              disabled={report.unavailable || loadingReport !== null}
             >
               {loadingReport === `${report.id}-${action.label.toLowerCase()}` ? (
                 <Loader2 className="h-4 w-4 mr-2 animate-spin" />

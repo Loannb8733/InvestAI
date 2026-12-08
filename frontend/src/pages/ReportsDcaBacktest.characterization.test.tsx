@@ -121,7 +121,7 @@ describe('Backtest DCA — refus et échecs', () => {
     const history = await run(shown(/Pas assez d'historique/))
     fireEvent.change(textboxes()[0], { target: { value: 'BTC' } })
     fireEvent.change(textboxes()[2], { target: { value: '2030' } })
-    const future = await run(shown(/dans le passé/))
+    const future = await run(shown(/Choisis une année/))
     await golden('backtest_erreur_metier', { history, future, form: form() })
   })
 
@@ -129,14 +129,14 @@ describe('Backtest DCA — refus et échecs', () => {
     await open()
     fireEvent.change(textboxes()[1], { target: { value: '' } })
     const emptied = form()
-    const refused = await run(() => toasts.length > 0)
+    const refused = await run(shown(/Indique un montant/))
     await golden('backtest_montant_invalide', { emptied, refused })
   })
 
   it('relaie un backtest en échec sans rien afficher', async () => {
     routes[ROUTE] = failure
     await open()
-    const failed = await run(() => toasts.length > 0)
+    const failed = await run(shown('Backtest impossible'))
     await pause(200)
     await golden('backtest_echec', { ...failed, form: form() })
   })

@@ -32,11 +32,11 @@
   "toasts": [],
   "text": [
     "Frais",
-    "Fiscalité TLH",
+    "Moins-values",
     "Revenus passifs",
     "Backtest DCA",
     "Aucune opportunité",
-    "Toutes vos positions sont en plus-value. Pas de tax-loss harvesting possible."
+    "Aucune de tes positions n’est en moins-value : rien à réaliser pour réduire ton impôt."
   ],
   "disabled": []
 }

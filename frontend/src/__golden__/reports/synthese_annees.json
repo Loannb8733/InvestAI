@@ -4,8 +4,6 @@
       "2026",
       "2025",
       "2024",
-      "2023",
-      "2022",
       "2021"
     ],
     "calls": [
@@ -18,18 +16,18 @@
     "text": [
       "Synthèse fiscale",
       "2021",
-      "Base 2086 : cessions crypto→fiat, méthode d'acquisition globale",
+      "Base 2086 : cessions de crypto-actifs contre monnaie, méthode d'acquisition globale",
       "2021",
       "Cessions imposables",
       "0,00 €",
       "0",
       "cession",
-      "crypto→fiat",
+      "contre monnaie",
       "Plus-values",
       "0,00 €",
       "Moins-values",
       "0,00 €",
-      "PV nette imposable",
+      "Plus-value nette",
       "0,00 €",
       "Aucun impôt dû sur",
       "2021"
@@ -40,8 +38,6 @@
       "2026",
       "2025",
       "2024",
-      "2023",
-      "2022",
       "2021"
     ],
     "calls": [
@@ -54,21 +50,22 @@
     "text": [
       "Synthèse fiscale",
       "2024",
-      "Base 2086 : cessions crypto→fiat, méthode d'acquisition globale",
+      "Base 2086 : cessions de crypto-actifs contre monnaie, méthode d'acquisition globale",
       "2024",
       "Cessions imposables",
       "280,00 €",
       "1",
       "cession",
-      "crypto→fiat",
+      "contre monnaie",
       "Plus-values",
       "42,50 €",
       "Moins-values",
       "0,00 €",
-      "PV nette imposable",
+      "Plus-value nette",
       "42,50 €",
-      "Exonéré : cessions de l'année ≤",
-      "305,00 €"
+      "Exonérée : cessions de l'année ≤",
+      "305,00 €",
+      ", aucun impôt dû"
     ]
   },
   "2025": {
@@ -76,8 +73,6 @@
       "2026",
       "2025",
       "2024",
-      "2023",
-      "2022",
       "2021"
     ],
     "calls": [
@@ -90,25 +85,25 @@
     "text": [
       "Synthèse fiscale",
       "2025",
-      "Base 2086 : cessions crypto→fiat, méthode d'acquisition globale",
+      "Base 2086 : cessions de crypto-actifs contre monnaie, méthode d'acquisition globale",
       "2025",
       "Cessions imposables",
       "3 200,00 €",
       "2",
       "cession",
       "s",
-      "crypto→fiat",
+      "contre monnaie",
       "Plus-values",
       "150,30 €",
       "Moins-values",
       "-970,70 €",
-      "PV nette imposable",
+      "Plus-value nette",
       "-820,40 €",
       "Aucun impôt dû sur",
       "2025",
       "⚠ Les moins-values crypto ne sont",
       "pas reportables",
-      "d'une année sur l'autre (art. 150 VH bis) : elles ne s'imputent que sur les plus-values de la même année. Une MV nette",
+      "d'une année sur l'autre (art. 150 VH bis) : elles ne s'imputent que sur les plus-values de la même année. Une moins-value nette en",
       "2025",
       "est fiscalement perdue."
     ]

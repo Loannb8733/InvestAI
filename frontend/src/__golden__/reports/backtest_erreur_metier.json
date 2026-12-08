@@ -8,7 +8,7 @@
           "symbol": "XYZ",
           "asset_type": "crypto",
           "monthly_amount": 100,
-          "start_year": 2021,
+          "start_year": 2022,
           "start_month": 1
         },
         "timeout": 120000
@@ -20,23 +20,10 @@
     ]
   },
   "future": {
-    "calls": [
-      {
-        "method": "GET",
-        "url": "/insights/backtest-dca",
-        "params": {
-          "symbol": "BTC",
-          "asset_type": "crypto",
-          "monthly_amount": 100,
-          "start_year": 2030,
-          "start_month": 1
-        },
-        "timeout": 120000
-      }
-    ],
+    "calls": [],
     "toasts": [],
     "result": [
-      "La date de début doit être dans le passé"
+      "Choisis une année entre 2021 et 2026 : l’historique couvre les 5 dernières années."
     ]
   },
   "form": {
@@ -47,11 +34,13 @@
     ],
     "type": "Crypto",
     "names": [
-      "(sans nom)",
-      "(sans nom)",
-      "(sans nom)",
-      "(sans nom)"
+      "Symbole",
+      "Montant par mois (€)",
+      "Depuis",
+      "Type"
     ],
-    "disabled": []
+    "disabled": [
+      "Lancer"
+    ]
   }
 }

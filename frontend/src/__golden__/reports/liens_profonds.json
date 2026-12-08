@@ -4,8 +4,8 @@
       "Exports"
     ],
     "panel": [
-      "Rapport de Performance",
-      "Vue complète de vos portefeuilles avec gains/pertes, allocation et métriques clés.",
+      "Rapport de performance",
+      "Vue complète de tes portefeuilles : gains et pertes, répartition et indicateurs clés.",
       "PDF",
       "Excel"
     ],
@@ -23,7 +23,7 @@
     "panel": [
       "Synthèse fiscale",
       "2026",
-      "Base 2086 : cessions crypto→fiat, méthode d'acquisition globale",
+      "Base 2086 : cessions de crypto-actifs contre monnaie, méthode d'acquisition globale",
       "2026"
     ],
     "calls": [
@@ -40,9 +40,9 @@
     ],
     "panel": [
       "Allocation cible",
-      "Layer 1",
+      "Blockchains principales",
       "%",
-      "Layer 2"
+      "Réseaux secondaires"
     ],
     "calls": [
       "GET /reports/rebalancing/targets",
@@ -58,7 +58,7 @@
     ],
     "panel": [
       "Frais",
-      "Fiscalité TLH",
+      "Moins-values",
       "Revenus passifs",
       "Backtest DCA"
     ],
@@ -76,8 +76,8 @@
       "Exports"
     ],
     "panel": [
-      "Rapport de Performance",
-      "Vue complète de vos portefeuilles avec gains/pertes, allocation et métriques clés.",
+      "Rapport de performance",
+      "Vue complète de tes portefeuilles : gains et pertes, répartition et indicateurs clés.",
       "PDF",
       "Excel"
     ],
@@ -85,24 +85,25 @@
       "GET /reports/available-years"
     ],
     "address": [
-      "Adresse : /reports?tab=inconnu"
+      "Adresse : /reports"
     ]
   },
   "/reports?tab=Fiscal": {
     "tab": [
-      "Exports"
+      "Fiscalité"
     ],
     "panel": [
-      "Rapport de Performance",
-      "Vue complète de vos portefeuilles avec gains/pertes, allocation et métriques clés.",
-      "PDF",
-      "Excel"
+      "Synthèse fiscale",
+      "2026",
+      "Base 2086 : cessions de crypto-actifs contre monnaie, méthode d'acquisition globale",
+      "2026"
     ],
     "calls": [
+      "GET /reports/tax/2026/summary",
       "GET /reports/available-years"
     ],
     "address": [
-      "Adresse : /reports?tab=Fiscal"
+      "Adresse : /reports?tab=fiscal"
     ]
   },
   "/reports?tab=": {
@@ -110,8 +111,8 @@
       "Exports"
     ],
     "panel": [
-      "Rapport de Performance",
-      "Vue complète de vos portefeuilles avec gains/pertes, allocation et métriques clés.",
+      "Rapport de performance",
+      "Vue complète de tes portefeuilles : gains et pertes, répartition et indicateurs clés.",
       "PDF",
       "Excel"
     ],
@@ -119,7 +120,7 @@
       "GET /reports/available-years"
     ],
     "address": [
-      "Adresse : /reports?tab="
+      "Adresse : /reports"
     ]
   }
 }

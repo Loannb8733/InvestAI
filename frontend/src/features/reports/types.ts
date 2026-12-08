@@ -5,7 +5,7 @@ type Icon = ComponentType<{ className?: string }>
 export interface ReportAction {
   label: string
   icon: Icon
-  onClick: () => void
+  onClick?: () => void
 }
 
 export interface ReportCard {
@@ -18,6 +18,7 @@ export interface ReportCard {
   yearSelector?: boolean
   yearValue?: string
   onYearChange?: (year: string) => void
+  unavailable?: boolean
   actions: ReportAction[]
 }
 
@@ -82,11 +83,13 @@ export interface RebalancingData {
   total_estimated_tax: number
   hhi_before: number
   hhi_after: number
+  pfu_rate?: number
 }
 
 export interface FeesAnalysis {
   total_fees: number
   nb_transactions_with_fees: number
+  nb_frais_non_convertis?: number
   avg_monthly_fee: number
   by_month?: Record<string, number>
   by_exchange?: Record<string, number>
@@ -133,6 +136,7 @@ export interface DcaPoint {
 
 export interface DcaBacktest {
   error?: string
+  start_date?: string
   total_invested: number
   nb_months: number
   current_value: number

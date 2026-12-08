@@ -1,17 +1,17 @@
 {
   "names": [
-    "(sans nom)",
-    "(sans nom)",
-    "(sans nom)",
-    "(sans nom)",
-    "(sans nom)",
-    "(sans nom)",
-    "(sans nom)",
-    "(sans nom)",
-    "(sans nom)",
-    "(sans nom)",
-    "(sans nom)",
-    "(sans nom)"
+    "Blockchains principales, part cible en %",
+    "Réseaux secondaires, part cible en %",
+    "DeFi, part cible en %",
+    "Stablecoins, part cible en %",
+    "Cryptos mèmes, part cible en %",
+    "Autres, part cible en %",
+    "Blockchains principales, curseur de part cible",
+    "Réseaux secondaires, curseur de part cible",
+    "DeFi, curseur de part cible",
+    "Stablecoins, curseur de part cible",
+    "Cryptos mèmes, curseur de part cible",
+    "Autres, curseur de part cible"
   ],
   "targets": {
     "inputs": [
@@ -31,8 +31,7 @@
       "5"
     ],
     "total": [
-      "100",
-      "%"
+      "100 %"
     ],
     "disabled": []
   },
@@ -51,21 +50,20 @@
   "toasts": [],
   "text": [
     "Allocation cible",
-    "Layer 1",
+    "Blockchains principales",
     "%",
-    "Layer 2",
+    "Réseaux secondaires",
     "%",
     "DeFi",
     "%",
     "Stablecoins",
     "%",
-    "Meme",
+    "Cryptos mèmes",
     "%",
     "Autres",
     "%",
     "Total :",
-    "100",
-    "%",
+    "100 %",
     "Définir comme cible",
     "Calculer"
   ],

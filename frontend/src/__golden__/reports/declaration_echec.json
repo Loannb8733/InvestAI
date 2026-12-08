@@ -16,14 +16,13 @@
   "downloads": [],
   "toasts": [
     {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    },
-    {
-      "title": "Erreur lors du téléchargement",
-      "variant": "destructive"
+      "variant": "destructive",
+      "title": "Déclaration non téléchargée",
+      "description": "Le serveur n’a pas répondu. Réessaie dans un instant."
     }
   ],
-  "disabled": []
+  "disabled": [
+    "PDF",
+    "Excel"
+  ]
 }

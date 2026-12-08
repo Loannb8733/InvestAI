@@ -1,18 +1,14 @@
-import { useSearchParams } from 'react-router'
 import { ArrowRightLeft, FileDown, Lightbulb, Receipt } from 'lucide-react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useReportExports } from '@/features/reports/useReportExports'
+import { useReportsAddress } from '@/features/reports/useReportsAddress'
 import ExportsTab from '@/features/reports/components/ExportsTab'
 import FiscalTab from '@/features/reports/components/FiscalTab'
 import RebalancingTab from '@/features/reports/components/rebalancing/RebalancingTab'
 import OptimizationsTab from '@/features/reports/components/optimizations/OptimizationsTab'
 
-const VALID_TABS = new Set(['exports', 'fiscal', 'strategy', 'optimisations'])
-
 export default function ReportsPage() {
-  const [searchParams] = useSearchParams()
-  const tabParam = searchParams.get('tab')
-  const initialTab = tabParam && VALID_TABS.has(tabParam) ? tabParam : 'exports'
+  const { tab, openTab } = useReportsAddress()
   const { years, loadingReport, generalCards, cryptoCard, stocksCard } = useReportExports()
 
   return (
@@ -20,11 +16,11 @@ export default function ReportsPage() {
       <div>
         <h1 className="text-3xl font-serif font-medium">Rapports</h1>
         <p className="text-muted-foreground">
-          Générez et téléchargez vos rapports de performance et fiscaux
+          Génère et télécharge tes rapports de performance et tes déclarations fiscales
         </p>
       </div>
 
-      <Tabs defaultValue={initialTab} className="space-y-6">
+      <Tabs value={tab} onValueChange={openTab} className="space-y-6">
         <TabsList>
           <TabsTrigger value="exports" className="gap-2">
             <FileDown className="h-4 w-4" />
