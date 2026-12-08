@@ -1,0 +1,20 @@
+{
+  "year": 2026,
+  "nb_cessions": 3,
+  "total_cessions": 12450.0,
+  "total_plus_values": 2380.55,
+  "total_moins_values": -640.2,
+  "net_plus_value": 1740.35,
+  "taxable_plus_value": 1740.35,
+  "exempt": false,
+  "exemption_threshold": 305.0,
+  "pfu_rate": 0.314,
+  "pfu_ir_rate": 0.128,
+  "pfu_ps_rate": 0.186,
+  "pfu_total": 546.47,
+  "pfu_ir": 222.76,
+  "pfu_ps": 323.71,
+  "flat_tax_30": 546.47,
+  "ir_12_8": 222.76,
+  "ps_17_2": 323.71
+}

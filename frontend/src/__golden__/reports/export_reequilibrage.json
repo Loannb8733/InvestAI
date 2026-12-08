@@ -1,0 +1,65 @@
+{
+  "exported": {
+    "calls": [
+      {
+        "method": "POST",
+        "url": "/reports/rebalancing/pdf",
+        "body": {
+          "target_allocations": {
+            "L1": 0.5,
+            "L2": 0.1,
+            "DeFi": 0.15,
+            "Stable": 0.15,
+            "Meme": 0.05,
+            "Other": 0.05
+          }
+        },
+        "responseType": "blob",
+        "timeout": 60000
+      }
+    ],
+    "toasts": [
+      {
+        "title": "Rapport PDF téléchargé"
+      }
+    ],
+    "downloads": [
+      {
+        "file": "rapport_reequilibrage_2026-10-17.pdf",
+        "type": "application/pdf"
+      }
+    ]
+  },
+  "failed": {
+    "calls": [
+      {
+        "method": "POST",
+        "url": "/reports/rebalancing/pdf",
+        "body": {
+          "target_allocations": {
+            "L1": 0.5,
+            "L2": 0.1,
+            "DeFi": 0.15,
+            "Stable": 0.15,
+            "Meme": 0.05,
+            "Other": 0.05
+          }
+        },
+        "responseType": "blob",
+        "timeout": 60000
+      }
+    ],
+    "toasts": [
+      {
+        "title": "Erreur serveur",
+        "description": "boom",
+        "variant": "destructive"
+      },
+      {
+        "title": "Erreur lors de l'export",
+        "variant": "destructive"
+      }
+    ],
+    "downloads": []
+  }
+}

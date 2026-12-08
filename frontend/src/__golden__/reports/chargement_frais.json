@@ -1,0 +1,28 @@
+{
+  "loading": [
+    "Frais",
+    "Fiscalité TLH",
+    "Revenus passifs",
+    "Backtest DCA"
+  ],
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/insights/fees",
+      "timeout": 120000
+    },
+    {
+      "method": "GET",
+      "url": "/dashboard",
+      "params": {
+        "days": 30
+      },
+      "timeout": 60000
+    },
+    {
+      "method": "GET",
+      "url": "/reports/available-years",
+      "timeout": 60000
+    }
+  ]
+}

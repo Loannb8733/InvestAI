@@ -1,0 +1,68 @@
+{
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/insights/fees",
+      "timeout": 120000
+    },
+    {
+      "method": "GET",
+      "url": "/dashboard",
+      "params": {
+        "days": 30
+      },
+      "timeout": 60000
+    },
+    {
+      "method": "GET",
+      "url": "/reports/available-years",
+      "timeout": 60000
+    },
+    {
+      "method": "GET",
+      "url": "/insights/passive-income",
+      "timeout": 120000
+    }
+  ],
+  "toasts": [],
+  "text": [
+    "Frais",
+    "Fiscalité TLH",
+    "Revenus passifs",
+    "Backtest DCA",
+    "Total revenus passifs",
+    "842,60 €",
+    "58",
+    "versements",
+    "dont 3 sans cours, non comptés",
+    "Moyenne mensuelle",
+    "70,22 €",
+    "par mois",
+    "Projection annuelle",
+    "840,00 €",
+    "basé sur les 3 derniers mois",
+    "Revenus par mois",
+    "Barres income (axe 1000€) : 2025-11 60.1 ; 2025-12 72.4 ; 2026-01 65 ; 2026-02 58.3 ; 2026-03 110.2 ; 2026-04 66 ; 2026-05 70.5 ; 2026-06 62 ; 2026-07 68.1 ; 2026-08 71 ; 2026-09 64 ; 2026-10 75",
+    "Par type",
+    "Reward",
+    "512,40 €",
+    "Dividendes",
+    "210,20 €",
+    "Intérêts",
+    "80,00 €",
+    "Airdrops",
+    "40,00 €",
+    "Par actif :",
+    "ETH",
+    "320,40 €",
+    "CW8",
+    "210,20 €",
+    "SOL",
+    "192,00 €",
+    "USDC",
+    "80,00 €",
+    "ARB",
+    "40,00 €"
+  ],
+  "disabled": []
+}

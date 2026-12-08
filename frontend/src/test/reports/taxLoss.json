@@ -1,0 +1,13 @@
+{
+  "opportunities": [
+    { "symbol": "SOL", "name": "Solana", "asset_type": "crypto", "quantity": 25.0, "avg_buy_price": 180.0, "current_price": 130.0, "cost_basis": 4500.0, "current_value": 3250.0, "unrealized_loss": -1250.0, "unrealized_loss_pct": -27.78, "potential_tax_saving": 375.0 },
+    { "symbol": "CW8", "name": "Amundi MSCI World", "asset_type": "etf", "quantity": 9.0, "avg_buy_price": 520.0, "current_price": 473.28, "cost_basis": 4680.0, "current_value": 4259.52, "unrealized_loss": -420.48, "unrealized_loss_pct": -8.98, "potential_tax_saving": 126.14 },
+    { "symbol": "ADA", "name": "Cardano", "asset_type": "crypto", "quantity": 3000.0, "avg_buy_price": 0.55, "current_price": 0.45, "cost_basis": 1650.0, "current_value": 1339.2, "unrealized_loss": -310.8, "unrealized_loss_pct": -18.84, "potential_tax_saving": 93.24 },
+    { "symbol": "AIR", "name": "Airbus", "asset_type": "stock", "quantity": 4.0, "avg_buy_price": 160.0, "current_price": 136.2, "cost_basis": 640.0, "current_value": 544.8, "unrealized_loss": -95.2, "unrealized_loss_pct": -14.88, "potential_tax_saving": 28.56 }
+  ],
+  "total_harvestable": -2076.48,
+  "estimated_tax_saving": 622.94,
+  "realized_gains_this_year": 3100.0,
+  "nb_candidates": 4,
+  "note": "Vendre ces positions cristallise les moins-values. Elles ne réduisent l'impôt que sur des plus-values imposables : sur les cryptomonnaies, uniquement celles de la même année."
+}

@@ -1,0 +1,34 @@
+{
+  "form": {
+    "values": [
+      "BTC",
+      "100",
+      "2021"
+    ],
+    "type": "Crypto",
+    "names": [
+      "(sans nom)",
+      "(sans nom)",
+      "(sans nom)",
+      "(sans nom)"
+    ],
+    "disabled": []
+  },
+  "calls": [],
+  "toasts": [],
+  "text": [
+    "Frais",
+    "Fiscalité TLH",
+    "Revenus passifs",
+    "Backtest DCA",
+    "Configuration du backtest DCA",
+    "Simulez un investissement mensuel automatique sur un actif",
+    "Symbole",
+    "Type",
+    "Crypto",
+    "Montant/mois (EUR)",
+    "Depuis",
+    "Lancer"
+  ],
+  "disabled": []
+}

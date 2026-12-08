@@ -1,0 +1,38 @@
+{
+  "calls": [
+    {
+      "method": "POST",
+      "url": "/reports/rebalancing",
+      "body": {
+        "target_allocations": {
+          "L1": 0.5,
+          "L2": 0.1,
+          "DeFi": 0.15,
+          "Stable": 0.15,
+          "Meme": 0.05,
+          "Other": 0.05
+        }
+      },
+      "timeout": 60000
+    }
+  ],
+  "toasts": [
+    {
+      "title": "Erreur serveur",
+      "description": "boom",
+      "variant": "destructive"
+    },
+    {
+      "title": "Erreur lors du calcul",
+      "variant": "destructive"
+    }
+  ],
+  "downloads": [],
+  "text": [
+    "100",
+    "%",
+    "Définir comme cible",
+    "Calculer"
+  ],
+  "disabled": []
+}

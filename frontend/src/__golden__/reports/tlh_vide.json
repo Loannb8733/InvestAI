@@ -1,0 +1,42 @@
+{
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/insights/fees",
+      "timeout": 120000
+    },
+    {
+      "method": "GET",
+      "url": "/dashboard",
+      "params": {
+        "days": 30
+      },
+      "timeout": 60000
+    },
+    {
+      "method": "GET",
+      "url": "/reports/available-years",
+      "timeout": 60000
+    },
+    {
+      "method": "GET",
+      "url": "/insights/tax-loss-harvesting",
+      "timeout": 120000
+    },
+    {
+      "method": "GET",
+      "url": "/reports/tax/2026/summary",
+      "timeout": 60000
+    }
+  ],
+  "toasts": [],
+  "text": [
+    "Frais",
+    "Fiscalité TLH",
+    "Revenus passifs",
+    "Backtest DCA",
+    "Aucune opportunité",
+    "Toutes vos positions sont en plus-value. Pas de tax-loss harvesting possible."
+  ],
+  "disabled": []
+}

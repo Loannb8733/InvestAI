@@ -1,0 +1,17 @@
+{
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/insights/backtest-dca",
+      "params": {
+        "symbol": "BTC",
+        "asset_type": "crypto",
+        "monthly_amount": 100,
+        "start_year": 2021,
+        "start_month": 1
+      },
+      "timeout": 120000
+    }
+  ],
+  "toasts": []
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "clicked": "Stratégie",
+    "tab": [
+      "Stratégie"
+    ],
+    "address": [
+      "Adresse : /reports?tab=fiscal"
+    ],
+    "calls": [
+      "GET /reports/rebalancing/targets"
+    ]
+  },
+  {
+    "clicked": "Optimisations",
+    "tab": [
+      "Optimisations"
+    ],
+    "address": [
+      "Adresse : /reports?tab=fiscal"
+    ],
+    "calls": [
+      "GET /insights/fees",
+      "GET /dashboard"
+    ]
+  },
+  {
+    "clicked": "Exports",
+    "tab": [
+      "Exports"
+    ],
+    "address": [
+      "Adresse : /reports?tab=fiscal"
+    ],
+    "calls": []
+  },
+  {
+    "clicked": "Fiscalité",
+    "tab": [
+      "Fiscalité"
+    ],
+    "address": [
+      "Adresse : /reports?tab=fiscal"
+    ],
+    "calls": []
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "summaries": [
+    {
+      "method": "GET",
+      "url": "/reports/tax/2026/summary",
+      "timeout": 60000
+    }
+  ],
+  "calls": [
+    "GET /reports/tax/2026/summary",
+    "GET /reports/available-years",
+    "GET /insights/fees",
+    "GET /dashboard",
+    "GET /insights/tax-loss-harvesting"
+  ]
+}

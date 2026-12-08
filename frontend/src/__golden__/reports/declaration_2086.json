@@ -1,0 +1,62 @@
+{
+  "options": [
+    "2026",
+    "2025",
+    "2024"
+  ],
+  "stocksYear": "2026",
+  "pdf": {
+    "during": [
+      "PDF",
+      "Excel",
+      "PDF",
+      "Excel"
+    ],
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/reports/tax/2025/pdf",
+        "responseType": "blob",
+        "timeout": 60000
+      }
+    ],
+    "downloads": [
+      {
+        "file": "declaration_2086_crypto_2025.pdf",
+        "type": "application/pdf"
+      }
+    ],
+    "toasts": [
+      {
+        "title": "Rapport téléchargé avec succès"
+      }
+    ]
+  },
+  "excel": {
+    "during": [
+      "PDF",
+      "Excel",
+      "PDF",
+      "Excel"
+    ],
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/reports/tax/2025/excel",
+        "responseType": "blob",
+        "timeout": 60000
+      }
+    ],
+    "downloads": [
+      {
+        "file": "declaration_2086_crypto_2025.xlsx",
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }
+    ],
+    "toasts": [
+      {
+        "title": "Rapport téléchargé avec succès"
+      }
+    ]
+  }
+}

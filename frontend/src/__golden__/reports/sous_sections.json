@@ -1,0 +1,51 @@
+[
+  {
+    "tab": "Fiscalité TLH",
+    "first": [
+      "Le Tax-Loss Harvesting est une stratégie fiscale soumise à des règles complexes (wash-sale, règles anti-abus). Ces informations sont fournies à titre indicatif uniquement et ne constituent pas un conseil fiscal. Consultez un conseiller fiscal agréé avant toute décision.",
+      "Moins-values totales"
+    ],
+    "address": [
+      "Adresse : /reports?tab=optimisations"
+    ],
+    "calls": [
+      "GET /insights/tax-loss-harvesting",
+      "GET /reports/tax/2026/summary"
+    ]
+  },
+  {
+    "tab": "Revenus passifs",
+    "first": [
+      "Total revenus passifs",
+      "842,60 €"
+    ],
+    "address": [
+      "Adresse : /reports?tab=optimisations"
+    ],
+    "calls": [
+      "GET /insights/passive-income"
+    ]
+  },
+  {
+    "tab": "Backtest DCA",
+    "first": [
+      "Configuration du backtest DCA",
+      "Simulez un investissement mensuel automatique sur un actif"
+    ],
+    "address": [
+      "Adresse : /reports?tab=optimisations"
+    ],
+    "calls": []
+  },
+  {
+    "tab": "Frais",
+    "first": [
+      "Total des frais",
+      "186,42 €"
+    ],
+    "address": [
+      "Adresse : /reports?tab=optimisations"
+    ],
+    "calls": []
+  }
+]

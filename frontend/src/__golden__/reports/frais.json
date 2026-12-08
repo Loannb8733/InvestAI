@@ -1,0 +1,59 @@
+{
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/insights/fees",
+      "timeout": 120000
+    },
+    {
+      "method": "GET",
+      "url": "/dashboard",
+      "params": {
+        "days": 30
+      },
+      "timeout": 60000
+    },
+    {
+      "method": "GET",
+      "url": "/reports/available-years",
+      "timeout": 60000
+    }
+  ],
+  "toasts": [],
+  "text": [
+    "Frais",
+    "Fiscalité TLH",
+    "Revenus passifs",
+    "Backtest DCA",
+    "Total des frais",
+    "186,42 €",
+    "41",
+    "transactions",
+    "Moyenne mensuelle",
+    "15,54 €",
+    "par mois",
+    "Top exchange",
+    "Binance",
+    "112,30 €",
+    "Frais annualisés",
+    "0.29",
+    "%",
+    "du portefeuille",
+    "Coût composé sur 10 ans",
+    "≈",
+    "2 857,00 €",
+    "Chaque 0,1 % de frais annuels coûte ≈",
+    "987,06 €",
+    "sur 10 ans à taille de portefeuille constante.",
+    "Frais par mois",
+    "Barres fees (axe 1000€) : 2025-11 10.2 ; 2025-12 14.8 ; 2026-01 22.5 ; 2026-02 18 ; 2026-03 9.6 ; 2026-04 16.4 ; 2026-05 12 ; 2026-06 20.12 ; 2026-07 15.3 ; 2026-08 11 ; 2026-09 19.5 ; 2026-10 17",
+    "Frais par exchange",
+    "Binance",
+    "112,30 €",
+    "Kraken",
+    "52,12 €",
+    "Crypto.com",
+    "22,00 €"
+  ],
+  "disabled": []
+}

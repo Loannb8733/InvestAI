@@ -1,0 +1,44 @@
+{
+  "targets": {
+    "inputs": [
+      "50",
+      "10",
+      "15",
+      "15",
+      "5",
+      "5"
+    ],
+    "sliders": [
+      "50",
+      "10",
+      "15",
+      "15",
+      "5",
+      "5"
+    ],
+    "total": [
+      "100",
+      "%"
+    ],
+    "disabled": []
+  },
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/reports/rebalancing/targets",
+      "timeout": 60000
+    },
+    {
+      "method": "GET",
+      "url": "/reports/available-years",
+      "timeout": 60000
+    }
+  ],
+  "toasts": [
+    {
+      "title": "Erreur serveur",
+      "description": "boom",
+      "variant": "destructive"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "during": [
+    "PDF",
+    "Excel",
+    "PDF",
+    "Excel"
+  ],
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/reports/tax/2026/pdf",
+      "responseType": "blob",
+      "timeout": 60000
+    }
+  ],
+  "downloads": [],
+  "toasts": [
+    {
+      "title": "Erreur serveur",
+      "description": "boom",
+      "variant": "destructive"
+    },
+    {
+      "title": "Erreur lors du téléchargement",
+      "variant": "destructive"
+    }
+  ],
+  "disabled": []
+}

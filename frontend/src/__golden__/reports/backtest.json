@@ -1,0 +1,71 @@
+{
+  "loading": {
+    "form": {
+      "values": [
+        "BTC",
+        "100",
+        "2021"
+      ],
+      "type": "Crypto",
+      "names": [
+        "(sans nom)",
+        "(sans nom)",
+        "(sans nom)",
+        "(sans nom)"
+      ],
+      "disabled": [
+        "Lancer"
+      ]
+    },
+    "text": []
+  },
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/insights/backtest-dca",
+      "params": {
+        "symbol": "BTC",
+        "asset_type": "crypto",
+        "monthly_amount": 100,
+        "start_year": 2021,
+        "start_month": 1
+      },
+      "timeout": 120000
+    }
+  ],
+  "toasts": [],
+  "text": [
+    "Frais",
+    "Fiscalité TLH",
+    "Revenus passifs",
+    "Backtest DCA",
+    "Configuration du backtest DCA",
+    "Simulez un investissement mensuel automatique sur un actif",
+    "Symbole",
+    "Type",
+    "Crypto",
+    "Montant/mois (EUR)",
+    "Depuis",
+    "Lancer",
+    "Total investi",
+    "6 100,00 €",
+    "61",
+    "mois",
+    "Valeur actuelle",
+    "9 189,49 €",
+    "Plus-value",
+    "+",
+    "3 089,49 €",
+    "+",
+    "50.65",
+    "%",
+    "Prix moyen",
+    "55 468,02 €",
+    "vs",
+    "83 561,13 €",
+    "actuel",
+    "Evolution : investissement vs valeur",
+    "Courbe : invested 61 points, value 61 points (axe 12k€, repères 2021-10, 2022-08, 2023-06, 2024-04, 2025-02, 2025-12, 2026-10)"
+  ],
+  "disabled": []
+}

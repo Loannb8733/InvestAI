@@ -1,0 +1,73 @@
+{
+  "names": [
+    "(sans nom)",
+    "(sans nom)",
+    "(sans nom)",
+    "(sans nom)",
+    "(sans nom)",
+    "(sans nom)",
+    "(sans nom)",
+    "(sans nom)",
+    "(sans nom)",
+    "(sans nom)",
+    "(sans nom)",
+    "(sans nom)"
+  ],
+  "targets": {
+    "inputs": [
+      "50",
+      "10",
+      "15",
+      "15",
+      "5",
+      "5"
+    ],
+    "sliders": [
+      "50",
+      "10",
+      "15",
+      "15",
+      "5",
+      "5"
+    ],
+    "total": [
+      "100",
+      "%"
+    ],
+    "disabled": []
+  },
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/reports/rebalancing/targets",
+      "timeout": 60000
+    },
+    {
+      "method": "GET",
+      "url": "/reports/available-years",
+      "timeout": 60000
+    }
+  ],
+  "toasts": [],
+  "text": [
+    "Allocation cible",
+    "Layer 1",
+    "%",
+    "Layer 2",
+    "%",
+    "DeFi",
+    "%",
+    "Stablecoins",
+    "%",
+    "Meme",
+    "%",
+    "Autres",
+    "%",
+    "Total :",
+    "100",
+    "%",
+    "Définir comme cible",
+    "Calculer"
+  ],
+  "disabled": []
+}

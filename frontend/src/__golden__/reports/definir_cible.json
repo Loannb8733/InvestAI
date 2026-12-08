@@ -1,0 +1,92 @@
+{
+  "saved": {
+    "calls": [
+      {
+        "method": "PUT",
+        "url": "/reports/rebalancing/targets",
+        "body": {
+          "target_allocations": {
+            "L1": 0.45,
+            "L2": 0.1,
+            "DeFi": 0.15,
+            "Stable": 0.15,
+            "Meme": 0.05,
+            "Other": 0.1
+          }
+        },
+        "timeout": 60000
+      },
+      {
+        "method": "GET",
+        "url": "/reports/rebalancing/targets",
+        "timeout": 60000
+      },
+      {
+        "method": "GET",
+        "url": "/reports/rebalancing/drift",
+        "timeout": 60000
+      }
+    ],
+    "toasts": [
+      {
+        "title": "Allocation cible enregistrée",
+        "description": "Le dashboard suit désormais vos écarts vs cette cible."
+      }
+    ],
+    "downloads": []
+  },
+  "failed": {
+    "calls": [
+      {
+        "method": "PUT",
+        "url": "/reports/rebalancing/targets",
+        "body": {
+          "target_allocations": {
+            "L1": 0.45,
+            "L2": 0.1,
+            "DeFi": 0.15,
+            "Stable": 0.15,
+            "Meme": 0.05,
+            "Other": 0.1
+          }
+        },
+        "timeout": 60000
+      }
+    ],
+    "toasts": [
+      {
+        "title": "Erreur serveur",
+        "description": "boom",
+        "variant": "destructive"
+      },
+      {
+        "title": "Impossible d'enregistrer la cible",
+        "variant": "destructive"
+      }
+    ],
+    "downloads": []
+  },
+  "targets": {
+    "inputs": [
+      "45",
+      "10",
+      "15",
+      "15",
+      "5",
+      "10"
+    ],
+    "sliders": [
+      "45",
+      "10",
+      "15",
+      "15",
+      "5",
+      "10"
+    ],
+    "total": [
+      "100",
+      "%"
+    ],
+    "disabled": []
+  }
+}

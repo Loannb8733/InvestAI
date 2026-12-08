@@ -1,0 +1,57 @@
+{
+  "history": {
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/insights/backtest-dca",
+        "params": {
+          "symbol": "XYZ",
+          "asset_type": "crypto",
+          "monthly_amount": 100,
+          "start_year": 2021,
+          "start_month": 1
+        },
+        "timeout": 120000
+      }
+    ],
+    "toasts": [],
+    "result": [
+      "Pas assez d'historique pour XYZ : chargement en cours, réessayez plus tard"
+    ]
+  },
+  "future": {
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/insights/backtest-dca",
+        "params": {
+          "symbol": "BTC",
+          "asset_type": "crypto",
+          "monthly_amount": 100,
+          "start_year": 2030,
+          "start_month": 1
+        },
+        "timeout": 120000
+      }
+    ],
+    "toasts": [],
+    "result": [
+      "La date de début doit être dans le passé"
+    ]
+  },
+  "form": {
+    "values": [
+      "BTC",
+      "100",
+      "2030"
+    ],
+    "type": "Crypto",
+    "names": [
+      "(sans nom)",
+      "(sans nom)",
+      "(sans nom)",
+      "(sans nom)"
+    ],
+    "disabled": []
+  }
+}

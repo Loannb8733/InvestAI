@@ -1,0 +1,60 @@
+{
+  "pdf": {
+    "during": [
+      "PDF",
+      "Excel",
+      "PDF",
+      "Excel"
+    ],
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/reports/tax/securities/2024/pdf",
+        "responseType": "blob",
+        "timeout": 60000
+      }
+    ],
+    "downloads": [],
+    "toasts": [
+      {
+        "title": "Erreur serveur",
+        "description": "Rapport Valeurs Mobilières non disponible - fonctionnalité en cours de développement",
+        "variant": "destructive"
+      },
+      {
+        "title": "Fonctionnalité non disponible",
+        "description": "Ce rapport est en cours de développement.",
+        "variant": "destructive"
+      }
+    ]
+  },
+  "excel": {
+    "during": [
+      "PDF",
+      "Excel",
+      "PDF",
+      "Excel"
+    ],
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/reports/tax/securities/2024/excel",
+        "responseType": "blob",
+        "timeout": 60000
+      }
+    ],
+    "downloads": [],
+    "toasts": [
+      {
+        "title": "Erreur serveur",
+        "description": "Rapport Valeurs Mobilières non disponible - fonctionnalité en cours de développement",
+        "variant": "destructive"
+      },
+      {
+        "title": "Fonctionnalité non disponible",
+        "description": "Ce rapport est en cours de développement.",
+        "variant": "destructive"
+      }
+    ]
+  }
+}

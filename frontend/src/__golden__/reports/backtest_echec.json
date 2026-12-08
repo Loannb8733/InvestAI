@@ -1,0 +1,44 @@
+{
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/insights/backtest-dca",
+      "params": {
+        "symbol": "BTC",
+        "asset_type": "crypto",
+        "monthly_amount": 100,
+        "start_year": 2021,
+        "start_month": 1
+      },
+      "timeout": 120000
+    }
+  ],
+  "toasts": [
+    {
+      "title": "Erreur serveur",
+      "description": "boom",
+      "variant": "destructive"
+    },
+    {
+      "variant": "destructive",
+      "title": "Erreur de chargement",
+      "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
+    }
+  ],
+  "result": [],
+  "form": {
+    "values": [
+      "BTC",
+      "100",
+      "2021"
+    ],
+    "type": "Crypto",
+    "names": [
+      "(sans nom)",
+      "(sans nom)",
+      "(sans nom)",
+      "(sans nom)"
+    ],
+    "disabled": []
+  }
+}
