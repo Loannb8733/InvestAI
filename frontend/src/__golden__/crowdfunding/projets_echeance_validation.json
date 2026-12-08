@@ -1,0 +1,13 @@
+{
+  "steps": {
+    "initial": false,
+    "montant_nul": true,
+    "sans_date": true
+  },
+  "text": [
+    "Date de réception",
+    "Montant reçu (€)",
+    "Confirmer"
+  ],
+  "calls": []
+}

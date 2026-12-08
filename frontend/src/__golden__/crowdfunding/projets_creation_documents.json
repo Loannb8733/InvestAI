@@ -1,0 +1,82 @@
+{
+  "two": [
+    "deck.pdf",
+    "2",
+    "KB",
+    "dici.pdf",
+    "0",
+    "KB"
+  ],
+  "removeName": "",
+  "capped": [
+    "dici.pdf",
+    "0",
+    "KB",
+    "annexe-1.pdf",
+    "1",
+    "KB",
+    "annexe-2.pdf",
+    "1",
+    "KB",
+    "annexe-3.pdf",
+    "1",
+    "KB",
+    "annexe-4.pdf",
+    "1",
+    "KB"
+  ],
+  "writes": [
+    {
+      "method": "POST",
+      "url": "/crowdfunding",
+      "body": {
+        "platform": "Anaxago",
+        "project_name": "Résidence Étoile",
+        "invested_amount": 1500,
+        "annual_rate": 9.5,
+        "duration_months": 18,
+        "repayment_type": "in_fine",
+        "interest_frequency": "at_maturity",
+        "tax_rate": 30,
+        "delay_months": 0,
+        "status": "active"
+      },
+      "timeout": 60000
+    },
+    {
+      "method": "POST",
+      "url": "/crowdfunding/00000000-0000-4000-8000-000000000001/documents",
+      "body": {
+        "files": "annexe-4.pdf"
+      },
+      "timeout": 120000
+    }
+  ],
+  "reads": [
+    "/crowdfunding"
+  ],
+  "toasts": [
+    {
+      "title": "5 document(s) uploadé(s) — audit lancé"
+    },
+    {
+      "title": "Projet créé"
+    }
+  ],
+  "open": false,
+  "invalidated": [
+    "dashboard",
+    "performance",
+    "audits"
+  ],
+  "uploaded": [
+    [
+      "Content-Type: multipart/form-data",
+      "dici.pdf (300 o)",
+      "annexe-1.pdf (1024 o)",
+      "annexe-2.pdf (1024 o)",
+      "annexe-3.pdf (1024 o)",
+      "annexe-4.pdf (1024 o)"
+    ]
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/crowdfunding"
+    }
+  ],
+  "toasts": [],
+  "text": [
+    "Crowdfunding",
+    "Vue d'ensemble",
+    "Projets",
+    "Performance",
+    "Mes Projets",
+    "Gérez vos investissements crowdfunding",
+    "Ajouter un projet",
+    "Tous les statuts",
+    "Date (récent)",
+    "Aucun projet trouvé",
+    "Adresse : /crowdfunding?tab=projects"
+  ],
+  "disabled": []
+}

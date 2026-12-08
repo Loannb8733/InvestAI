@@ -1,0 +1,55 @@
+{
+  "before": {
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/crowdfunding"
+      }
+    ],
+    "toasts": [
+      {
+        "title": "Erreur serveur",
+        "description": "boom",
+        "variant": "destructive"
+      },
+      {
+        "variant": "destructive",
+        "title": "Erreur de chargement",
+        "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
+      }
+    ],
+    "text": [
+      "Crowdfunding",
+      "Vue d'ensemble",
+      "Projets",
+      "Performance",
+      "Mes Projets",
+      "Gérez vos investissements crowdfunding",
+      "Ajouter un projet",
+      "Tous les statuts",
+      "Date (récent)",
+      "Impossible de charger les projets",
+      "La requête a échoué : Request failed with status code 500",
+      "Réessayer",
+      "Adresse : /crowdfunding?tab=projects"
+    ],
+    "disabled": []
+  },
+  "after": {
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/crowdfunding"
+      }
+    ],
+    "toasts": [],
+    "titles": [
+      "Bureaux Part-Dieu",
+      "Résidence des Tilleuls",
+      "Lofts Canal",
+      "Hôtel Lac",
+      "Parking",
+      "Entrepôt"
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "calls": [
+    {
+      "method": "POST",
+      "url": "/crowdfunding/analyze",
+      "body": {
+        "files": "deck.pdf"
+      },
+      "timeout": 120000,
+      "files": [
+        "deck.pdf"
+      ]
+    }
+  ],
+  "toasts": [
+    {
+      "title": "Timeout",
+      "description": "Le serveur met trop de temps à répondre.",
+      "variant": "destructive"
+    }
+  ],
+  "card": [
+    "deck.pdf",
+    "(",
+    "1.2",
+    "MB)",
+    "Rattacher à un projet (optionnel)",
+    "Aucun projet",
+    "L'audit sera associé au projet sélectionné dans votre portefeuille.",
+    "Analyser",
+    "1",
+    "document",
+    "Analyse échouée — veuillez réessayer"
+  ]
+}

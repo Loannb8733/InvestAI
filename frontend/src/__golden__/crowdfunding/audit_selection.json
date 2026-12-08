@@ -1,0 +1,73 @@
+{
+  "deux": {
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/crowdfunding/audits",
+        "timeout": 60000
+      },
+      {
+        "method": "GET",
+        "url": "/crowdfunding/dashboard",
+        "timeout": 60000
+      }
+    ],
+    "toasts": [],
+    "text": [
+      "Audit Lab",
+      "Analysez vos projets crowdfunding par IA — uploadez un DECK ou FICI pour obtenir un audit complet",
+      "Glissez-déposez vos PDFs ici, ou cliquez pour sélectionner",
+      "PDF uniquement — max 5 fichiers, 10 MB chacun",
+      "deck.pdf",
+      "(",
+      "1.2",
+      "MB)",
+      "fici.pdf",
+      "(",
+      "0.0",
+      "MB)",
+      "Rattacher à un projet (optionnel)",
+      "Aucun projet",
+      "L'audit sera associé au projet sélectionné dans votre portefeuille.",
+      "Analyser",
+      "2",
+      "document",
+      "s",
+      "Historique des audits (",
+      "1",
+      ")",
+      "Adresse : /crowdfunding/audit-lab"
+    ],
+    "disabled": []
+  },
+  "un": [
+    "Audit Lab",
+    "Analysez vos projets crowdfunding par IA — uploadez un DECK ou FICI pour obtenir un audit complet",
+    "Glissez-déposez vos PDFs ici, ou cliquez pour sélectionner",
+    "PDF uniquement — max 5 fichiers, 10 MB chacun",
+    "fici.pdf",
+    "(",
+    "0.0",
+    "MB)",
+    "Rattacher à un projet (optionnel)",
+    "Aucun projet",
+    "L'audit sera associé au projet sélectionné dans votre portefeuille.",
+    "Analyser",
+    "1",
+    "document",
+    "Historique des audits (",
+    "1",
+    ")",
+    "Adresse : /crowdfunding/audit-lab"
+  ],
+  "aucun": [
+    "Audit Lab",
+    "Analysez vos projets crowdfunding par IA — uploadez un DECK ou FICI pour obtenir un audit complet",
+    "Glissez-déposez vos PDFs ici, ou cliquez pour sélectionner",
+    "PDF uniquement — max 5 fichiers, 10 MB chacun",
+    "Historique des audits (",
+    "1",
+    ")",
+    "Adresse : /crowdfunding/audit-lab"
+  ]
+}

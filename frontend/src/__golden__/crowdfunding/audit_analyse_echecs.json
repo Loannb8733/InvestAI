@@ -1,0 +1,206 @@
+{
+  "pdf_vide": {
+    "calls": [
+      {
+        "method": "POST",
+        "url": "/crowdfunding/analyze",
+        "body": {
+          "files": "deck.pdf"
+        },
+        "timeout": 120000,
+        "files": [
+          "deck.pdf"
+        ]
+      }
+    ],
+    "toasts": [
+      {
+        "title": "Erreur 400",
+        "description": "Aucun texte extractible des PDFs fournis",
+        "variant": "destructive"
+      }
+    ],
+    "card": [
+      "deck.pdf",
+      "(",
+      "1.2",
+      "MB)",
+      "Rattacher à un projet (optionnel)",
+      "Aucun projet",
+      "L'audit sera associé au projet sélectionné dans votre portefeuille.",
+      "Analyser",
+      "1",
+      "document",
+      "Aucun texte extractible des PDFs fournis"
+    ]
+  },
+  "pas_un_pdf": {
+    "calls": [
+      {
+        "method": "POST",
+        "url": "/crowdfunding/analyze",
+        "body": {
+          "files": "deck.pdf"
+        },
+        "timeout": 120000,
+        "files": [
+          "deck.pdf"
+        ]
+      }
+    ],
+    "toasts": [
+      {
+        "title": "Erreur 400",
+        "description": "Fichier 'notes.txt' n'est pas un PDF",
+        "variant": "destructive"
+      }
+    ],
+    "card": [
+      "deck.pdf",
+      "(",
+      "1.2",
+      "MB)",
+      "Rattacher à un projet (optionnel)",
+      "Aucun projet",
+      "L'audit sera associé au projet sélectionné dans votre portefeuille.",
+      "Analyser",
+      "1",
+      "document",
+      "Fichier 'notes.txt' n'est pas un PDF"
+    ]
+  },
+  "trop_de_fichiers": {
+    "calls": [
+      {
+        "method": "POST",
+        "url": "/crowdfunding/analyze",
+        "body": {
+          "files": "deck.pdf"
+        },
+        "timeout": 120000,
+        "files": [
+          "deck.pdf"
+        ]
+      }
+    ],
+    "toasts": [
+      {
+        "title": "Erreur 400",
+        "description": "Maximum 5 fichiers autorisés",
+        "variant": "destructive"
+      }
+    ],
+    "card": [
+      "deck.pdf",
+      "(",
+      "1.2",
+      "MB)",
+      "Rattacher à un projet (optionnel)",
+      "Aucun projet",
+      "L'audit sera associé au projet sélectionné dans votre portefeuille.",
+      "Analyser",
+      "1",
+      "document",
+      "Maximum 5 fichiers autorisés"
+    ]
+  },
+  "projet_d_un_autre": {
+    "calls": [
+      {
+        "method": "POST",
+        "url": "/crowdfunding/analyze",
+        "body": {
+          "files": "deck.pdf"
+        },
+        "timeout": 120000,
+        "files": [
+          "deck.pdf"
+        ]
+      }
+    ],
+    "toasts": [],
+    "card": [
+      "deck.pdf",
+      "(",
+      "1.2",
+      "MB)",
+      "Rattacher à un projet (optionnel)",
+      "Aucun projet",
+      "L'audit sera associé au projet sélectionné dans votre portefeuille.",
+      "Analyser",
+      "1",
+      "document",
+      "Projet non trouvé"
+    ]
+  },
+  "serveur": {
+    "calls": [
+      {
+        "method": "POST",
+        "url": "/crowdfunding/analyze",
+        "body": {
+          "files": "deck.pdf"
+        },
+        "timeout": 120000,
+        "files": [
+          "deck.pdf"
+        ]
+      }
+    ],
+    "toasts": [
+      {
+        "title": "Erreur serveur",
+        "description": "boom",
+        "variant": "destructive"
+      }
+    ],
+    "card": [
+      "deck.pdf",
+      "(",
+      "1.2",
+      "MB)",
+      "Rattacher à un projet (optionnel)",
+      "Aucun projet",
+      "L'audit sera associé au projet sélectionné dans votre portefeuille.",
+      "Analyser",
+      "1",
+      "document",
+      "boom"
+    ]
+  },
+  "serveur_muet": {
+    "calls": [
+      {
+        "method": "POST",
+        "url": "/crowdfunding/analyze",
+        "body": {
+          "files": "deck.pdf"
+        },
+        "timeout": 120000,
+        "files": [
+          "deck.pdf"
+        ]
+      }
+    ],
+    "toasts": [
+      {
+        "title": "Erreur serveur",
+        "description": "Une erreur interne est survenue. Réessayez.",
+        "variant": "destructive"
+      }
+    ],
+    "card": [
+      "deck.pdf",
+      "(",
+      "1.2",
+      "MB)",
+      "Rattacher à un projet (optionnel)",
+      "Aucun projet",
+      "L'audit sera associé au projet sélectionné dans votre portefeuille.",
+      "Analyser",
+      "1",
+      "document",
+      "Analyse échouée — veuillez réessayer"
+    ]
+  }
+}

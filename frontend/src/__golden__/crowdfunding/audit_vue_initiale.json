@@ -1,0 +1,24 @@
+{
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/crowdfunding/audits"
+    },
+    {
+      "method": "GET",
+      "url": "/crowdfunding/dashboard"
+    }
+  ],
+  "toasts": [],
+  "text": [
+    "Audit Lab",
+    "Analysez vos projets crowdfunding par IA — uploadez un DECK ou FICI pour obtenir un audit complet",
+    "Glissez-déposez vos PDFs ici, ou cliquez pour sélectionner",
+    "PDF uniquement — max 5 fichiers, 10 MB chacun",
+    "Historique des audits (",
+    "3",
+    ")",
+    "Adresse : /crowdfunding/audit-lab"
+  ],
+  "disabled": []
+}

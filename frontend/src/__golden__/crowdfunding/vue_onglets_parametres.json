@@ -1,0 +1,101 @@
+{
+  "initial": {
+    "tabs": [
+      "Vue d'ensemble",
+      "Projets",
+      "Performance"
+    ],
+    "selected": [
+      "Performance"
+    ],
+    "panels": 1,
+    "fil": "Fil : Crowdfunding › Performance",
+    "address": "Adresse : /crowdfunding?tab=performance&source=alerte (POP)",
+    "headings": [
+      "H1 Crowdfunding",
+      "H2 Performance Crowdfunding",
+      "H3 Projets On Track",
+      "H3 Intérêts Projetés vs Perçus par Projet",
+      "H3 Détail par Projet",
+      "H3 Fiscalité 2026"
+    ],
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/crowdfunding/performance"
+      },
+      {
+        "method": "GET",
+        "url": "/crowdfunding/tax-report",
+        "params": {
+          "year": 2026
+        }
+      }
+    ],
+    "toasts": []
+  },
+  "projects": {
+    "tabs": [
+      "Vue d'ensemble",
+      "Projets",
+      "Performance"
+    ],
+    "selected": [
+      "Projets"
+    ],
+    "panels": 1,
+    "fil": "Fil : Crowdfunding › Projets",
+    "address": "Adresse : /crowdfunding?tab=projects (REPLACE)",
+    "headings": [
+      "H1 Crowdfunding",
+      "H2 Mes Projets",
+      "H3 Bureaux Part-Dieu",
+      "H3 Résidence des Tilleuls",
+      "H3 Lofts Canal",
+      "H3 Hôtel Lac",
+      "H3 Parking",
+      "H3 Entrepôt"
+    ],
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/crowdfunding"
+      }
+    ],
+    "toasts": []
+  },
+  "back": {
+    "tabs": [
+      "Vue d'ensemble",
+      "Projets",
+      "Performance"
+    ],
+    "selected": [
+      "Vue d'ensemble"
+    ],
+    "panels": 1,
+    "fil": "Fil : Crowdfunding › Vue d'ensemble",
+    "address": "Adresse : /crowdfunding (REPLACE)",
+    "headings": [
+      "H1 Crowdfunding",
+      "H2 Crowdfunding",
+      "H3 Exposé en défaut",
+      "H3 Prochaine Échéance",
+      "H3 Répartition par Plateforme",
+      "H3 Statut des Projets",
+      "H3 Cash-flows à venir",
+      "H3 Projets Récents"
+    ],
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/crowdfunding/dashboard"
+      },
+      {
+        "method": "GET",
+        "url": "/crowdfunding/cashflow-schedule"
+      }
+    ],
+    "toasts": []
+  }
+}

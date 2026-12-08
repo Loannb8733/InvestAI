@@ -1,0 +1,69 @@
+{
+  "initial": {
+    "text": [
+      "Nouveau projet",
+      "Plateforme",
+      "Choisir...",
+      "Nom du projet",
+      "Montant investi (€)",
+      "Taux annuel (%)",
+      "Durée (mois)",
+      "Remboursement",
+      "In Fine",
+      "Fréquence des intérêts",
+      "À maturité",
+      "Flat tax (%)",
+      "Date début",
+      "Date fin estimée",
+      "Statut",
+      "Actif",
+      "Description (optionnel)",
+      "URL du projet (optionnel)",
+      "Documents PDF (optionnel)",
+      "Cliquez pour ajouter des PDFs (max 5, 10 MB chacun)",
+      "Créer",
+      "Fermer"
+    ],
+    "fields": [
+      "Résidence Les Lilas - Paris 19 = ",
+      "500 = ",
+      "9.5 = ",
+      "24 = ",
+      "30 = 30",
+      "date = ",
+      "date = ",
+      "Division d'un ensemble immobilier en 5 lots... = ",
+      "https://... = "
+    ],
+    "selects": [
+      "Choisir...",
+      "In Fine",
+      "À maturité",
+      "Actif"
+    ],
+    "labelled": 0,
+    "disabled": [
+      "Créer"
+    ]
+  },
+  "steps": {
+    "plateforme": true,
+    "nom": true,
+    "montant_negatif": true,
+    "taux_150": true,
+    "duree_zero": false
+  },
+  "platforms": [
+    "Anaxago",
+    "Wiseed",
+    "Raizers",
+    "Homunity",
+    "ClubFunding",
+    "Fundimmo",
+    "October",
+    "Enerfip",
+    "Lendopolis",
+    "Tokimo",
+    "Autre"
+  ]
+}

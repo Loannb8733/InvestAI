@@ -1,0 +1,12 @@
+{
+  "amount": 180.0,
+  "capital_amount": 166.67,
+  "created_at": "2026-10-01T09:00:00Z",
+  "id": "00000000-0000-4000-8000-000000000040",
+  "interest_amount": 13.33,
+  "notes": null,
+  "payment_date": "2026-02-16",
+  "payment_type": "both",
+  "project_id": "00000000-0000-4000-8000-000000000012",
+  "tax_amount": 4.0
+}

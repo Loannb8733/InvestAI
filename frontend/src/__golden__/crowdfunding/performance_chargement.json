@@ -1,0 +1,22 @@
+{
+  "loading": [
+    "Crowdfunding",
+    "Vue d'ensemble",
+    "Projets",
+    "Performance",
+    "Adresse : /crowdfunding?tab=performance"
+  ],
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/crowdfunding/performance"
+    },
+    {
+      "method": "GET",
+      "url": "/crowdfunding/tax-report",
+      "params": {
+        "year": 2026
+      }
+    }
+  ]
+}

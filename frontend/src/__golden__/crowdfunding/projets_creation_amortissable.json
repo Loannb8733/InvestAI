@@ -1,0 +1,82 @@
+{
+  "amortizable": [
+    "Anaxago",
+    "Amortissable",
+    "Actif"
+  ],
+  "delayed": {
+    "text": [
+      "Nouveau projet",
+      "Plateforme",
+      "Anaxago",
+      "Nom du projet",
+      "Montant investi (€)",
+      "Taux annuel (%)",
+      "Durée (mois)",
+      "Remboursement",
+      "Amortissable",
+      "Flat tax (%)",
+      "Retard constaté (mois)",
+      "Date début",
+      "Date fin estimée",
+      "Statut",
+      "En retard",
+      "Description (optionnel)",
+      "URL du projet (optionnel)",
+      "Documents PDF (optionnel)",
+      "Cliquez pour ajouter des PDFs (max 5, 10 MB chacun)",
+      "Créer",
+      "Fermer"
+    ],
+    "fields": [
+      "Résidence Les Lilas - Paris 19 = Résidence Étoile",
+      "500 = 1500",
+      "9.5 = 9.5",
+      "24 = 18",
+      "30 = 30",
+      "0 = 0",
+      "date = ",
+      "date = ",
+      "Division d'un ensemble immobilier en 5 lots... = ",
+      "https://... = "
+    ],
+    "selects": [
+      "Anaxago",
+      "Amortissable",
+      "En retard"
+    ],
+    "labelled": 0
+  },
+  "writes": [
+    {
+      "method": "POST",
+      "url": "/crowdfunding",
+      "body": {
+        "platform": "Anaxago",
+        "project_name": "Résidence Étoile",
+        "invested_amount": 1500,
+        "annual_rate": 9.5,
+        "duration_months": 18,
+        "repayment_type": "amortizable",
+        "interest_frequency": "monthly",
+        "tax_rate": 30,
+        "delay_months": 4,
+        "status": "delayed"
+      }
+    }
+  ],
+  "reads": [
+    "/crowdfunding"
+  ],
+  "toasts": [
+    {
+      "title": "Projet créé"
+    }
+  ],
+  "open": false,
+  "invalidated": [
+    "dashboard",
+    "performance",
+    "audits"
+  ]
+}

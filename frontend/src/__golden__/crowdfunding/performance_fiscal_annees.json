@@ -1,0 +1,109 @@
+{
+  "current": [
+    "Fiscalité",
+    "2026",
+    "Intérêts = revenus de capitaux mobiliers · PFU 30 % (12,8 % IR + 17,2 % PS) prélevé à la source par les plateformes",
+    "2026",
+    "Aucun versement enregistré en",
+    "2026",
+    "."
+  ],
+  "years": {
+    "2022": {
+      "options": [
+        "2026",
+        "2025",
+        "2024",
+        "2023",
+        "2022"
+      ],
+      "calls": [
+        {
+          "method": "GET",
+          "url": "/crowdfunding/tax-report",
+          "params": {
+            "year": 2022
+          }
+        }
+      ],
+      "text": [
+        "Fiscalité",
+        "2022",
+        "Intérêts = revenus de capitaux mobiliers · PFU 30 % (12,8 % IR + 17,2 % PS) prélevé à la source par les plateformes",
+        "2022",
+        "Aucun versement enregistré en",
+        "2022",
+        "."
+      ]
+    },
+    "2025": {
+      "options": [
+        "2026",
+        "2025",
+        "2024",
+        "2023",
+        "2022"
+      ],
+      "calls": [
+        {
+          "method": "GET",
+          "url": "/crowdfunding/tax-report",
+          "params": {
+            "year": 2025
+          }
+        }
+      ],
+      "text": [
+        "Fiscalité",
+        "2025",
+        "Intérêts = revenus de capitaux mobiliers · PFU 30 % (12,8 % IR + 17,2 % PS) prélevé à la source par les plateformes",
+        "2025",
+        "Plateforme",
+        "Versements",
+        "Intérêts bruts",
+        "Retenue à la source",
+        "Net perçu",
+        "PFU théorique (30 %)",
+        "Fundimmo",
+        "1",
+        "55,00 €",
+        "0,00 €",
+        "55,00 €",
+        "16,50 €",
+        "Wiseed",
+        "1",
+        "180,00 €",
+        "0,00 €",
+        "180,00 €",
+        "54,00 €",
+        "TOTAL",
+        "2",
+        "235,00 €",
+        "0,00 €",
+        "235,00 €",
+        "70,50 €",
+        "À réconcilier avec l'IFU (formulaire 2561) fourni par chaque plateforme — case 2TR. Les intérêts déjà prélevés à la source n'entraînent pas de double imposition."
+      ]
+    },
+    "2026": {
+      "options": [
+        "2026",
+        "2025",
+        "2024",
+        "2023",
+        "2022"
+      ],
+      "calls": [],
+      "text": [
+        "Fiscalité",
+        "2026",
+        "Intérêts = revenus de capitaux mobiliers · PFU 30 % (12,8 % IR + 17,2 % PS) prélevé à la source par les plateformes",
+        "2026",
+        "Aucun versement enregistré en",
+        "2026",
+        "."
+      ]
+    }
+  },
+  "toasts": []
+}

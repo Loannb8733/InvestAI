@@ -1,0 +1,58 @@
+{
+  "actual_end_date": null,
+  "annual_rate": 10.0,
+  "asset_id": "00000000-0000-4000-8000-000000000004",
+  "created_at": "2026-10-01T09:00:00Z",
+  "delay_months": 0,
+  "description": null,
+  "documents": [
+    {
+      "audit_id": "00000000-0000-4000-8000-000000000000",
+      "created_at": "2026-10-01T09:00:00Z",
+      "file_name": "deck.pdf",
+      "file_size": 2048,
+      "id": "00000000-0000-4000-8000-000000000001",
+      "project_id": "00000000-0000-4000-8000-000000000002"
+    },
+    {
+      "audit_id": "00000000-0000-4000-8000-000000000000",
+      "created_at": "2026-10-01T09:00:00Z",
+      "file_name": "fici %22v2%22.pdf",
+      "file_size": 2048,
+      "id": "00000000-0000-4000-8000-000000000003",
+      "project_id": "00000000-0000-4000-8000-000000000002"
+    }
+  ],
+  "duration_months": 24,
+  "estimated_end_date": "2027-10-01",
+  "id": "00000000-0000-4000-8000-000000000002",
+  "interest_earned": 0.0,
+  "interest_frequency": "at_maturity",
+  "invested_amount": 1000.0,
+  "platform": "Anaxago",
+  "progress_percent": 52.2,
+  "project_name": "Résidence des Tilleuls",
+  "project_url": null,
+  "projected_interest_gross": 200.0,
+  "projected_total_interest": 140.0,
+  "repayment_type": "in_fine",
+  "repayments": [],
+  "schedule": [
+    {
+      "completed_at": "2026-10-01T09:00:00Z",
+      "due_date": "2027-10-01",
+      "expected_capital": 1000.0,
+      "expected_interest": 140.0,
+      "id": "00000000-0000-4000-8000-000000000005",
+      "is_completed": false,
+      "project_id": "00000000-0000-4000-8000-000000000002",
+      "repayment_id": null,
+      "status": "pending"
+    }
+  ],
+  "start_date": "2025-10-01",
+  "status": "active",
+  "tax_rate": 30.0,
+  "total_received": 0.0,
+  "updated_at": "2026-10-01T09:00:00Z"
+}

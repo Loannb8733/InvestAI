@@ -1,0 +1,103 @@
+{
+  "intérêts seuls": {
+    "summary": [
+      "Montant enregistré (brut)",
+      "12,00 €"
+    ],
+    "writes": [
+      {
+        "method": "POST",
+        "url": "/crowdfunding/00000000-0000-4000-8000-000000000012/repayments",
+        "body": {
+          "payment_date": "2026-10-17",
+          "amount": 12,
+          "payment_type": "interest",
+          "interest_amount": 12
+        }
+      }
+    ],
+    "reads": [
+      "/crowdfunding"
+    ],
+    "toasts": [
+      {
+        "title": "Versement enregistré"
+      }
+    ],
+    "open": false,
+    "invalidated": [
+      "dashboard",
+      "performance",
+      "audits"
+    ]
+  },
+  "capital seul": {
+    "summary": [
+      "Montant enregistré (brut)",
+      "250,00 €",
+      "Capital restant dû",
+      "1 583,33 €"
+    ],
+    "writes": [
+      {
+        "method": "POST",
+        "url": "/crowdfunding/00000000-0000-4000-8000-000000000012/repayments",
+        "body": {
+          "payment_date": "2026-10-17",
+          "amount": 250,
+          "payment_type": "capital",
+          "capital_amount": 250
+        }
+      }
+    ],
+    "reads": [
+      "/crowdfunding"
+    ],
+    "toasts": [
+      {
+        "title": "Versement enregistré"
+      }
+    ],
+    "open": false,
+    "invalidated": [
+      "dashboard",
+      "performance",
+      "audits"
+    ]
+  },
+  "intérêts négatifs": {
+    "summary": [
+      "Montant enregistré (brut)",
+      "5,00 €",
+      "Capital restant dû",
+      "1 823,33 €"
+    ],
+    "writes": [
+      {
+        "method": "POST",
+        "url": "/crowdfunding/00000000-0000-4000-8000-000000000012/repayments",
+        "body": {
+          "payment_date": "2026-10-17",
+          "amount": 5,
+          "payment_type": "capital",
+          "interest_amount": -5,
+          "capital_amount": 10
+        }
+      }
+    ],
+    "reads": [
+      "/crowdfunding"
+    ],
+    "toasts": [
+      {
+        "title": "Versement enregistré"
+      }
+    ],
+    "open": false,
+    "invalidated": [
+      "dashboard",
+      "performance",
+      "audits"
+    ]
+  }
+}

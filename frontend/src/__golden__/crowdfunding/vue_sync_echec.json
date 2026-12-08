@@ -1,0 +1,54 @@
+{
+  "serverError": {
+    "during": {
+      "label": "Synchronisation…",
+      "disabled": [
+        "Synchronisation…"
+      ]
+    },
+    "after": {
+      "label": "Sync Calendrier",
+      "disabled": []
+    },
+    "calls": [
+      {
+        "method": "POST",
+        "url": "/crowdfunding/sync-calendar"
+      }
+    ],
+    "toasts": [
+      {
+        "title": "Erreur serveur",
+        "description": "boom",
+        "variant": "destructive"
+      }
+    ],
+    "invalidated": []
+  },
+  "rateLimited": {
+    "during": {
+      "label": "Synchronisation…",
+      "disabled": [
+        "Synchronisation…"
+      ]
+    },
+    "after": {
+      "label": "Sync Calendrier",
+      "disabled": []
+    },
+    "calls": [
+      {
+        "method": "POST",
+        "url": "/crowdfunding/sync-calendar"
+      }
+    ],
+    "toasts": [
+      {
+        "title": "Erreur 429",
+        "description": "Rate limit exceeded: 5 per 1 minute",
+        "variant": "destructive"
+      }
+    ],
+    "invalidated": []
+  }
+}

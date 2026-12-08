@@ -1,0 +1,55 @@
+{
+  "empty": {
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/crowdfunding/dashboard"
+      },
+      {
+        "method": "GET",
+        "url": "/crowdfunding/cashflow-schedule"
+      }
+    ],
+    "toasts": [],
+    "text": [
+      "Crowdfunding",
+      "Vue d'ensemble",
+      "Projets",
+      "Performance",
+      "Crowdfunding",
+      "Gérez vos investissements en crowdfunding immobilier et PME",
+      "Aucun projet",
+      "Commencez par ajouter vos investissements en crowdfunding pour suivre leur performance et les intégrer à votre patrimoine global.",
+      "Ajouter un projet",
+      "Adresse : /crowdfunding"
+    ],
+    "disabled": [],
+    "links": [
+      "Ajouter un projet -> /crowdfunding/projects"
+    ]
+  },
+  "fundingDelayedDefaulted": {
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/crowdfunding/dashboard"
+      },
+      {
+        "method": "GET",
+        "url": "/crowdfunding/cashflow-schedule"
+      }
+    ],
+    "text": [
+      "Crowdfunding",
+      "Vue d'ensemble",
+      "Projets",
+      "Performance",
+      "Crowdfunding",
+      "Gérez vos investissements en crowdfunding immobilier et PME",
+      "Aucun projet",
+      "Commencez par ajouter vos investissements en crowdfunding pour suivre leur performance et les intégrer à votre patrimoine global.",
+      "Ajouter un projet",
+      "Adresse : /crowdfunding"
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "writes": [
+    {
+      "method": "POST",
+      "url": "/crowdfunding",
+      "body": {
+        "platform": "Anaxago",
+        "project_name": "Résidence Étoile",
+        "invested_amount": 1500,
+        "annual_rate": 9.5,
+        "duration_months": 18,
+        "repayment_type": "in_fine",
+        "interest_frequency": "at_maturity",
+        "tax_rate": 30,
+        "delay_months": 0,
+        "status": "active"
+      },
+      "timeout": 60000
+    },
+    {
+      "method": "POST",
+      "url": "/crowdfunding/00000000-0000-4000-8000-000000000001/documents",
+      "body": {
+        "files": "deck.pdf"
+      },
+      "timeout": 120000
+    }
+  ],
+  "reads": [
+    "/crowdfunding"
+  ],
+  "toasts": [
+    {
+      "title": "Erreur serveur",
+      "description": "boom",
+      "variant": "destructive"
+    },
+    {
+      "title": "Erreur lors de l'upload des documents",
+      "variant": "destructive"
+    },
+    {
+      "title": "Projet créé"
+    }
+  ],
+  "open": false,
+  "uploaded": [
+    [
+      "Content-Type: multipart/form-data",
+      "deck.pdf (2048 o)"
+    ]
+  ],
+  "invalidated": [
+    "dashboard",
+    "performance",
+    "audits"
+  ]
+}

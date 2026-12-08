@@ -1,0 +1,48 @@
+{
+  "failed": {
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/crowdfunding/dashboard"
+      },
+      {
+        "method": "GET",
+        "url": "/crowdfunding/cashflow-schedule"
+      }
+    ],
+    "toasts": [
+      {
+        "title": "Erreur serveur",
+        "description": "boom",
+        "variant": "destructive"
+      },
+      {
+        "variant": "destructive",
+        "title": "Erreur de chargement",
+        "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
+      }
+    ],
+    "text": [
+      "Crowdfunding",
+      "Vue d'ensemble",
+      "Projets",
+      "Performance",
+      "Impossible de charger le tableau de bord crowdfunding",
+      "La requête a échoué : Request failed with status code 500",
+      "Réessayer",
+      "Adresse : /crowdfunding"
+    ],
+    "disabled": [],
+    "links": []
+  },
+  "retry": {
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/crowdfunding/dashboard"
+      }
+    ],
+    "toasts": [],
+    "loaded": true
+  }
+}

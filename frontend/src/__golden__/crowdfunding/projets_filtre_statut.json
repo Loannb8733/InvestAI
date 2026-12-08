@@ -1,0 +1,64 @@
+{
+  "options": [
+    "Tous les statuts",
+    "En cours de levée",
+    "Actif",
+    "Terminé",
+    "En retard",
+    "Défaut"
+  ],
+  "result": {
+    "Tous les statuts": {
+      "trigger": "Tous les statuts",
+      "titles": [
+        "Bureaux Part-Dieu",
+        "Résidence des Tilleuls",
+        "Lofts Canal",
+        "Hôtel Lac",
+        "Parking",
+        "Entrepôt"
+      ],
+      "empty": false
+    },
+    "En cours de levée": {
+      "trigger": "En cours de levée",
+      "titles": [],
+      "empty": true
+    },
+    "Actif": {
+      "trigger": "Actif",
+      "titles": [
+        "Bureaux Part-Dieu",
+        "Résidence des Tilleuls",
+        "Parking",
+        "Entrepôt"
+      ],
+      "empty": false
+    },
+    "Terminé": {
+      "trigger": "Terminé",
+      "titles": [
+        "Lofts Canal"
+      ],
+      "empty": false
+    },
+    "En retard": {
+      "trigger": "En retard",
+      "titles": [],
+      "empty": true
+    },
+    "Défaut": {
+      "trigger": "Défaut",
+      "titles": [
+        "Hôtel Lac"
+      ],
+      "empty": false
+    }
+  },
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/crowdfunding"
+    }
+  ]
+}
