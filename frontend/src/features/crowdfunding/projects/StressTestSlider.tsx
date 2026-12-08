@@ -3,9 +3,9 @@ import { useQuery } from '@tanstack/react-query'
 import { Slider } from '@/components/ui/slider'
 import { Badge } from '@/components/ui/badge'
 import { Loader2, TrendingDown, ShieldAlert, Activity, ArrowRight } from 'lucide-react'
-import { crowdfundingApi } from '@/services/api'
+import { crowdfundingApi } from '../api'
 import { queryKeys } from '@/lib/queryKeys'
-import type { StressTestResult } from '@/types/crowdfunding'
+import type { StressTestResult } from '../types'
 
 const DELAY_STEPS = [0, 6, 12, 24]
 const DELAY_LABELS: Record<number, string> = {
@@ -53,7 +53,7 @@ export default function StressTestSlider({ projectId }: StressTestSliderProps) {
 
   const { data, isLoading, isError } = useQuery<StressTestResult>({
     queryKey: queryKeys.crowdfunding.stressTest(projectId, delayMonths),
-    queryFn: () => crowdfundingApi.getStressTest(projectId, delayMonths),
+    queryFn: () => crowdfundingApi.stressTest(projectId, delayMonths),
     staleTime: 60_000,
   })
 
@@ -61,7 +61,6 @@ export default function StressTestSlider({ projectId }: StressTestSliderProps) {
 
   return (
     <div className="space-y-5">
-      {/* IRR Hero display */}
       <div className={`relative rounded-lg ${getIrrBg(displayIrr)} ring-1 ${getGlowRing(displayIrr)} p-6 text-center transition-all duration-500`}>
         <p className="text-[11px] uppercase tracking-widest text-muted-foreground mb-2">
           TRI {delayMonths > 0 ? 'dégradé' : 'contractuel'}
@@ -91,7 +90,6 @@ export default function StressTestSlider({ projectId }: StressTestSliderProps) {
         )}
       </div>
 
-      {/* Slider section */}
       <div className="space-y-3 px-1">
         <div className="flex items-center justify-between text-xs text-muted-foreground mb-1">
           <span className="flex items-center gap-1.5">
@@ -125,7 +123,6 @@ export default function StressTestSlider({ projectId }: StressTestSliderProps) {
         </div>
       </div>
 
-      {/* Base vs Stressed comparison */}
       {data && delayMonths > 0 && (
         <div className="flex items-center gap-3 rounded-xl bg-muted/20 border border-border/50 p-3">
           <div className="flex-1 text-center">
@@ -147,7 +144,6 @@ export default function StressTestSlider({ projectId }: StressTestSliderProps) {
         </div>
       )}
 
-      {/* Cashflow mini-info */}
       {data && data.cashflows.length > 0 && (
         <div className="text-[11px] text-muted-foreground flex items-center justify-between px-1">
           <span>{data.cashflows.length} échéance{data.cashflows.length > 1 ? 's' : ''}</span>

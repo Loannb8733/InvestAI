@@ -1,59 +1,12 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { useToast } from '@/hooks/use-toast'
-import { crowdfundingApi } from '@/services/api'
+import { crowdfundingApi } from '../api'
 import { queryKeys } from '@/lib/queryKeys'
 import { formatCurrency } from '@/lib/utils'
-import {
-  CheckCircle2,
-  Circle,
-  AlertTriangle,
-  Loader2,
-  Banknote,
-  ChevronDown,
-  Clock,
-  TrendingUp,
-  CalendarCheck,
-  Timer,
-} from 'lucide-react'
-import type {
-  PaymentScheduleEntry,
-  ScheduleStatus,
-  CrowdfundingProject,
-} from '@/types/crowdfunding'
+import { ChevronDown, Clock, TrendingUp, Timer } from 'lucide-react'
+import type { PaymentScheduleEntry, ScheduleStatus, CrowdfundingProject } from '../types'
 import { useState, useMemo } from 'react'
-
-const STATUS_CONFIG: Record<
-  ScheduleStatus,
-  { icon: typeof CheckCircle2; color: string; label: string; bg: string; dot: string }
-> = {
-  paid: {
-    icon: CheckCircle2,
-    color: 'text-gain',
-    label: 'Payé',
-    bg: 'bg-gain/10 ring-1 ring-gain/20',
-    dot: 'bg-gain',
-  },
-  pending: {
-    icon: Circle,
-    color: 'text-warning',
-    label: 'En attente',
-    bg: 'bg-warning/10 ring-1 ring-warning/20',
-    dot: 'bg-warning',
-  },
-  overdue: {
-    icon: AlertTriangle,
-    color: 'text-loss',
-    label: 'En retard',
-    bg: 'bg-loss/10 ring-1 ring-loss/20',
-    dot: 'bg-loss',
-  },
-}
-
-const today = () => new Date().toISOString().split('T')[0]
+import TimelineRow from './TimelineRow'
 
 interface PaymentTimelineProps {
   project: CrowdfundingProject
@@ -109,7 +62,6 @@ export default function PaymentTimeline({ project }: PaymentTimelineProps) {
     },
   })
 
-  // Index repayments by id for quick lookup (normalize UUID casing)
   const repaymentMap = useMemo(() => {
     const map = new Map<string, { amount: number; payment_date: string; interest_amount: number | null; capital_amount: number | null }>()
     for (const r of project.repayments ?? []) {
@@ -185,7 +137,6 @@ export default function PaymentTimeline({ project }: PaymentTimelineProps) {
 
   return (
     <div className="space-y-5">
-      {/* Summary stats row */}
       <div className="grid grid-cols-4 gap-3">
         <div className="rounded-xl bg-gain/5 border border-gain/10 p-3 text-center">
           <p className="text-2xl font-serif font-medium tabular-nums text-gain">{stats.paidCount}</p>
@@ -205,7 +156,6 @@ export default function PaymentTimeline({ project }: PaymentTimelineProps) {
         </div>
       </div>
 
-      {/* Delay banner */}
       {project.delay_months > 0 && (
         <div className="flex items-center gap-2 rounded-lg bg-warning/10 border border-warning/20 px-3 py-2">
           <Timer className="h-4 w-4 text-warning shrink-0" />
@@ -225,7 +175,6 @@ export default function PaymentTimeline({ project }: PaymentTimelineProps) {
         </div>
       )}
 
-      {/* Capital recovery bar */}
       <div className="space-y-2">
         <div className="flex items-center justify-between text-xs">
           <span className="text-muted-foreground flex items-center gap-1.5">
@@ -244,7 +193,6 @@ export default function PaymentTimeline({ project }: PaymentTimelineProps) {
         </div>
       </div>
 
-      {/* Paid entries (collapsible) */}
       {paidEntries.length > 0 && (
         <div>
           <button
@@ -272,7 +220,6 @@ export default function PaymentTimeline({ project }: PaymentTimelineProps) {
         </div>
       )}
 
-      {/* Active entries (pending + overdue) */}
       {activeEntries.length > 0 && (
         <div className="space-y-1">
           {paidEntries.length > 0 && activeEntries.length > 0 && (
@@ -290,168 +237,6 @@ export default function PaymentTimeline({ project }: PaymentTimelineProps) {
           ))}
         </div>
       )}
-    </div>
-  )
-}
-
-function TimelineRow({
-  entry,
-  effectiveStatus,
-  isOptimistic,
-  onMarkPaid,
-  isPendingMutation,
-  actualAmount,
-  actualDate,
-  compact,
-}: {
-  entry: PaymentScheduleEntry
-  effectiveStatus: ScheduleStatus
-  isOptimistic: boolean
-  onMarkPaid?: (paymentDate: string, amount: number) => void
-  isPendingMutation?: boolean
-  actualAmount?: number
-  actualDate?: string
-  compact?: boolean
-}) {
-  const config = STATUS_CONFIG[effectiveStatus]
-  const Icon = config.icon
-  const expectedAmount = Number(entry.expected_capital) + Number(entry.expected_interest)
-  const isPending = effectiveStatus === 'pending' || effectiveStatus === 'overdue'
-  const [paymentDate, setPaymentDate] = useState(today)
-  const [editedAmount, setEditedAmount] = useState(expectedAmount.toFixed(2))
-  const [popoverOpen, setPopoverOpen] = useState(false)
-  const displayAmount = effectiveStatus === 'paid' && actualAmount != null ? Number(actualAmount) : expectedAmount
-  const displayDate = effectiveStatus === 'paid' && actualDate ? actualDate : entry.due_date
-
-  return (
-    <div
-      className={`group flex items-center gap-3 rounded-lg px-3 transition-colors duration-150 ${
-        compact ? 'py-1.5' : 'py-2.5 hover:bg-muted/30'
-      } ${effectiveStatus === 'overdue' ? 'bg-loss/3' : ''}`}
-    >
-      {/* Status icon */}
-      <div className={`flex items-center justify-center w-7 h-7 rounded-full shrink-0 ${config.bg} transition-all duration-300 ${
-        isOptimistic ? 'scale-110' : ''
-      }`}>
-        {isOptimistic ? (
-          <Loader2 className="h-3.5 w-3.5 animate-spin text-gain" />
-        ) : (
-          <Icon className={`h-3.5 w-3.5 ${config.color}`} />
-        )}
-      </div>
-
-      {/* Date */}
-      <div className={`min-w-[90px] ${compact ? 'text-xs' : 'text-sm'}`}>
-        <span className={effectiveStatus === 'paid' && !compact ? 'text-muted-foreground' : 'font-medium'}>
-          {new Date(displayDate).toLocaleDateString('fr-FR', {
-            day: 'numeric',
-            month: 'short',
-            year: compact ? undefined : 'numeric',
-          })}
-        </span>
-      </div>
-
-      {/* Breakdown */}
-      <div className="flex-1 flex items-center gap-3 min-w-0">
-        {entry.expected_interest > 0 && (
-          <span className={`text-xs tabular-nums ${compact ? 'text-muted-foreground' : ''}`}>
-            <span className="text-muted-foreground">Int. </span>
-            {formatCurrency(entry.expected_interest)}
-          </span>
-        )}
-        {entry.expected_capital > 0 && (
-          <span className={`text-xs tabular-nums ${compact ? 'text-muted-foreground' : ''}`}>
-            <span className="text-muted-foreground">Cap. </span>
-            {formatCurrency(entry.expected_capital)}
-          </span>
-        )}
-      </div>
-
-      {/* Total amount */}
-      <span className={`text-sm font-semibold tabular-nums shrink-0 ${
-        effectiveStatus === 'paid'
-          ? 'text-gain'
-          : effectiveStatus === 'overdue'
-            ? 'text-loss'
-            : ''
-      }`}>
-        {formatCurrency(displayAmount)}
-      </span>
-
-      {/* Action */}
-      <div className="w-[110px] shrink-0 flex justify-end">
-        {isPending && !isOptimistic && onMarkPaid && (
-          <Popover open={popoverOpen} onOpenChange={setPopoverOpen}>
-            <PopoverTrigger asChild>
-              <Button
-                variant="ghost"
-                size="sm"
-                className="h-7 px-2.5 text-xs opacity-0 group-hover:opacity-100 transition-opacity hover:bg-gain/10 hover:text-gain"
-                disabled={isPendingMutation}
-              >
-                <Banknote className="h-3.5 w-3.5 mr-1" />
-                Reçu
-              </Button>
-            </PopoverTrigger>
-            <PopoverContent className="w-56 p-3" align="end" side="top">
-              <div className="space-y-3">
-                <div className="space-y-1.5">
-                  <label className="text-xs font-medium flex items-center gap-1.5 text-muted-foreground">
-                    <CalendarCheck className="h-3 w-3" />
-                    Date de réception
-                  </label>
-                  <Input
-                    type="date"
-                    value={paymentDate}
-                    onChange={(e) => setPaymentDate(e.target.value)}
-                    className="h-8 text-xs"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <label className="text-xs font-medium flex items-center gap-1.5 text-muted-foreground">
-                    <Banknote className="h-3 w-3" />
-                    Montant reçu (€)
-                  </label>
-                  <Input
-                    type="number"
-                    step="0.01"
-                    min="0"
-                    value={editedAmount}
-                    onChange={(e) => setEditedAmount(e.target.value)}
-                    className="h-8 text-xs"
-                  />
-                  {parseFloat(editedAmount) !== expectedAmount && (
-                    <p className="text-[10px] text-muted-foreground">
-                      Attendu : {formatCurrency(expectedAmount)}
-                    </p>
-                  )}
-                </div>
-                <Button
-                  size="sm"
-                  className="w-full h-7 text-xs bg-gain hover:bg-gain"
-                  onClick={() => {
-                    onMarkPaid(paymentDate, parseFloat(editedAmount) || expectedAmount)
-                    setPopoverOpen(false)
-                  }}
-                  disabled={isPendingMutation || !paymentDate || (parseFloat(editedAmount) || 0) <= 0}
-                >
-                  {isPendingMutation ? (
-                    <Loader2 className="h-3 w-3 animate-spin mr-1" />
-                  ) : (
-                    <CheckCircle2 className="h-3 w-3 mr-1" />
-                  )}
-                  Confirmer
-                </Button>
-              </div>
-            </PopoverContent>
-          </Popover>
-        )}
-        {effectiveStatus === 'paid' && !isOptimistic && !compact && (
-          <Badge variant="outline" className="text-gain border-gain/20 text-[10px] px-1.5">
-            Payé
-          </Badge>
-        )}
-      </div>
     </div>
   )
 }

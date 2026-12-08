@@ -3,7 +3,7 @@ import { Badge } from '@/components/ui/badge'
 import { AlertTriangle, CheckCircle2, Globe, Building2, TrendingUp, TrendingDown } from 'lucide-react'
 import { ResponsiveRadar } from '@nivo/radar'
 import { useNivoTheme } from '@/components/charts/nivo-theme'
-import type { ProjectAudit } from '@/types/crowdfunding'
+import type { ProjectAudit } from '@/features/crowdfunding/auditTypes'
 
 const IMPACT_CONFIG = {
   ameliore: { label: 'Améliore la diversification', color: 'bg-gain', icon: CheckCircle2 },

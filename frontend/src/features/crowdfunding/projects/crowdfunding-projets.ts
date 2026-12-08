@@ -1,29 +1,9 @@
 import { AlertTriangle, CheckCircle2, Clock } from 'lucide-react'
-import type { CrowdfundingProject } from '@/types/crowdfunding'
+import type { CrowdfundingProject } from '../types'
 
-/**
- * Les deux décisions d'affichage de la page « Mes Projets ».
- *
- * Sorties du composant pour être éprouvées directement : la page fait 1 073
- * lignes et était à 0 %, alors que ces deux fonctions gouvernent la pastille de
- * santé lue en premier sur chaque projet, et l'ordre dans lequel les six
- * projets réels apparaissent.
- *
- * (Un fichier à part, et non un export de plus depuis la page : ESLint refuse
- * qu'un module de composant exporte autre chose qu'un composant.)
- */
 
 export type ScheduleHealth = 'none' | 'healthy' | 'warning' | 'danger'
 
-/**
- * La pastille de santé d'un projet, lue depuis son échéancier.
- *
- * L'ordre des tests porte le sens : **un seul retard suffit** à faire passer le
- * projet au rouge, quel que soit le nombre d'échéances déjà honorées — c'est
- * l'information qui appelle une action. Sans retard, une échéance payée fait
- * foi que l'argent revient ; un échéancier entièrement à venir reste « en
- * attente », parce que rien n'a encore été prouvé.
- */
 export function getScheduleHealth(project: CrowdfundingProject): ScheduleHealth {
   const schedule = project.schedule ?? []
   if (schedule.length === 0) return 'none'
@@ -41,13 +21,6 @@ export const HEALTH_CONFIG: Record<ScheduleHealth, { dot: string; label: string;
   danger: { dot: 'bg-loss', label: 'Retard détecté', icon: AlertTriangle },
 }
 
-/**
- * Filtre par statut puis ordonne, sans jamais toucher au tableau reçu.
- *
- * `sort` trie en place : appliqué directement aux données du cache de requêtes,
- * il réordonnerait la liste que d'autres vues partagent. La branche « tous »
- * recopie donc explicitement, là où `filter` produit déjà un nouveau tableau.
- */
 export function trierEtFiltrer(
   projects: CrowdfundingProject[],
   statusFilter: string,

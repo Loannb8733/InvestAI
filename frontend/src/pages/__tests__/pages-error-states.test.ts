@@ -23,11 +23,11 @@ const CRITIQUES = [
   'TransactionsPage',
   'AlertsPage',
   'AdminPage',
-  'CrowdfundingDashboardPage',
-  'CrowdfundingPerformancePage',
+  'features/crowdfunding/overview/OverviewTab',
+  'features/crowdfunding/performance/PerformanceTab',
   'GoalsPage',
   'SimulationsPage',
-  'CrowdfundingProjectsPage',
+  'features/crowdfunding/projects/ProjectsTab',
 ] as const
 
 /**
@@ -58,7 +58,7 @@ const lireFeature = (chemin: string) => {
 }
 
 const source = (page: string) => {
-  const src = lireModule(`pages/${page}`)
+  const src = page.includes('/') ? lireFeature(page) : lireModule(`pages/${page}`)
   const features = [...src.matchAll(/from '@\/(features\/[^']+)'/g)].map(([, chemin]) => lireFeature(chemin))
   return [src, ...features].join('\n')
 }
