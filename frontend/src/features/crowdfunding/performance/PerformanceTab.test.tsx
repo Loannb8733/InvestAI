@@ -69,7 +69,7 @@ describe('Graphique « Intérêts Projetés vs Perçus » — légende', () => {
 describe('PerformanceTab', () => {
   it('affiche le titre qui porte le sens du graphique', async () => {
     renderWithQuery(<PerformanceTab />)
-    expect(await screen.findByText('Intérêts Projetés vs Perçus par Projet')).toBeInTheDocument()
+    expect(await screen.findByText('Intérêts projetés vs perçus par projet')).toBeInTheDocument()
     expect(screen.getByText('montants bruts de fiscalité')).toBeInTheDocument()
   })
 })

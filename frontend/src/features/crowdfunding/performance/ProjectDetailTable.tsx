@@ -1,22 +1,24 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { formatCurrency } from '@/lib/utils'
-import type { CrowdfundingPerformanceItem } from '../types'
-import { formatGapPts, formatPercent, gapColorClass } from './format'
+import { STATUS_COLORS, STATUS_LABELS, type CrowdfundingPerformanceItem } from '../types'
+import { useMoney } from '../useMoney'
+import { formatGapPts, formatRate, formatXirr, gapColorClass } from './format'
 import XirrUnavailable from './XirrUnavailable'
 
 function ProjectRow({ project: p }: { project: CrowdfundingPerformanceItem }) {
+  const { money } = useMoney()
+  const status = p.status === 'active' && !p.on_track ? 'delayed' : p.status
   return (
     <tr className="border-b border-border/50 last:border-0">
       <td className="py-3 max-w-[200px] truncate">
         {p.project_name || '—'}
       </td>
       <td className="py-3 text-muted-foreground">{p.platform}</td>
-      <td className="py-3 text-right">{formatCurrency(p.invested_amount)}</td>
-      <td className="py-3 text-right">{p.annual_rate}%</td>
+      <td className="py-3 text-right">{money(p.invested_amount)}</td>
+      <td className="py-3 text-right">{formatRate(p.annual_rate)}</td>
       <td className="py-3 text-right tabular-nums">
         {p.realized_xirr !== null ? (
-          formatPercent(p.realized_xirr)
+          formatXirr(p.realized_xirr)
         ) : (
           <XirrUnavailable />
         )}
@@ -31,9 +33,9 @@ function ProjectRow({ project: p }: { project: CrowdfundingPerformanceItem }) {
         )}
       </td>
       <td className="py-3 text-right text-gain">
-        {formatCurrency(p.projected_interest_gross ?? 0)}
+        {money(p.projected_interest_gross ?? 0)}
       </td>
-      <td className="py-3 text-right">{formatCurrency(p.interest_earned ?? 0)}</td>
+      <td className="py-3 text-right">{money(p.interest_earned ?? 0)}</td>
       <td className="py-3 text-center">
         <div className="flex items-center justify-center gap-2">
           <div className="w-16 h-1.5 bg-muted rounded-full overflow-hidden">
@@ -43,20 +45,14 @@ function ProjectRow({ project: p }: { project: CrowdfundingPerformanceItem }) {
             />
           </div>
           <span className="text-xs text-muted-foreground w-10">
-            {p.progress_percent}%
+            {formatRate(p.progress_percent)}
           </span>
         </div>
       </td>
       <td className="py-3 text-center">
-        {p.on_track ? (
-          <Badge variant="secondary" className="bg-gain/10 text-gain">
-            OK
-          </Badge>
-        ) : (
-          <Badge variant="secondary" className="bg-warning/10 text-warning">
-            Retard
-          </Badge>
-        )}
+        <Badge variant="secondary" className={STATUS_COLORS[status]}>
+          {STATUS_LABELS[status]}
+        </Badge>
       </td>
     </tr>
   )
@@ -66,7 +62,7 @@ export default function ProjectDetailTable({ projects }: { projects: Crowdfundin
   return (
     <Card elevation="raised">
       <CardHeader>
-        <CardTitle>Détail par Projet</CardTitle>
+        <CardTitle>Détail par projet</CardTitle>
       </CardHeader>
       <CardContent>
         <div className="overflow-x-auto">

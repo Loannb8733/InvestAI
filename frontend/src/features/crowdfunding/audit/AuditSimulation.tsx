@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Banknote, Calculator, Calendar, Percent, TrendingUp, Wallet } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { formatCurrency } from '@/lib/utils'
+import { euros, pct } from './format'
 import type { ProjectAudit } from '../auditTypes'
 
 type Simulation = NonNullable<ProjectAudit['investment_simulation']>
@@ -36,7 +37,7 @@ export default function AuditSimulation({ sim }: { sim: Simulation }) {
                 {formatCurrency(sim.investment_amount)}
               </p>
               <p className="text-xs text-muted-foreground mt-1">
-                minimum 100 € obligatoire
+                minimum {euros(100)} obligatoire
               </p>
             </div>
             <div className="bg-gain/10 border border-gain/20 rounded-lg p-4">
@@ -48,7 +49,7 @@ export default function AuditSimulation({ sim }: { sim: Simulation }) {
                 +{formatCurrency(sim.net_interest)}
               </p>
               <p className="text-xs text-muted-foreground mt-1">
-                après flat tax 30%
+                après prélèvement forfaitaire unique
               </p>
             </div>
             <div className="bg-accent/10 border border-accent/20 rounded-lg p-4">
@@ -69,7 +70,7 @@ export default function AuditSimulation({ sim }: { sim: Simulation }) {
                 ROI net
               </div>
               <p className="text-2xl font-serif font-medium text-warning">
-                {sim.roi_net_percent}%
+                {pct(sim.roi_net_percent)}
               </p>
               <p className="text-xs text-muted-foreground mt-1">
                 sur {sim.duration_months} mois
@@ -84,14 +85,14 @@ export default function AuditSimulation({ sim }: { sim: Simulation }) {
             </h4>
             <div className="grid gap-2 text-sm">
               <DetailRow label="Montant investi" value={formatCurrency(sim.investment_amount)} />
-              <DetailRow label="Taux annuel (TRI)" value={<>{sim.tri_percent}%</>} />
+              <DetailRow label="Taux annuel (TRI)" value={pct(sim.tri_percent)} />
               <DetailRow label="Durée estimée" value={<>{sim.duration_months} mois</>} />
               <div className="border-t border-muted pt-2 mt-1 flex justify-between">
                 <span className="text-muted-foreground">Intérêts bruts</span>
                 <span className="font-medium text-gain">+{formatCurrency(sim.gross_interest)}</span>
               </div>
               <DetailRow
-                label="Flat tax (30%)"
+                label="Prélèvement forfaitaire unique"
                 value={<>-{formatCurrency(sim.tax_amount)}</>}
                 className="font-medium text-loss"
               />

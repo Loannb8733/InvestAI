@@ -12,13 +12,24 @@
       ]
     }
   ],
-  "toasts": [
-    {
-      "title": "Erreur de validation",
-      "description": "Données invalides. Vérifiez les champs.",
-      "variant": "destructive"
-    }
-  ],
-  "crash": true,
-  "text": []
+  "toasts": [],
+  "crash": false,
+  "text": [
+    "Audit Lab",
+    "Analyse un projet de crowdfunding à partir de ses documents (plaquette ou fiche d’informations clés) pour obtenir un audit complet",
+    "Glisse tes PDF ici ou clique pour les choisir",
+    "PDF uniquement, 5 fichiers maximum, 10 Mo chacun",
+    "deck.pdf",
+    "(1,2 Mo)",
+    "Rattacher à un projet (facultatif)",
+    "Aucun projet",
+    "L’audit sera associé au projet choisi dans ton portefeuille.",
+    "Analyser",
+    "le document",
+    "Field required",
+    "Historique des audits (",
+    "1",
+    ")",
+    "Adresse : /crowdfunding/audit-lab"
+  ]
 }

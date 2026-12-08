@@ -1,124 +1,100 @@
 {
   "pas_un_pdf": {
     "toasts": [],
-    "card": []
+    "card": [
+      "Fichiers écartés :",
+      "notes.txt : ce n’est pas un PDF."
+    ]
   },
   "trop_lourd": {
     "toasts": [],
-    "card": []
+    "card": [
+      "Fichiers écartés :",
+      "gros.pdf : plus de 10 Mo."
+    ]
   },
   "limite_de_taille": {
     "toasts": [],
     "card": [
       "juste.pdf",
-      "(",
-      "10.0",
-      "MB)",
-      "Rattacher à un projet (optionnel)",
+      "(10 Mo)",
+      "Rattacher à un projet (facultatif)",
       "Aucun projet",
-      "L'audit sera associé au projet sélectionné dans votre portefeuille.",
+      "L’audit sera associé au projet choisi dans ton portefeuille.",
       "Analyser",
-      "1",
-      "document"
+      "le document"
     ]
   },
   "six_d_un_coup": {
     "toasts": [],
     "card": [
+      "Fichiers écartés :",
+      "doc6.pdf : 5 fichiers maximum.",
       "doc1.pdf",
-      "(",
-      "1.2",
-      "MB)",
+      "(1,2 Mo)",
       "doc2.pdf",
-      "(",
-      "1.2",
-      "MB)",
+      "(1,2 Mo)",
       "doc3.pdf",
-      "(",
-      "1.2",
-      "MB)",
+      "(1,2 Mo)",
       "doc4.pdf",
-      "(",
-      "1.2",
-      "MB)",
+      "(1,2 Mo)",
       "doc5.pdf",
-      "(",
-      "1.2",
-      "MB)",
-      "Rattacher à un projet (optionnel)",
+      "(1,2 Mo)",
+      "Rattacher à un projet (facultatif)",
       "Aucun projet",
-      "L'audit sera associé au projet sélectionné dans votre portefeuille.",
+      "L’audit sera associé au projet choisi dans ton portefeuille.",
       "Analyser",
-      "5",
-      "document",
-      "s"
+      "5 documents"
     ]
   },
   "trois_puis_trois": {
     "toasts": [],
     "card": [
+      "Fichiers écartés :",
+      "b3.pdf : 5 fichiers maximum.",
       "a1.pdf",
-      "(",
-      "1.2",
-      "MB)",
+      "(1,2 Mo)",
       "a2.pdf",
-      "(",
-      "1.2",
-      "MB)",
+      "(1,2 Mo)",
       "a3.pdf",
-      "(",
-      "1.2",
-      "MB)",
+      "(1,2 Mo)",
       "b1.pdf",
-      "(",
-      "1.2",
-      "MB)",
+      "(1,2 Mo)",
       "b2.pdf",
-      "(",
-      "1.2",
-      "MB)",
-      "Rattacher à un projet (optionnel)",
+      "(1,2 Mo)",
+      "Rattacher à un projet (facultatif)",
       "Aucun projet",
-      "L'audit sera associé au projet sélectionné dans votre portefeuille.",
+      "L’audit sera associé au projet choisi dans ton portefeuille.",
       "Analyser",
-      "5",
-      "document",
-      "s"
+      "5 documents"
     ]
   },
   "doublon": {
     "toasts": [],
     "card": [
+      "Fichiers écartés :",
+      "deck.pdf : déjà ajouté.",
       "deck.pdf",
-      "(",
-      "1.2",
-      "MB)",
-      "deck.pdf",
-      "(",
-      "1.2",
-      "MB)",
-      "Rattacher à un projet (optionnel)",
+      "(1,2 Mo)",
+      "Rattacher à un projet (facultatif)",
       "Aucun projet",
-      "L'audit sera associé au projet sélectionné dans votre portefeuille.",
+      "L’audit sera associé au projet choisi dans ton portefeuille.",
       "Analyser",
-      "2",
-      "document",
-      "s"
+      "le document"
     ]
   },
   "melange": {
     "toasts": [],
     "card": [
+      "Fichiers écartés :",
+      "notes.txt : ce n’est pas un PDF.",
       "deck.pdf",
-      "(",
-      "1.2",
-      "MB)",
-      "Rattacher à un projet (optionnel)",
+      "(1,2 Mo)",
+      "Rattacher à un projet (facultatif)",
       "Aucun projet",
-      "L'audit sera associé au projet sélectionné dans votre portefeuille.",
+      "L’audit sera associé au projet choisi dans ton portefeuille.",
       "Analyser",
-      "1",
-      "document"
+      "le document"
     ]
   }
 }

@@ -17,6 +17,11 @@ interface InvestmentSimulation {
   roi_net_percent: number
 }
 
+export interface ConcentrationAxis {
+  score: number
+  detail?: string
+}
+
 export interface ProjectAudit {
   id: string
   project_id: string | null
@@ -50,7 +55,7 @@ export interface ProjectAudit {
   suggested_investment: number | null
   diversification_impact: string | null
   correlation_score: number | null
-  portfolio_concentration: Record<string, number> | null
+  portfolio_concentration: Record<string, ConcentrationAxis | number> | null
   investment_simulation: InvestmentSimulation | null
   created_at: string
 }

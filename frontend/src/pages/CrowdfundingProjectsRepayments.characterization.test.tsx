@@ -82,7 +82,7 @@ describe('Projets — versements', () => {
     type('6.72', '13.33')
     type('0.00', '166.67')
     type('2.03', '4')
-    type('Coupon mensuel mars 2026...', 'Échéance février')
+    type('Coupon mensuel mars 2026…', 'Échéance février')
     fireEvent.change(dateField(), { target: { value: '2026-02-16' } })
     const filled = visibleText(dialog())
     const result = await send()
@@ -100,7 +100,7 @@ describe('Projets — versements', () => {
       type('6.72', interest)
       type('0.00', capital)
       const summary = between(visibleText(dialog()), 'Montant enregistré (brut)', 'Notes (optionnel)')
-      cases[label] = { summary, ...(await send()) }
+      cases[label] = { summary, ...(interest.startsWith('-') ? { disabled: save().disabled } : await send()) }
     }
     await golden('projets_versement_types', cases)
   })
@@ -147,7 +147,7 @@ describe('Projets — versements', () => {
     fireEvent.click(card('Bureaux Part-Dieu').getAllByRole('button', { name: 'Supprimer ce versement' })[0])
     calls.length = 0
     fireEvent.click(within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Supprimer' }))
-    await until(() => toasts.length > 1)
+    await until(() => toasts.length > 0)
     await pause(100)
     await golden('projets_versement_suppression_refusee', { writes: writes(), toasts: [...toasts], open: screen.queryByRole('alertdialog') !== null, invalidated: [...invalidated] })
   })

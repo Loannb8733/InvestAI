@@ -16,9 +16,10 @@ interface ConfirmDeleteDialogProps {
   title: string
   description: ReactNode
   onConfirm: () => void
+  pending: boolean
 }
 
-export default function ConfirmDeleteDialog({ open, onOpenChange, title, description, onConfirm }: ConfirmDeleteDialogProps) {
+export default function ConfirmDeleteDialog({ open, onOpenChange, title, description, onConfirm, pending }: ConfirmDeleteDialogProps) {
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent>
@@ -29,7 +30,11 @@ export default function ConfirmDeleteDialog({ open, onOpenChange, title, descrip
         <AlertDialogFooter>
           <AlertDialogCancel>Annuler</AlertDialogCancel>
           <AlertDialogAction
-            onClick={onConfirm}
+            onClick={(event) => {
+              event.preventDefault()
+              onConfirm()
+            }}
+            disabled={pending}
             className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
           >
             Supprimer

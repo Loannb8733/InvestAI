@@ -2,8 +2,6 @@ import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import DiversificationRadar from './DiversificationRadar'
 
-// Nivo needs real layout measurement (absent in jsdom) — stub it out; the a11y
-// contract under test lives in the sibling progressbars, not the SVG.
 vi.mock('@nivo/radar', () => ({ ResponsiveRadar: () => null }))
 vi.mock('@/components/charts/nivo-theme', () => ({
   useNivoTheme: () => ({ theme: {}, color: () => '#000' }),
@@ -20,17 +18,21 @@ describe('DiversificationRadar — accessibility (not colour-only)', () => {
   it('exposes the coloured bars as progressbars with numeric values', () => {
     render(<DiversificationRadar audit={audit} />)
     const bars = screen.getAllByRole('progressbar')
-    // 1 correlation-score bar + 3 concentration axes.
     expect(bars.length).toBe(4)
-    const score = screen.getByLabelText(/Score de corrélation : 72%/)
+    const score = screen.getByLabelText(/Score de corrélation : 72\s%/)
     expect(score).toHaveAttribute('aria-valuenow', '72')
-    expect(screen.getByLabelText(/Concentration Géographie : 80%/)).toBeInTheDocument()
+    expect(screen.getByLabelText(/Concentration Géographie : 80\s%/)).toBeInTheDocument()
+  })
+
+  it('reads backend axes given as score and detail', () => {
+    const detailed = { ...audit, portfolio_concentration: { geographic: { score: 0.5, detail: 'Deux projets à Lyon' } } } as typeof audit
+    render(<DiversificationRadar audit={detailed} />)
+    expect(screen.getByLabelText(/Concentration Géographie : 50\s%/)).toBeInTheDocument()
+    expect(screen.getByText('Deux projets à Lyon')).toBeInTheDocument()
   })
 
   it('distinguishes "dégrade" from "neutre" by icon, not colour alone', () => {
     const { container } = render(<DiversificationRadar audit={audit} />)
-    // lucide renders the icon name as a data attribute; degrade must not reuse
-    // the neutre triangle.
     expect(container.querySelector('.lucide-trending-down')).toBeTruthy()
   })
 })

@@ -47,7 +47,7 @@ vi.mock('@/hooks/use-toast', () => {
 
 const server = createFakeServer()
 const { calls, routes } = server
-const loaded = () => shown('Détail par Projet')() && shown(/^À réconcilier/)()
+const loaded = () => shown('Détail par projet')() && shown(/^À réconcilier/)()
 const open = (ready = loaded) => openCrowdfunding('/crowdfunding?tab=performance', ready)
 const snapshot = (container: HTMLElement) => capture(calls, toasts, container)
 
@@ -138,10 +138,10 @@ describe('Performance — synthèse et détail', () => {
 describe('Performance — rapport fiscal', () => {
   it('change d’année fiscale', async () => {
     routes['GET /crowdfunding/tax-report'] = byYear({ 2025: TAX_REPORT_2025 })
-    await open(() => shown('Détail par Projet')() && shown(/Aucun versement enregistré en 2026/)())
+    await open(() => shown('Détail par projet')() && shown(/Aucun versement enregistré en 2026/)())
     const current = taxSection()
     const years: Record<string, unknown> = {}
-    for (const year of ['2025', '2022', '2026']) {
+    for (const year of ['2025', '2024', '2026']) {
       calls.length = 0
       const options = pick(year)
       await until(() => shown(`Fiscalité ${year}`)() && !shown('Chargement…')())
@@ -163,9 +163,9 @@ describe('Performance — rapport fiscal', () => {
     await golden('performance_fiscal_chargement', { loading, calls: [...calls], loaded: taxSection() })
   })
 
-  it('maquille le rapport fiscal en échec en année sans versement', async () => {
+  it('signale le rapport fiscal en échec', async () => {
     routes['GET /crowdfunding/tax-report'] = failure
-    const container = await open(() => shown('Détail par Projet')() && shown(/Aucun versement enregistré/)())
+    const container = await open(() => shown('Détail par projet')() && shown(/Impossible de charger la fiscalité/)())
     await pause(200)
     await golden('performance_fiscal_echec', { calls: [...calls], toasts: [...toasts], text: taxSection(), disabled: disabledControls(container) })
   })

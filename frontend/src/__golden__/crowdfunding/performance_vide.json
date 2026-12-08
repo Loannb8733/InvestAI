@@ -3,13 +3,6 @@
     {
       "method": "GET",
       "url": "/crowdfunding/performance"
-    },
-    {
-      "method": "GET",
-      "url": "/crowdfunding/tax-report",
-      "params": {
-        "year": 2026
-      }
     }
   ],
   "toasts": [],
@@ -19,7 +12,10 @@
     "Projets",
     "Performance",
     "Performance Crowdfunding",
+    "Suivi des rendements projetés et réalisés",
     "Aucun projet à analyser",
+    "Ajoute tes projets de crowdfunding pour suivre leurs rendements.",
+    "Ajouter un projet",
     "Adresse : /crowdfunding?tab=performance"
   ],
   "disabled": []

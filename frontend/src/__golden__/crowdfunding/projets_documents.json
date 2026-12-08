@@ -1,15 +1,15 @@
 {
   "text": [
-    "document(s)",
+    "2 documents",
     "deck.pdf",
-    "fici %22v2%22.pdf"
+    "fici \"v2\".pdf"
   ],
   "names": [
-    "",
-    ""
+    "Télécharger deck.pdf",
+    "Télécharger fici \"v2\".pdf"
   ],
   "card": [
-    "document(s)"
+    "2 documents"
   ],
   "download": {
     "calls": [
@@ -45,8 +45,9 @@
     ],
     "toasts": [
       {
-        "title": "Erreur de téléchargement",
-        "variant": "destructive"
+        "variant": "destructive",
+        "title": "Téléchargement impossible",
+        "description": "Not Found"
       }
     ]
   }

@@ -1,13 +1,14 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { formatCurrency } from '@/lib/utils'
 import { ResponsivePie } from '@nivo/pie'
 import { useNivoTheme } from '@/components/charts/nivo-theme'
 import type { CrowdfundingDashboard } from '../types'
+import { useMoney } from '../useMoney'
 
 const COLOR_TOKENS = ['--chart-5', '--chart-3', '--chart-1', '--chart-4', '--chart-2', '--chart-2']
 
 export default function PlatformBreakdownCard({ dashboard: d }: { dashboard: CrowdfundingDashboard }) {
   const { theme, color } = useNivoTheme()
+  const { money } = useMoney()
   const usingOutstanding = d.platform_breakdown_outstanding !== undefined
   const breakdown = d.platform_breakdown_outstanding ?? d.platform_breakdown
   const platformData = Object.entries(breakdown).map(([name, value], i) => ({
@@ -20,7 +21,7 @@ export default function PlatformBreakdownCard({ dashboard: d }: { dashboard: Cro
   return (
     <Card elevation="raised">
       <CardHeader>
-        <CardTitle>Répartition par Plateforme</CardTitle>
+        <CardTitle>Répartition par plateforme</CardTitle>
         <p className="text-xs text-muted-foreground">
           {usingOutstanding
             ? 'exposition au capital restant dû (projets en défaut exclus)'
@@ -48,7 +49,7 @@ export default function PlatformBreakdownCard({ dashboard: d }: { dashboard: Cro
                   <div className="rounded-lg border border-border bg-popover px-3 py-2 shadow-md">
                     <p className="text-sm font-medium">{datum.label}</p>
                     <p className="mt-0.5 font-mono text-sm tabular-nums">
-                      {formatCurrency(datum.value)}
+                      {money(datum.value)}
                     </p>
                   </div>
                 )}
@@ -64,7 +65,7 @@ export default function PlatformBreakdownCard({ dashboard: d }: { dashboard: Cro
                     />
                     {p.label}
                   </div>
-                  <span className="font-medium">{formatCurrency(p.value)}</span>
+                  <span className="font-medium">{money(p.value)}</span>
                 </div>
               ))}
             </div>

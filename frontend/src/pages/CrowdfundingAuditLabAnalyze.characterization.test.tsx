@@ -67,10 +67,10 @@ describe('Audit Lab — sélection des PDF', () => {
     const container = await open()
     await dropped(pdf('deck.pdf', 1.24), pdf('fici.pdf', 0.04))
     const deux = snapshot(container)
-    fireEvent.click(screen.getAllByRole('button', { name: 'Retirer ce fichier' })[0])
+    fireEvent.click(screen.getByRole('button', { name: 'Retirer deck.pdf' }))
     await until(() => !shown('deck.pdf')())
     const un = snapshot(container).text
-    fireEvent.click(screen.getByRole('button', { name: 'Retirer ce fichier' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Retirer fici.pdf' }))
     await until(() => !shown('fici.pdf')())
     await golden('audit_selection', { deux, un, aucun: snapshot(container).text })
   })
@@ -102,7 +102,7 @@ describe('Audit Lab — analyse', () => {
     const resultat = snapshot(container)
     calls.length = 0
     fireEvent.click(screen.getByRole('button', { name: 'Nouvelle analyse' }))
-    await until(shown(/Glissez-déposez/))
+    await until(shown(/Glisse tes PDF/))
     await pause(200)
     await golden('audit_analyse_rattachee', { pendant, resultat, retour: snapshot(container), invalidated: [...invalidated] })
   })
@@ -123,7 +123,7 @@ describe('Audit Lab — analyse', () => {
     await dropped(pdf('deck.pdf'))
     calls.length = 0
     fireEvent.click(analyzeButton())
-    await until(() => analyzed().length === 1 && shown('boom')())
+    await until(() => analyzed().length === 1 && shown(/L’analyse a échoué/)())
     const echec = snapshot(container)
     routes['POST /crowdfunding/analyze'] = echoProject(ANALYZE_STATIC)
     calls.length = 0

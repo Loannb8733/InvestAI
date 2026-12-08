@@ -13,24 +13,15 @@
         ]
       }
     ],
-    "toasts": [
-      {
-        "title": "Erreur 400",
-        "description": "Aucun texte extractible des PDFs fournis",
-        "variant": "destructive"
-      }
-    ],
+    "toasts": [],
     "card": [
       "deck.pdf",
-      "(",
-      "1.2",
-      "MB)",
-      "Rattacher à un projet (optionnel)",
+      "(1,2 Mo)",
+      "Rattacher à un projet (facultatif)",
       "Aucun projet",
-      "L'audit sera associé au projet sélectionné dans votre portefeuille.",
+      "L’audit sera associé au projet choisi dans ton portefeuille.",
       "Analyser",
-      "1",
-      "document",
+      "le document",
       "Aucun texte extractible des PDFs fournis"
     ]
   },
@@ -48,24 +39,15 @@
         ]
       }
     ],
-    "toasts": [
-      {
-        "title": "Erreur 400",
-        "description": "Fichier 'notes.txt' n'est pas un PDF",
-        "variant": "destructive"
-      }
-    ],
+    "toasts": [],
     "card": [
       "deck.pdf",
-      "(",
-      "1.2",
-      "MB)",
-      "Rattacher à un projet (optionnel)",
+      "(1,2 Mo)",
+      "Rattacher à un projet (facultatif)",
       "Aucun projet",
-      "L'audit sera associé au projet sélectionné dans votre portefeuille.",
+      "L’audit sera associé au projet choisi dans ton portefeuille.",
       "Analyser",
-      "1",
-      "document",
+      "le document",
       "Fichier 'notes.txt' n'est pas un PDF"
     ]
   },
@@ -83,24 +65,15 @@
         ]
       }
     ],
-    "toasts": [
-      {
-        "title": "Erreur 400",
-        "description": "Maximum 5 fichiers autorisés",
-        "variant": "destructive"
-      }
-    ],
+    "toasts": [],
     "card": [
       "deck.pdf",
-      "(",
-      "1.2",
-      "MB)",
-      "Rattacher à un projet (optionnel)",
+      "(1,2 Mo)",
+      "Rattacher à un projet (facultatif)",
       "Aucun projet",
-      "L'audit sera associé au projet sélectionné dans votre portefeuille.",
+      "L’audit sera associé au projet choisi dans ton portefeuille.",
       "Analyser",
-      "1",
-      "document",
+      "le document",
       "Maximum 5 fichiers autorisés"
     ]
   },
@@ -121,15 +94,12 @@
     "toasts": [],
     "card": [
       "deck.pdf",
-      "(",
-      "1.2",
-      "MB)",
-      "Rattacher à un projet (optionnel)",
+      "(1,2 Mo)",
+      "Rattacher à un projet (facultatif)",
       "Aucun projet",
-      "L'audit sera associé au projet sélectionné dans votre portefeuille.",
+      "L’audit sera associé au projet choisi dans ton portefeuille.",
       "Analyser",
-      "1",
-      "document",
+      "le document",
       "Projet non trouvé"
     ]
   },
@@ -147,25 +117,16 @@
         ]
       }
     ],
-    "toasts": [
-      {
-        "title": "Erreur serveur",
-        "description": "boom",
-        "variant": "destructive"
-      }
-    ],
+    "toasts": [],
     "card": [
       "deck.pdf",
-      "(",
-      "1.2",
-      "MB)",
-      "Rattacher à un projet (optionnel)",
+      "(1,2 Mo)",
+      "Rattacher à un projet (facultatif)",
       "Aucun projet",
-      "L'audit sera associé au projet sélectionné dans votre portefeuille.",
+      "L’audit sera associé au projet choisi dans ton portefeuille.",
       "Analyser",
-      "1",
-      "document",
-      "boom"
+      "le document",
+      "L’analyse a échoué. Réessaie dans un instant."
     ]
   },
   "serveur_muet": {
@@ -182,25 +143,16 @@
         ]
       }
     ],
-    "toasts": [
-      {
-        "title": "Erreur serveur",
-        "description": "Une erreur interne est survenue. Réessayez.",
-        "variant": "destructive"
-      }
-    ],
+    "toasts": [],
     "card": [
       "deck.pdf",
-      "(",
-      "1.2",
-      "MB)",
-      "Rattacher à un projet (optionnel)",
+      "(1,2 Mo)",
+      "Rattacher à un projet (facultatif)",
       "Aucun projet",
-      "L'audit sera associé au projet sélectionné dans votre portefeuille.",
+      "L’audit sera associé au projet choisi dans ton portefeuille.",
       "Analyser",
-      "1",
-      "document",
-      "Analyse échouée — veuillez réessayer"
+      "le document",
+      "L’analyse a échoué. Réessaie dans un instant."
     ]
   }
 }

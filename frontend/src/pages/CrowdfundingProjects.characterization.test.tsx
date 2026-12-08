@@ -73,7 +73,7 @@ describe('Projets — liste', () => {
 
   it('affiche un indicateur pendant le chargement', async () => {
     const release = holdRequests(server.adapter)
-    const container = await openCrowdfunding(ENTRY, shown('Mes Projets'))
+    const container = await openCrowdfunding(ENTRY, shown('Mes projets'))
     const loading = { text: visibleText(container), disabled: disabledControls(container), cards: titles().length }
     release()
     await until(ready)
@@ -136,10 +136,10 @@ describe('Projets — panneau Sentinel', () => {
     await openCrowdfunding(ENTRY, ready)
     calls.length = 0
     fireEvent.click(card('Résidence des Tilleuls').getByRole('button', { name: /Sentinel/ }))
-    await until(shown('9.01%'))
+    await until(shown('9,01 %'))
     const opened = { calls: [...calls], text: visibleText(panel()), disabled: disabledControls(panel()) }
     fireEvent.click(screen.getByRole('button', { name: /échéance payée/ }))
-    await until(() => within(panel()).queryByText('2 janv.') !== null)
+    await until(() => within(panel()).queryByText('2 janv. 2026') !== null)
     const paid = visibleText(panel())
     await golden('projets_sentinel', { opened, paid })
   })
@@ -149,7 +149,7 @@ describe('Projets — panneau Sentinel', () => {
     fireEvent.click(card('Résidence des Tilleuls').getByRole('button', { name: /Sentinel/ }))
     await until(shown('TRI contractuel'))
     const result: Record<string, unknown> = {}
-    const expected: Array<[string, string]> = [['+12 mois', '5.99%'], ['+6 mois', 'Calcul impossible'], ['+24 mois', '0.00 pts'], ['Nominal', 'TRI contractuel']]
+    const expected: Array<[string, string]> = [['+12 mois', '5,99 %'], ['+6 mois', 'Calcul impossible'], ['+24 mois', '+0,0 pt'], ['Nominal', 'TRI contractuel']]
     for (const [label, final] of expected) {
       calls.length = 0
       fireEvent.click(within(panel()).getByRole('button', { name: label }))
@@ -161,11 +161,11 @@ describe('Projets — panneau Sentinel', () => {
 
   it('referme le panneau par la croix ou en recliquant la carte', async () => {
     await openCrowdfunding(ENTRY, ready)
-    const bureaux = () => screen.getByRole('heading', { level: 3, name: 'Bureaux Part-Dieu' })
+    const bureaux = () => screen.getByRole('button', { name: 'Bureaux Part-Dieu' })
     fireEvent.click(bureaux())
     await until(sentinel)
     const heading = screen.getByRole('heading', { name: /^Sentinel —/ }).textContent
-    const close = within(panel()).getAllByRole('button', { name: '' })[0]
+    const close = within(panel()).getByRole('button', { name: 'Fermer le panneau Sentinel' })
     const closeName = close.getAttribute('aria-label') ?? close.textContent
     fireEvent.click(close)
     await until(() => !sentinel())
@@ -175,7 +175,7 @@ describe('Projets — panneau Sentinel', () => {
     fireEvent.click(bureaux())
     await pause(50)
     const afterReclick = sentinel()
-    fireEvent.click(screen.getByRole('heading', { level: 3, name: 'Parking' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Parking' }))
     await pause(50)
     await golden('projets_sentinel_fermeture', { heading, closeName, afterClose, afterReclick, withoutSchedule: sentinel() })
   })

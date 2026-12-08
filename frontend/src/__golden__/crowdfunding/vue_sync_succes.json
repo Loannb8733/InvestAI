@@ -6,7 +6,7 @@
     ]
   },
   "after": {
-    "label": "Sync Calendrier",
+    "label": "Synchroniser le calendrier",
     "disabled": []
   },
   "calls": [
@@ -15,7 +15,12 @@
       "url": "/crowdfunding/sync-calendar"
     }
   ],
-  "toasts": [],
+  "toasts": [
+    {
+      "title": "Calendrier synchronisé",
+      "description": "8 échéances mises à jour"
+    }
+  ],
   "invalidated": [
     "calendar"
   ]

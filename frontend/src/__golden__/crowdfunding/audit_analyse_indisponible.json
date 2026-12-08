@@ -34,34 +34,15 @@
       ]
     }
   ],
-  "toasts": [
-    {
-      "title": "Erreur serveur",
-      "description": "Une erreur interne est survenue. Réessayez.",
-      "variant": "destructive"
-    },
-    {
-      "title": "Erreur serveur",
-      "description": "Une erreur interne est survenue. Réessayez.",
-      "variant": "destructive"
-    },
-    {
-      "title": "Erreur serveur",
-      "description": "Une erreur interne est survenue. Réessayez.",
-      "variant": "destructive"
-    }
-  ],
+  "toasts": [],
   "card": [
     "deck.pdf",
-    "(",
-    "1.2",
-    "MB)",
-    "Rattacher à un projet (optionnel)",
+    "(1,2 Mo)",
+    "Rattacher à un projet (facultatif)",
     "Aucun projet",
-    "L'audit sera associé au projet sélectionné dans votre portefeuille.",
+    "L’audit sera associé au projet choisi dans ton portefeuille.",
     "Analyser",
-    "1",
-    "document",
-    "Service IA indisponible — clé API Anthropic non configurée"
+    "le document",
+    "Le service d’analyse est indisponible. Réessaie dans quelques minutes."
   ]
 }

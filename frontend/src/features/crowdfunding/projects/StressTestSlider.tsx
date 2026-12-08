@@ -6,6 +6,8 @@ import { Loader2, TrendingDown, ShieldAlert, Activity, ArrowRight } from 'lucide
 import { crowdfundingApi } from '../api'
 import { queryKeys } from '@/lib/queryKeys'
 import type { StressTestResult } from '../types'
+import { formatGapPts, formatXirr } from '../performance/format'
+import { QUIET } from '../queries'
 
 const DELAY_STEPS = [0, 6, 12, 24]
 const DELAY_LABELS: Record<number, string> = {
@@ -51,12 +53,14 @@ export default function StressTestSlider({ projectId }: StressTestSliderProps) {
   const [sliderIndex, setSliderIndex] = useState(0)
   const delayMonths = DELAY_STEPS[sliderIndex]
 
-  const { data, isLoading, isError } = useQuery<StressTestResult>({
+  const { data, isLoading, isError: failedQuery } = useQuery<StressTestResult>({
     queryKey: queryKeys.crowdfunding.stressTest(projectId, delayMonths),
     queryFn: () => crowdfundingApi.stressTest(projectId, delayMonths),
     staleTime: 60_000,
+    ...QUIET,
   })
 
+  const isError = failedQuery && !data
   const displayIrr = (delayMonths === 0 ? data?.base_irr : data?.stressed_irr) ?? null
 
   return (
@@ -67,15 +71,13 @@ export default function StressTestSlider({ projectId }: StressTestSliderProps) {
         </p>
 
         {isLoading ? (
-          <Loader2 className="h-8 w-8 animate-spin mx-auto text-muted-foreground my-2" />
+          <Loader2 className="h-8 w-8 animate-spin mx-auto text-muted-foreground my-2" aria-label="Calcul du TRI…" />
         ) : isError ? (
-          <p className="text-sm text-destructive py-2">Calcul impossible</p>
+          <p role="alert" className="text-sm text-destructive py-2">Calcul impossible</p>
         ) : (
           <div className="space-y-2">
             <p className={`text-4xl font-serif font-medium tabular-nums transition-all duration-500 ${getIrrColor(displayIrr)}`}>
-              {displayIrr !== null && displayIrr !== undefined
-                ? `${displayIrr.toFixed(2)}%`
-                : '—'}
+              {displayIrr != null ? formatXirr(displayIrr) : '—'}
             </p>
             {data?.irr_delta != null && delayMonths > 0 && (
               <Badge
@@ -83,7 +85,7 @@ export default function StressTestSlider({ projectId }: StressTestSliderProps) {
                 className="text-loss border-loss/20 bg-loss/5 text-xs"
               >
                 <TrendingDown className="h-3 w-3 mr-1" />
-                {data.irr_delta.toFixed(2)} pts
+                {formatGapPts(data.irr_delta)}
               </Badge>
             )}
           </div>
@@ -104,6 +106,7 @@ export default function StressTestSlider({ projectId }: StressTestSliderProps) {
           min={0}
           max={DELAY_STEPS.length - 1}
           step={1}
+          aria-label="Retard simulé"
           className={`w-full ${getSliderAccent(displayIrr)}`}
         />
         <div className="flex justify-between">
@@ -128,7 +131,7 @@ export default function StressTestSlider({ projectId }: StressTestSliderProps) {
           <div className="flex-1 text-center">
             <p className="text-[11px] text-muted-foreground mb-1">Contractuel</p>
             <p className={`text-lg font-bold tabular-nums ${getIrrColor(data.base_irr)}`}>
-              {data.base_irr != null ? `${data.base_irr.toFixed(2)}%` : '—'}
+              {data.base_irr != null ? formatXirr(data.base_irr) : '—'}
             </p>
           </div>
           <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0" />
@@ -138,7 +141,7 @@ export default function StressTestSlider({ projectId }: StressTestSliderProps) {
               Stressé
             </p>
             <p className={`text-lg font-bold tabular-nums ${getIrrColor(data.stressed_irr)}`}>
-              {data.stressed_irr != null ? `${data.stressed_irr.toFixed(2)}%` : '—'}
+              {data.stressed_irr != null ? formatXirr(data.stressed_irr) : '—'}
             </p>
           </div>
         </div>

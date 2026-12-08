@@ -12,7 +12,6 @@
         "repayment_type": "in_fine",
         "interest_frequency": "at_maturity",
         "tax_rate": 30,
-        "delay_months": 0,
         "status": "active"
       }
     }
@@ -20,13 +19,9 @@
   "reads": [],
   "toasts": [
     {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    },
-    {
-      "title": "Erreur lors de la création",
-      "variant": "destructive"
+      "variant": "destructive",
+      "title": "Création impossible",
+      "description": "Le serveur n’a pas répondu. Réessaie dans un instant."
     }
   ],
   "open": true,
@@ -40,16 +35,16 @@
       "30 = 30",
       "date = ",
       "date = ",
-      "Division d'un ensemble immobilier en 5 lots... = ",
-      "https://... = "
+      "Division d'un ensemble immobilier en 5 lots… = ",
+      "https://… = "
     ],
     "selects": [
       "Anaxago",
-      "In Fine",
+      "In fine",
       "À maturité",
       "Actif"
     ],
-    "labelled": 0
+    "labelled": 9
   },
   "disabled": []
 }

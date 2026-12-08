@@ -35,7 +35,7 @@ const ancestor = (el: HTMLElement, test: (candidate: HTMLElement) => boolean) =>
 }
 const hasButton = (name: string) => (el: HTMLElement) => within(el).queryAllByRole('button', { name }).length > 0
 const panel = () => ancestor(screen.getByRole('heading', { name: /^Sentinel —/ }), hasButton('Nominal'))
-const tilleuls = () => screen.getByRole('heading', { level: 3, name: 'Résidence des Tilleuls' })
+const tilleuls = () => screen.getByRole('button', { name: 'Résidence des Tilleuls' })
 const receivedButtons = () => within(panel()).queryAllByRole('button', { name: 'Reçu' })
 const popover = () => screen.getByRole('dialog')
 
@@ -136,7 +136,7 @@ describe('Projets — documents', () => {
     http.defaults.adapter = recordingAdapter(server)
     const container = await openCrowdfunding(ENTRY, shown('deck.pdf'))
     const cardRoot = ancestor(tilleuls(), hasButton('Modifier'))
-    const buttons = within(cardRoot).getAllByRole('button', { name: '' }).slice(0, 2)
+    const buttons = within(cardRoot).getAllByRole('button', { name: /^Télécharger / })
     const names = buttons.map((b) => b.getAttribute('aria-label') ?? b.textContent)
     calls.length = 0
     fireEvent.click(buttons[0])
@@ -144,10 +144,10 @@ describe('Projets — documents', () => {
     const downloaded = { calls: [...calls], downloads: [...downloads], toasts: [...toasts] }
     calls.length = 0
     fireEvent.click(buttons[1])
-    await until(() => toasts.some((t) => t.title === 'Erreur de téléchargement'))
+    await until(() => toasts.some((t) => t.title === 'Téléchargement impossible'))
     await pause(100)
     await golden('projets_documents', {
-      text: between(visibleText(cardRoot), 'document(s)', 'Intérêts (bruts)'),
+      text: between(visibleText(cardRoot), '2 documents', 'Intérêts (bruts)'),
       names,
       card: visibleText(container).filter((line) => /document/.test(line)),
       download: downloaded,

@@ -7,15 +7,11 @@
   ],
   "toasts": [
     {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    },
-    {
-      "title": "Erreur lors de la suppression",
-      "variant": "destructive"
+      "variant": "destructive",
+      "title": "Suppression impossible",
+      "description": "Le serveur n’a pas répondu. Réessaie dans un instant."
     }
   ],
-  "open": false,
+  "open": true,
   "invalidated": []
 }

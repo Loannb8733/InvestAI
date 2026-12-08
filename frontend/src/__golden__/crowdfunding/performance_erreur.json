@@ -4,34 +4,16 @@
       {
         "method": "GET",
         "url": "/crowdfunding/performance"
-      },
-      {
-        "method": "GET",
-        "url": "/crowdfunding/tax-report",
-        "params": {
-          "year": 2026
-        }
       }
     ],
-    "toasts": [
-      {
-        "title": "Erreur serveur",
-        "description": "boom",
-        "variant": "destructive"
-      },
-      {
-        "variant": "destructive",
-        "title": "Erreur de chargement",
-        "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
-      }
-    ],
+    "toasts": [],
     "text": [
       "Crowdfunding",
       "Vue d'ensemble",
       "Projets",
       "Performance",
       "Impossible de charger la performance",
-      "La requête a échoué : Request failed with status code 500",
+      "Ta performance n’a pas pu être chargée. Réessaie dans un instant.",
       "Réessayer",
       "Adresse : /crowdfunding?tab=performance"
     ],
@@ -42,6 +24,13 @@
       {
         "method": "GET",
         "url": "/crowdfunding/performance"
+      },
+      {
+        "method": "GET",
+        "url": "/crowdfunding/tax-report",
+        "params": {
+          "year": 2026
+        }
       }
     ],
     "toasts": [],

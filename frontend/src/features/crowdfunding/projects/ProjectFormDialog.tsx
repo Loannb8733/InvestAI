@@ -15,6 +15,7 @@ interface ProjectFormDialogProps {
   files: File[]
   setFiles: Dispatch<SetStateAction<File[]>>
   busy: boolean
+  unchanged: boolean
   onSubmit: () => void
 }
 
@@ -27,6 +28,7 @@ export default function ProjectFormDialog({
   files,
   setFiles,
   busy,
+  unchanged,
   onSubmit,
 }: ProjectFormDialogProps) {
   return (
@@ -44,7 +46,7 @@ export default function ProjectFormDialog({
         <div className="grid gap-4 py-4">
           <ProjectFormFields form={form} setForm={setForm} />
           <ProjectFilesInput files={files} setFiles={setFiles} />
-          <Button onClick={onSubmit} disabled={isFormIncomplete(form) || busy}>
+          <Button onClick={onSubmit} disabled={isFormIncomplete(form) || unchanged || busy}>
             {busy && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
             {editing ? 'Modifier' : 'Créer'}
           </Button>

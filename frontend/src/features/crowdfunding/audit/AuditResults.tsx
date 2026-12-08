@@ -1,64 +1,53 @@
-import { Banknote, Building2, Clock, MapPin, TrendingUp } from 'lucide-react'
-import { ResponsiveRadar } from '@nivo/radar'
-import { useNivoTheme } from '@/components/charts/nivo-theme'
-import { Badge } from '@/components/ui/badge'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Banknote, Building2, Clock, FileText, MapPin, TrendingUp } from 'lucide-react'
+import { Card, CardContent } from '@/components/ui/card'
 import SpotlightGroup from '@/components/ui/spotlight-group'
-import { formatCurrency } from '@/lib/utils'
 import type { ProjectAudit } from '../auditTypes'
 import AuditGuarantees from './AuditGuarantees'
+import AuditScores from './AuditScores'
 import AuditSimulation from './AuditSimulation'
 import AuditVerdictCard from './AuditVerdictCard'
+import { auditDate, auditTitle, euros, pct } from './format'
 import ProvenanceAnalyse from './ProvenanceAnalyse'
-import VerdictBadge from './VerdictBadge'
 
 function durationLabel(audit: ProjectAudit) {
-  if (audit.duration_min && audit.duration_max) return `${audit.duration_min}-${audit.duration_max} mois`
+  if (audit.duration_min && audit.duration_max) return `${audit.duration_min} à ${audit.duration_max} mois`
   return audit.duration_max ? `${audit.duration_max} mois` : '—'
 }
 
 function kpis(audit: ProjectAudit) {
   return [
-    { label: 'TRI', value: audit.tri != null ? `${audit.tri}%` : '—', icon: TrendingUp },
+    { label: 'TRI', value: pct(audit.tri), icon: TrendingUp },
     { label: 'Durée', value: durationLabel(audit), icon: Clock },
-    { label: 'Collecte', value: audit.collection_amount != null ? formatCurrency(audit.collection_amount) : '—', icon: Banknote },
-    { label: 'Marge', value: audit.margin_percent != null ? `${audit.margin_percent}%` : '—', icon: TrendingUp },
-    { label: 'LTV', value: audit.ltv != null ? `${audit.ltv}%` : '—', icon: Building2 },
-    { label: 'LTC', value: audit.ltc != null ? `${audit.ltc}%` : '—', icon: Building2 },
+    { label: 'Collecte', value: euros(audit.collection_amount), icon: Banknote },
+    { label: 'Marge', value: pct(audit.margin_percent), icon: TrendingUp },
+    { label: 'LTV', value: pct(audit.ltv), icon: Building2 },
+    { label: 'LTC', value: pct(audit.ltc), icon: Building2 },
   ]
 }
 
 export default function AuditResults({ audit }: { audit: ProjectAudit }) {
-  const { theme, color } = useNivoTheme()
-  const radarData = [
-    { subject: 'Opérateur', score: audit.score_operator ?? 0 },
-    { subject: 'Localisation', score: audit.score_location ?? 0 },
-    { subject: 'Garanties', score: audit.score_guarantees ?? 0 },
-    { subject: 'Rendement/Risque', score: audit.score_risk_return ?? 0 },
-    { subject: 'Administratif', score: audit.score_admin ?? 0 },
-  ]
-
   return (
     <div className="space-y-6">
-      <div className="flex items-start justify-between">
-        <div>
-          <h2 className="text-2xl font-serif font-medium">{audit.project_name || 'Projet analysé'}</h2>
-          <div className="flex items-center gap-3 mt-1 text-muted-foreground">
-            {audit.operator && (
-              <span className="flex items-center gap-1">
-                <Building2 className="h-4 w-4" />
-                {audit.operator}
-              </span>
-            )}
-            {audit.location && (
-              <span className="flex items-center gap-1">
-                <MapPin className="h-4 w-4" />
-                {audit.location}
-              </span>
-            )}
-          </div>
+      <div>
+        <h2 className="text-2xl font-serif font-medium">{auditTitle(audit.project_name)}</h2>
+        <div className="flex flex-wrap items-center gap-3 mt-1 text-muted-foreground">
+          {audit.operator && (
+            <span className="flex items-center gap-1">
+              <Building2 className="h-4 w-4" />
+              {audit.operator}
+            </span>
+          )}
+          {audit.location && (
+            <span className="flex items-center gap-1">
+              <MapPin className="h-4 w-4" />
+              {audit.location}
+            </span>
+          )}
+          <span className="flex items-center gap-1">
+            <FileText className="h-4 w-4" />
+            {`Analysé le ${auditDate(audit.created_at)} — ${audit.file_names.join(', ')}`}
+          </span>
         </div>
-        <VerdictBadge verdict={audit.verdict} />
       </div>
 
       <ProvenanceAnalyse source={audit.analysis_source} />
@@ -78,42 +67,13 @@ export default function AuditResults({ audit }: { audit: ProjectAudit }) {
       </SpotlightGroup>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Card elevation="raised">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              Score de Robustesse
-              {audit.risk_score != null && (
-                <Badge variant="outline" className="text-lg">
-                  {audit.risk_score}/10
-                </Badge>
-              )}
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="h-[280px]">
-              <ResponsiveRadar
-                data={radarData}
-                keys={['score']}
-                indexBy="subject"
-                theme={theme}
-                maxValue={10}
-                margin={{ top: 28, right: 36, bottom: 28, left: 36 }}
-                gridLevels={5}
-                gridShape="circular"
-                gridLabelOffset={12}
-                colors={[color('--chart-2')]}
-                fillOpacity={0.3}
-                borderWidth={2}
-                borderColor={{ from: 'color' }}
-              />
-            </div>
-          </CardContent>
-        </Card>
-
+        <AuditScores audit={audit} />
         <AuditVerdictCard audit={audit} />
       </div>
 
-      {audit.investment_simulation && <AuditSimulation sim={audit.investment_simulation} />}
+      {audit.investment_simulation && audit.verdict !== 'NE_PAS_INVESTIR' && (
+        <AuditSimulation sim={audit.investment_simulation} />
+      )}
 
       {audit.guarantees.length > 0 && <AuditGuarantees audit={audit} />}
     </div>

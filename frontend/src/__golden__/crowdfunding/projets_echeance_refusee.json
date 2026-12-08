@@ -14,13 +14,9 @@
   "reads": [],
   "toasts": [
     {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    },
-    {
-      "title": "Erreur lors de l'enregistrement",
-      "variant": "destructive"
+      "variant": "destructive",
+      "title": "Enregistrement impossible",
+      "description": "Le serveur n’a pas répondu. Réessaie dans un instant."
     }
   ],
   "received": 8,

@@ -6,25 +6,14 @@
         "url": "/crowdfunding"
       }
     ],
-    "toasts": [
-      {
-        "title": "Erreur serveur",
-        "description": "boom",
-        "variant": "destructive"
-      },
-      {
-        "variant": "destructive",
-        "title": "Erreur de chargement",
-        "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
-      }
-    ],
+    "toasts": [],
     "text": [
       "Crowdfunding",
       "Vue d'ensemble",
       "Projets",
       "Performance",
-      "Mes Projets",
-      "Gérez vos investissements crowdfunding",
+      "Mes projets",
+      "Gère tes investissements en crowdfunding",
       "Ajouter un projet",
       "Tous les statuts",
       "Date (récent)",

@@ -63,7 +63,7 @@ const { calls, routes } = server
 const loaded = () => shown('Cash-flows à venir')() && shown(/Prochains 3 mois/)()
 const open = (ready = loaded) => openCrowdfunding('/crowdfunding', ready)
 const snapshot = (container: HTMLElement) => ({ ...capture(calls, toasts, container), links: links(container) })
-const syncButton = () => screen.getByRole('button', { name: /Sync Calendrier|Synchronisation/ })
+const syncButton = () => screen.getByRole('button', { name: /Synchroniser le calendrier|Synchronisation/ })
 
 function links(container: HTMLElement) {
   return [...container.querySelectorAll('a')].map((a) => `${a.textContent?.trim()} -> ${a.getAttribute('href')}`)
@@ -78,7 +78,7 @@ async function sync(container: HTMLElement) {
   await pause(100)
   const during = { label: syncButton().textContent?.trim(), disabled: disabledControls(container) }
   release()
-  await until(() => syncButton().textContent?.includes('Sync Calendrier') ?? false)
+  await until(() => syncButton().textContent?.includes('Synchroniser le calendrier') ?? false)
   await pause(200)
   return { during, after: { label: syncButton().textContent?.trim(), disabled: disabledControls(container) }, calls: [...calls], toasts: [...toasts], invalidated: [...invalidated] }
 }
@@ -132,7 +132,7 @@ describe('Vue d’ensemble — synthèse', () => {
       projects: DASHBOARD.projects.slice(2, 4),
     })
     calls.length = 0
-    const onlyPending = await open(shown('Aucun projet'))
+    const onlyPending = await open(shown('Total investi'))
     await golden('vue_vide', { empty, fundingDelayedDefaulted: { calls: [...calls], text: visibleText(onlyPending) } })
   })
 
@@ -166,9 +166,9 @@ describe('Vue d’ensemble — échecs', () => {
     await golden('vue_erreur', { failed, retry: { calls: [...calls], toasts: [...toasts], loaded: loaded() } })
   })
 
-  it('maquille l’échéancier en échec en échéancier vide', async () => {
+  it('signale l’échéancier en échec', async () => {
     routes['GET /crowdfunding/cashflow-schedule'] = failure
-    const container = await open(shown(/Aucune échéance à venir/))
+    const container = await open(shown(/Impossible de charger l’échéancier/))
     await pause(200)
     await golden('vue_echeancier_echec', snapshot(container))
   })
@@ -177,12 +177,12 @@ describe('Vue d’ensemble — échecs', () => {
     routes['GET /crowdfunding/cashflow-schedule'] = ok([])
     const container = await open(shown(/Aucune échéance à venir/))
     const text = visibleText(container)
-    await golden('vue_echeancier_vide', { text: between(text, 'Cash-flows à venir', 'Projets Récents') })
+    await golden('vue_echeancier_vide', { text: between(text, 'Cash-flows à venir', 'Projets récents') })
   })
 })
 
 describe('Vue d’ensemble — synchronisation du calendrier', () => {
-  it('synchronise le calendrier sans retour visible', async () => {
+  it('synchronise le calendrier et le confirme', async () => {
     routes['POST /crowdfunding/sync-calendar'] = ok({ synced_events: 8 })
     const container = await open()
     const done = await sync(container)

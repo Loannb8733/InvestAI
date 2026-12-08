@@ -47,7 +47,26 @@ export const emptyForm: ProjectForm = {
   project_url: '',
 }
 
+const LIMITS: Array<[keyof ProjectForm, (value: number) => boolean, string]> = [
+  ['invested_amount', (v) => v > 0, 'Le montant doit être supérieur à 0.'],
+  ['annual_rate', (v) => v >= 0 && v <= 100, 'Le taux doit être compris entre 0 et 100 %.'],
+  ['duration_months', (v) => Number.isInteger(v) && v >= 1 && v <= 360, 'La durée doit être comprise entre 1 et 360 mois.'],
+  ['tax_rate', (v) => v >= 0 && v <= 100, 'La flat tax doit être comprise entre 0 et 100 %.'],
+  ['delay_months', (v) => Number.isInteger(v) && v >= 0 && v <= 120, 'Le retard doit être compris entre 0 et 120 mois.'],
+]
+
+export function fieldErrors(form: ProjectForm): Partial<Record<keyof ProjectForm, string>> {
+  const errors: Partial<Record<keyof ProjectForm, string>> = {}
+  for (const [field, valid, message] of LIMITS) {
+    if (field === 'delay_months' && form.status !== 'delayed') continue
+    const raw = String(form[field]).trim()
+    if (raw !== '' && !valid(Number(raw))) errors[field] = message
+  }
+  return errors
+}
+
 export function toPayload(form: ProjectForm): ProjectPayload {
+  const taxRate = parseFloat(form.tax_rate)
   return {
     platform: form.platform,
     project_name: form.project_name,
@@ -55,15 +74,28 @@ export function toPayload(form: ProjectForm): ProjectPayload {
     annual_rate: parseFloat(form.annual_rate),
     duration_months: parseInt(form.duration_months),
     repayment_type: form.repayment_type,
-    interest_frequency: form.repayment_type === 'in_fine' ? form.interest_frequency : 'monthly',
-    tax_rate: parseFloat(form.tax_rate) || 30,
-    delay_months: parseInt(form.delay_months) || 0,
+    ...(form.repayment_type === 'in_fine' ? { interest_frequency: form.interest_frequency } : {}),
+    tax_rate: Number.isNaN(taxRate) ? 30 : taxRate,
+    ...(form.status === 'delayed' ? { delay_months: parseInt(form.delay_months) || 0 } : {}),
     status: form.status,
     ...(form.start_date ? { start_date: form.start_date } : {}),
     ...(form.estimated_end_date ? { estimated_end_date: form.estimated_end_date } : {}),
     ...(form.description ? { description: form.description } : {}),
     ...(form.project_url ? { project_url: form.project_url } : {}),
   }
+}
+
+const OPTIONAL_TEXT = ['start_date', 'estimated_end_date', 'description', 'project_url']
+
+export function changedFields(form: ProjectForm, initial: ProjectForm): Schema<'CrowdfundingProjectUpdate'> {
+  const next: Record<string, unknown> = toPayload(form)
+  const before: Record<string, unknown> = toPayload(initial)
+  const changes: Record<string, unknown> = {}
+  for (const key of new Set([...Object.keys(next), ...Object.keys(before)])) {
+    if (key in next && next[key] !== before[key]) changes[key] = next[key]
+    if (!(key in next) && OPTIONAL_TEXT.includes(key)) changes[key] = null
+  }
+  return changes as Schema<'CrowdfundingProjectUpdate'>
 }
 
 export function fromProject(p: CrowdfundingProject): ProjectForm {
@@ -86,5 +118,6 @@ export function fromProject(p: CrowdfundingProject): ProjectForm {
 }
 
 export function isFormIncomplete(form: ProjectForm) {
-  return !form.platform || !form.project_name || !form.invested_amount || !form.annual_rate || !form.duration_months
+  const missing = !form.platform || !form.project_name || !form.invested_amount || !form.annual_rate || !form.duration_months
+  return missing || Object.keys(fieldErrors(form)).length > 0
 }

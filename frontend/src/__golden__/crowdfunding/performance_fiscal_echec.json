@@ -12,26 +12,15 @@
       }
     }
   ],
-  "toasts": [
-    {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    },
-    {
-      "variant": "destructive",
-      "title": "Erreur de chargement",
-      "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
-    }
-  ],
+  "toasts": [],
   "text": [
     "Fiscalité",
     "2026",
-    "Intérêts = revenus de capitaux mobiliers · PFU 30 % (12,8 % IR + 17,2 % PS) prélevé à la source par les plateformes",
+    "Intérêts = revenus de capitaux mobiliers · PFU (IR + prélèvements sociaux) prélevé à la source par les plateformes",
     "2026",
-    "Aucun versement enregistré en",
-    "2026",
-    "."
+    "Impossible de charger la fiscalité 2026",
+    "Le rapport fiscal n’a pas pu être chargé. Réessaie dans un instant.",
+    "Réessayer"
   ],
   "disabled": []
 }

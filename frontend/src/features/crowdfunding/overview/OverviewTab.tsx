@@ -1,69 +1,73 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import type { ReactNode } from 'react'
 import EmptyState from '@/components/ui/empty-state'
 import { SkeletonStatCard } from '@/components/ui/skeleton'
 import { Landmark, ArrowRight, RefreshCw } from 'lucide-react'
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
 import QueryErrorState from '@/components/ui/query-error-state'
-import { queryKeys } from '@/lib/queryKeys'
-import { crowdfundingApi } from '../api'
 import { useCrowdfundingDashboard } from '../queries'
-import type { CashflowMonth } from '../types'
+import { PROJECTS_TAB } from '../useCrowdfundingAddress'
+import { projectCount } from './counts'
+import { useCashflowSchedule, useSyncCalendar } from './queries'
 import OverviewKpis from './OverviewKpis'
 import PlatformBreakdownCard from './PlatformBreakdownCard'
 import StatusOverviewCard from './StatusOverviewCard'
 import CashflowCard from './CashflowCard'
 import RecentProjectsCard from './RecentProjectsCard'
 
-export default function OverviewTab() {
-  const queryClient = useQueryClient()
-  const { data, isLoading, error, refetch } = useCrowdfundingDashboard()
+function Loading() {
+  return (
+    <div aria-busy="true" className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <span className="sr-only">Chargement de la vue d’ensemble…</span>
+      <SkeletonStatCard />
+      <SkeletonStatCard />
+      <SkeletonStatCard />
+      <SkeletonStatCard />
+    </div>
+  )
+}
 
-  const { data: cashflows } = useQuery<CashflowMonth[]>({
-    queryKey: [...queryKeys.crowdfunding.all, 'cashflow-schedule'],
-    queryFn: crowdfundingApi.cashflowSchedule,
-  })
-
-  const syncCalendar = useMutation({
-    mutationFn: crowdfundingApi.syncCalendar,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.calendar.all })
-    },
-  })
-
-  if (isLoading) {
-    return (
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <SkeletonStatCard />
-        <SkeletonStatCard />
-        <SkeletonStatCard />
-        <SkeletonStatCard />
+function Header({ subtitle, children }: { subtitle: string; children?: ReactNode }) {
+  return (
+    <div className="flex items-center justify-between">
+      <div>
+        <h2 className="text-3xl font-serif font-medium">Vue d’ensemble</h2>
+        <p className="text-muted-foreground">{subtitle}</p>
       </div>
+      {children}
+    </div>
+  )
+}
+
+export default function OverviewTab() {
+  const { data, isLoading, isError, isFetching, refetch } = useCrowdfundingDashboard()
+  const cashflows = useCashflowSchedule()
+  const syncCalendar = useSyncCalendar()
+
+  if (isLoading) return <Loading />
+
+  if (isError && !data) {
+    return (
+      <QueryErrorState
+        onRetry={refetch}
+        busy={isFetching}
+        title="Impossible de charger le tableau de bord crowdfunding"
+        description="Ton tableau de bord n’a pas pu être chargé. Réessaie dans un instant."
+      />
     )
   }
 
-  if (error) {
-    return <QueryErrorState error={error} onRetry={refetch} title="Impossible de charger le tableau de bord crowdfunding" />
-  }
-
-  const d = data
-
-  if (!d || (d.active_count === 0 && d.completed_count === 0)) {
+  if (!data || projectCount(data) === 0) {
     return (
       <div className="space-y-6">
-        <div>
-          <h2 className="text-3xl font-serif font-medium">Crowdfunding</h2>
-          <p className="text-muted-foreground">
-            Gérez vos investissements en crowdfunding immobilier et PME
-          </p>
-        </div>
+        <Header subtitle="Tes investissements en crowdfunding immobilier et PME" />
         <EmptyState
           icon={Landmark}
           title="Aucun projet"
-          description="Commencez par ajouter vos investissements en crowdfunding pour suivre leur performance et les intégrer à votre patrimoine global."
+          description="Ajoute tes investissements en crowdfunding pour suivre leur performance et les intégrer à ton patrimoine global."
           action={
             <Button asChild>
-              <Link to="/crowdfunding/projects">
+              <Link to={PROJECTS_TAB}>
                 Ajouter un projet
                 <ArrowRight className="h-4 w-4 ml-2" />
               </Link>
@@ -76,39 +80,28 @@ export default function OverviewTab() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-3xl font-serif font-medium">Crowdfunding</h2>
-          <p className="text-muted-foreground">
-            Vue d'ensemble de vos investissements crowdfunding
-          </p>
-        </div>
+      <Header subtitle="Tes investissements en crowdfunding immobilier et PME">
         <div className="flex gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => syncCalendar.mutate()}
-            disabled={syncCalendar.isPending}
-          >
+          <Button variant="outline" size="sm" onClick={() => syncCalendar.mutate()} disabled={syncCalendar.isPending}>
             <RefreshCw className={`h-4 w-4 mr-2 ${syncCalendar.isPending ? 'animate-spin' : ''}`} />
-            {syncCalendar.isPending ? 'Synchronisation…' : 'Sync Calendrier'}
+            {syncCalendar.isPending ? 'Synchronisation…' : 'Synchroniser le calendrier'}
           </Button>
           <Button asChild>
-            <Link to="/crowdfunding/projects">Mes Projets</Link>
+            <Link to={PROJECTS_TAB}>Mes projets</Link>
           </Button>
         </div>
-      </div>
+      </Header>
 
-      <OverviewKpis dashboard={d} />
+      <OverviewKpis dashboard={data} />
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <PlatformBreakdownCard dashboard={d} />
-        <StatusOverviewCard dashboard={d} />
+        <PlatformBreakdownCard dashboard={data} />
+        <StatusOverviewCard dashboard={data} />
       </div>
 
-      <CashflowCard cashflows={cashflows ?? []} />
+      <CashflowCard schedule={cashflows} />
 
-      {d.projects.length > 0 && <RecentProjectsCard projects={d.projects} />}
+      {data.projects.length > 0 && <RecentProjectsCard projects={data.projects} />}
     </div>
   )
 }

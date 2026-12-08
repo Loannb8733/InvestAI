@@ -12,24 +12,15 @@
       ]
     }
   ],
-  "toasts": [
-    {
-      "title": "Timeout",
-      "description": "Le serveur met trop de temps à répondre.",
-      "variant": "destructive"
-    }
-  ],
+  "toasts": [],
   "card": [
     "deck.pdf",
-    "(",
-    "1.2",
-    "MB)",
-    "Rattacher à un projet (optionnel)",
+    "(1,2 Mo)",
+    "Rattacher à un projet (facultatif)",
     "Aucun projet",
-    "L'audit sera associé au projet sélectionné dans votre portefeuille.",
+    "L’audit sera associé au projet choisi dans ton portefeuille.",
     "Analyser",
-    "1",
-    "document",
-    "Analyse échouée — veuillez réessayer"
+    "le document",
+    "L’analyse a pris trop de temps. Réessaie dans un instant."
   ]
 }

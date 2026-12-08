@@ -1,6 +1,8 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { Schema } from '@/shared/api/client'
+import { failed } from '@/shared/api/notify'
 import { queryKeys } from '@/lib/queryKeys'
+import { counted } from '@/lib/utils'
 import { useToast } from '@/hooks/use-toast'
 import { crowdfundingApi } from '../api'
 import type { CrowdfundingProject } from '../types'
@@ -14,13 +16,17 @@ interface MutationCallbacks {
   onUpdated: () => void
   onDeleted: (id: string) => void
   onRepaymentCreated: () => void
-  onRepaymentDeleteSettled: () => void
+  onRepaymentDeleted: () => void
 }
 
 export interface RepaymentRef {
   projectId: string
   repaymentId: string
 }
+
+type ProjectUpdate = Schema<'CrowdfundingProjectUpdate'>
+
+const NOT_SENT = 'mais les documents n\'ont pas été envoyés. Réessaie depuis la fiche du projet.'
 
 export function useProjectMutations(ui: MutationCallbacks) {
   const { toast } = useToast()
@@ -31,13 +37,15 @@ export function useProjectMutations(ui: MutationCallbacks) {
   }
 
   const uploadFiles = async (projectId: string) => {
-    if (ui.files.length === 0) return
+    if (ui.files.length === 0) return true
     ui.setUploadingDocs(true)
     try {
       await crowdfundingApi.uploadDocuments(projectId, ui.files)
-      toast({ title: `${ui.files.length} document(s) uploadé(s) — audit lancé` })
+      const sent = counted(ui.files.length, 'document envoyé', 'documents envoyés')
+      toast({ title: `${sent}, audit lancé` })
+      return true
     } catch {
-      toast({ title: 'Erreur lors de l\'upload des documents', variant: 'destructive' })
+      return false
     } finally {
       ui.setUploadingDocs(false)
       ui.setFiles([])
@@ -47,23 +55,23 @@ export function useProjectMutations(ui: MutationCallbacks) {
   const createMutation = useMutation({
     mutationFn: (data: ProjectPayload) => crowdfundingApi.create(data),
     onSuccess: async (project: CrowdfundingProject) => {
-      await uploadFiles(project.id)
+      const uploaded = await uploadFiles(project.id)
       invalidate()
       ui.onCreated()
-      toast({ title: 'Projet créé' })
+      toast(uploaded ? { title: 'Projet créé' } : { title: `Projet créé, ${NOT_SENT}`, variant: 'destructive' })
     },
-    onError: () => toast({ title: 'Erreur lors de la création', variant: 'destructive' }),
+    onError: failed('Création impossible'),
   })
 
   const updateMutation = useMutation({
-    mutationFn: ({ id, data }: { id: string; data: ProjectPayload }) => crowdfundingApi.update(id, data),
-    onSuccess: async (_: unknown, variables: { id: string; data: ProjectPayload }) => {
-      await uploadFiles(variables.id)
+    mutationFn: ({ id, data }: { id: string; data: ProjectUpdate }) => crowdfundingApi.update(id, data),
+    onSuccess: async (_: unknown, variables: { id: string; data: ProjectUpdate }) => {
+      const uploaded = await uploadFiles(variables.id)
       invalidate()
       ui.onUpdated()
-      toast({ title: 'Projet mis à jour' })
+      toast(uploaded ? { title: 'Projet mis à jour' } : { title: `Projet mis à jour, ${NOT_SENT}`, variant: 'destructive' })
     },
-    onError: () => toast({ title: 'Erreur lors de la mise à jour', variant: 'destructive' }),
+    onError: failed('Modification impossible'),
   })
 
   const deleteMutation = useMutation({
@@ -73,7 +81,7 @@ export function useProjectMutations(ui: MutationCallbacks) {
       ui.onDeleted(id)
       toast({ title: 'Projet supprimé' })
     },
-    onError: () => toast({ title: 'Erreur lors de la suppression', variant: 'destructive' }),
+    onError: failed('Suppression impossible'),
   })
 
   const createRepaymentMutation = useMutation({
@@ -84,20 +92,17 @@ export function useProjectMutations(ui: MutationCallbacks) {
       ui.onRepaymentCreated()
       toast({ title: 'Versement enregistré' })
     },
-    onError: () => toast({ title: 'Erreur lors de l\'enregistrement', variant: 'destructive' }),
+    onError: failed('Enregistrement impossible'),
   })
 
   const deleteRepaymentMutation = useMutation({
     mutationFn: ({ projectId, repaymentId }: RepaymentRef) => crowdfundingApi.deleteRepayment(projectId, repaymentId),
     onSuccess: () => {
       invalidate()
-      ui.onRepaymentDeleteSettled()
+      ui.onRepaymentDeleted()
       toast({ title: 'Versement supprimé' })
     },
-    onError: () => {
-      ui.onRepaymentDeleteSettled()
-      toast({ title: 'Erreur lors de la suppression', variant: 'destructive' })
-    },
+    onError: failed('Suppression impossible'),
   })
 
   return { createMutation, updateMutation, deleteMutation, createRepaymentMutation, deleteRepaymentMutation }

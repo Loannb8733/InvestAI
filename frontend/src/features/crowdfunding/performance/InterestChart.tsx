@@ -1,5 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { formatCurrency } from '@/lib/utils'
+import { useMoney } from '../useMoney'
 import { ResponsiveBar } from '@nivo/bar'
 import { useNivoTheme } from '@/components/charts/nivo-theme'
 import type { CrowdfundingPerformanceItem } from '../types'
@@ -7,10 +8,11 @@ import { INTEREST_CHART_SERIES, LEGEND_ITEM_WIDTH } from './chartSeries'
 
 export default function InterestChart({ projects }: { projects: CrowdfundingPerformanceItem[] }) {
   const { theme, color } = useNivoTheme()
+  const { money, currency } = useMoney()
   const chartData = projects
     .filter((p) => p.status !== 'completed')
     .map((p) => ({
-      name: (p.project_name || p.platform).substring(0, 20),
+      name: p.project_name || p.platform,
       'Intérêts projetés (bruts)': p.projected_interest_gross ?? 0,
       'Intérêts perçus': p.interest_earned ?? 0,
     }))
@@ -20,7 +22,7 @@ export default function InterestChart({ projects }: { projects: CrowdfundingPerf
   return (
     <Card elevation="raised">
       <CardHeader>
-        <CardTitle>Intérêts Projetés vs Perçus par Projet</CardTitle>
+        <CardTitle>Intérêts projetés vs perçus par projet</CardTitle>
         <p className="text-xs text-muted-foreground">montants bruts de fiscalité</p>
       </CardHeader>
       <CardContent>
@@ -41,7 +43,7 @@ export default function InterestChart({ projects }: { projects: CrowdfundingPerf
             enableLabel={false}
             enableGridY
             axisBottom={{ tickSize: 0, tickPadding: 8 }}
-            axisLeft={{ tickSize: 0, tickPadding: 6, format: (v) => `${v}€` }}
+            axisLeft={{ tickSize: 0, tickPadding: 6, format: (v) => formatCurrency(Number(v), currency, { maximumFractionDigits: 0 }) }}
             valueScale={{ type: 'linear' }}
             tooltip={({ id, value, indexValue, color: barColor }) => (
               <div className="rounded-lg border border-border bg-popover px-3 py-2 shadow-md">
@@ -54,7 +56,7 @@ export default function InterestChart({ projects }: { projects: CrowdfundingPerf
                   <span className="text-xs text-muted-foreground">{id}</span>
                 </span>
                 <p className="mt-0.5 font-mono text-sm tabular-nums">
-                  {formatCurrency(value)}
+                  {money(value)}
                 </p>
               </div>
             )}

@@ -24,7 +24,7 @@
       "Description (optionnel)",
       "URL du projet (optionnel)",
       "Documents PDF (optionnel)",
-      "Cliquez pour ajouter des PDFs (max 5, 10 MB chacun)",
+      "Clique pour ajouter des PDF (5 au maximum, 10 Mo chacun)",
       "Créer",
       "Fermer"
     ],
@@ -37,15 +37,15 @@
       "0 = 0",
       "date = ",
       "date = ",
-      "Division d'un ensemble immobilier en 5 lots... = ",
-      "https://... = "
+      "Division d'un ensemble immobilier en 5 lots… = ",
+      "https://… = "
     ],
     "selects": [
       "Anaxago",
       "Amortissable",
       "En retard"
     ],
-    "labelled": 0
+    "labelled": 10
   },
   "writes": [
     {
@@ -58,8 +58,7 @@
         "annual_rate": 9.5,
         "duration_months": 18,
         "repayment_type": "amortizable",
-        "interest_frequency": "monthly",
-        "tax_rate": 30,
+        "tax_rate": 0,
         "delay_months": 4,
         "status": "delayed"
       }
