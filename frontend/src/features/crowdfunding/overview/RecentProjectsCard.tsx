@@ -2,17 +2,20 @@ import { Link } from 'react-router'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { formatCurrency } from '@/lib/utils'
 import type { CrowdfundingDashboard } from '../types'
 import { STATUS_COLORS, STATUS_LABELS } from '../types'
+import { formatRate } from '../performance/format'
+import { PROJECTS_TAB } from '../useCrowdfundingAddress'
+import { useMoney } from '../useMoney'
 
 export default function RecentProjectsCard({ projects }: { projects: CrowdfundingDashboard['projects'] }) {
+  const { money } = useMoney()
   return (
     <Card elevation="raised">
       <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle>Projets Récents</CardTitle>
+        <CardTitle>Projets récents</CardTitle>
         <Button variant="ghost" size="sm" asChild>
-          <Link to="/crowdfunding/projects">Voir tout</Link>
+          <Link to={PROJECTS_TAB}>Voir tout</Link>
         </Button>
       </CardHeader>
       <CardContent>
@@ -27,11 +30,11 @@ export default function RecentProjectsCard({ projects }: { projects: Crowdfundin
                   {p.project_name || p.platform}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  {p.platform} · {p.annual_rate}% · {p.duration_months} mois
+                  {p.platform} · {formatRate(p.annual_rate)} · {p.duration_months} mois
                 </p>
               </div>
               <div className="text-right ml-4">
-                <p className="text-sm font-medium">{formatCurrency(p.invested_amount)}</p>
+                <p className="text-sm font-medium">{money(p.invested_amount)}</p>
                 <Badge className={`text-xs ${STATUS_COLORS[p.status]}`}>
                   {STATUS_LABELS[p.status]}
                 </Badge>

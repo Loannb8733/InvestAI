@@ -12,7 +12,6 @@
         "repayment_type": "in_fine",
         "interest_frequency": "at_maturity",
         "tax_rate": 30,
-        "delay_months": 0,
         "status": "active"
       },
       "timeout": 60000
@@ -31,16 +30,8 @@
   ],
   "toasts": [
     {
-      "title": "Erreur serveur",
-      "description": "boom",
+      "title": "Projet créé, mais les documents n'ont pas été envoyés. Réessaie depuis la fiche du projet.",
       "variant": "destructive"
-    },
-    {
-      "title": "Erreur lors de l'upload des documents",
-      "variant": "destructive"
-    },
-    {
-      "title": "Projet créé"
     }
   ],
   "open": false,

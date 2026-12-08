@@ -112,7 +112,7 @@ describe('Audit Lab — historique', () => {
     await golden('audit_historique', { deplie, replie: snapshot(container).text })
   })
 
-  it('n’affiche rien quand il n’y a ni audit ni projet', async () => {
+  it('dit qu’il n’y a encore aucun audit', async () => {
     routes['GET /crowdfunding/audits'] = ok([])
     routes['GET /crowdfunding/dashboard'] = ok(DASHBOARD_EMPTY)
     const container = await open(shown('Audit Lab'))
@@ -120,11 +120,11 @@ describe('Audit Lab — historique', () => {
     await golden('audit_vide', snapshot(container))
   })
 
-  it('reste muet quand l’historique et le portefeuille sont illisibles', async () => {
+  it('signale localement un historique et un portefeuille illisibles', async () => {
     routes['GET /crowdfunding/audits'] = failure
     routes['GET /crowdfunding/dashboard'] = failure
     const container = await open(shown('Audit Lab'))
-    await until(() => toasts.length >= 2)
+    await until(shown(/Impossible de charger l’historique/))
     await golden('audit_erreur', snapshot(container))
   })
 })
@@ -136,7 +136,7 @@ describe('Audit Lab — lecture d’un audit', () => {
     await golden('audit_lecture_statique', snapshot(container))
   })
 
-  it('lit un audit IA rattaché à un projet, avec garanties et red flags', async () => {
+  it('lit un audit IA rattaché à un projet, avec garanties et signaux d’alerte', async () => {
     const container = await open()
     await openAudit('Les Tilleuls')
     await golden('audit_lecture_ia', snapshot(container))
@@ -152,7 +152,7 @@ describe('Audit Lab — lecture d’un audit', () => {
     const container = await open()
     await openAudit('Les Tilleuls')
     fireEvent.click(screen.getByRole('button', { name: 'Nouvelle analyse' }))
-    await until(shown(/Glissez-déposez/))
+    await until(shown(/Glisse tes PDF/))
     await golden('audit_nouvelle_analyse', snapshot(container))
   })
 })

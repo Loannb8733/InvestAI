@@ -132,7 +132,7 @@ describe('Crowdfunding — onglets et adresse', () => {
     await golden('vue_onglets_adresse_invalide', entries)
   })
 
-  it('perd les autres paramètres de l’adresse en changeant d’onglet', async () => {
+  it('garde les autres paramètres de l’adresse en changeant d’onglet', async () => {
     await open('/crowdfunding?tab=performance&source=alerte', READY.performance)
     const initial = state()
     const projects = await choose('Projets', READY.projects)

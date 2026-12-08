@@ -5,10 +5,11 @@ import EmptyState from '@/components/ui/empty-state'
 import QueryErrorState from '@/components/ui/query-error-state'
 import { Loader2, FolderOpen } from 'lucide-react'
 import { crowdfundingApi } from '../api'
+import { QUIET } from '../queries'
 import type { CrowdfundingProject } from '../types'
 import { trierEtFiltrer } from './crowdfunding-projets'
-import { emptyForm, fromProject, toPayload } from './projectForm'
-import { emptyRepaymentForm, toRepaymentPayload } from './repaymentForm'
+import { changedFields, emptyForm, fromProject, toPayload } from './projectForm'
+import { newRepaymentForm, toRepaymentPayload } from './repaymentForm'
 import { useProjectMutations, type RepaymentRef } from './useProjectMutations'
 import ProjectFormDialog from './ProjectFormDialog'
 import ProjectFilters from './ProjectFilters'
@@ -23,19 +24,22 @@ export default function ProjectsTab() {
   const [deletingId, setDeletingId] = useState<string | null>(null)
   const [deletingRepayment, setDeletingRepayment] = useState<RepaymentRef | null>(null)
   const [form, setForm] = useState(emptyForm)
+  const [initialForm, setInitialForm] = useState(emptyForm)
   const [files, setFiles] = useState<File[]>([])
   const [uploadingDocs, setUploadingDocs] = useState(false)
   const [statusFilter, setStatusFilter] = useState<string>('all')
   const [sortBy, setSortBy] = useState<string>('date_desc')
   const [repaymentDialogOpen, setRepaymentDialogOpen] = useState(false)
   const [repaymentProjectId, setRepaymentProjectId] = useState<string | null>(null)
-  const [repaymentForm, setRepaymentForm] = useState(emptyRepaymentForm)
+  const [repaymentForm, setRepaymentForm] = useState(newRepaymentForm)
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null)
 
-  const { data: projects = [], isLoading, error: projectsError, refetch: refetchProjects } = useQuery<CrowdfundingProject[]>({
+  const { data, isLoading, isError, error: projectsError, refetch: refetchProjects } = useQuery<CrowdfundingProject[]>({
     queryKey: queryKeys.crowdfunding.list,
     queryFn: crowdfundingApi.list,
+    ...QUIET,
   })
+  const projects = useMemo(() => data ?? [], [data])
 
   const selectedProject = useMemo(
     () => projects.find((p) => p.id === selectedProjectId) ?? null,
@@ -62,9 +66,9 @@ export default function ProjectsTab() {
     onRepaymentCreated: () => {
       setRepaymentDialogOpen(false)
       setRepaymentProjectId(null)
-      setRepaymentForm(emptyRepaymentForm)
+      setRepaymentForm(newRepaymentForm())
     },
-    onRepaymentDeleteSettled: () => setDeletingRepayment(null),
+    onRepaymentDeleted: () => setDeletingRepayment(null),
   })
 
   const handleRepaymentSubmit = () => {
@@ -75,17 +79,17 @@ export default function ProjectsTab() {
   }
 
   const handleSubmit = () => {
-    const payload = toPayload(form)
     if (editingId) {
-      updateMutation.mutate({ id: editingId, data: payload })
+      updateMutation.mutate({ id: editingId, data: changedFields(form, initialForm) })
     } else {
-      createMutation.mutate(payload)
+      createMutation.mutate(toPayload(form))
     }
   }
 
   const openEdit = (p: CrowdfundingProject) => {
     setEditingId(p.id)
     setForm(fromProject(p))
+    setInitialForm(fromProject(p))
     setDialogOpen(true)
   }
 
@@ -100,9 +104,9 @@ export default function ProjectsTab() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-3xl font-serif font-medium">Mes Projets</h2>
+          <h2 className="text-3xl font-serif font-medium">Mes projets</h2>
           <p className="text-muted-foreground">
-            Gérez vos investissements crowdfunding
+            Gère tes investissements en crowdfunding
           </p>
         </div>
         <ProjectFormDialog
@@ -121,6 +125,7 @@ export default function ProjectsTab() {
           files={files}
           setFiles={setFiles}
           busy={isSubmitting || uploadingDocs}
+          unchanged={!!editingId && files.length === 0 && Object.keys(changedFields(form, initialForm)).length === 0}
           onSubmit={handleSubmit}
         />
       </div>
@@ -132,15 +137,16 @@ export default function ProjectsTab() {
         onSortByChange={setSortBy}
       />
 
-      {projectsError ? (
+      {isError && !data ? (
         <QueryErrorState
           error={projectsError}
           onRetry={refetchProjects}
           title="Impossible de charger les projets"
         />
       ) : isLoading ? (
-        <div className="flex items-center justify-center py-16">
-          <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+        <div className="flex items-center justify-center py-16" aria-busy="true">
+          <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" aria-hidden="true" />
+          <span className="sr-only">Chargement des projets…</span>
         </div>
       ) : filtered.length === 0 ? (
         <EmptyState icon={FolderOpen} title="Aucun projet trouvé" />
@@ -157,7 +163,7 @@ export default function ProjectsTab() {
                   onToggle={() => setSelectedProjectId(isSelected ? null : p.id)}
                   onAddRepayment={() => {
                     setRepaymentProjectId(p.id)
-                    setRepaymentForm(emptyRepaymentForm)
+                    setRepaymentForm(newRepaymentForm())
                     setRepaymentDialogOpen(true)
                   }}
                   onEdit={() => openEdit(p)}
@@ -176,12 +182,13 @@ export default function ProjectsTab() {
 
       <ConfirmDeleteDialog
         open={!!deletingId}
-        onOpenChange={() => setDeletingId(null)}
+        onOpenChange={(open) => !open && setDeletingId(null)}
+        pending={deleteMutation.isPending}
         title="Supprimer ce projet ?"
         description={
           <>
             Cette action est irréversible. Le projet sera définitivement supprimé
-            de votre portefeuille.
+            de ton portefeuille.
           </>
         }
         onConfirm={() => deletingId && deleteMutation.mutate(deletingId)}
@@ -190,6 +197,7 @@ export default function ProjectsTab() {
       <ConfirmDeleteDialog
         open={!!deletingRepayment}
         onOpenChange={(open) => !open && setDeletingRepayment(null)}
+        pending={deleteRepaymentMutation.isPending}
         title="Supprimer ce versement ?"
         description={
           <>
@@ -206,10 +214,9 @@ export default function ProjectsTab() {
           setRepaymentDialogOpen(open)
           if (!open) {
             setRepaymentProjectId(null)
-            setRepaymentForm(emptyRepaymentForm)
           }
         }}
-        project={projects?.find((p) => p.id === repaymentProjectId)}
+        project={projects.find((p) => p.id === repaymentProjectId)}
         form={repaymentForm}
         setForm={setRepaymentForm}
         pending={createRepaymentMutation.isPending}

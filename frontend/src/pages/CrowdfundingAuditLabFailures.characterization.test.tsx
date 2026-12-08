@@ -26,7 +26,7 @@ const ANALYZE = '/crowdfunding/analyze'
 const analyzed = () => calls.filter((c) => c.url === ANALYZE)
 const open = () => openCrowdfunding('/crowdfunding/audit-lab', shown(/Historique des audits/))
 const card = (container: HTMLElement) =>
-  between(capture(calls, toasts, container).text, 'PDF uniquement — max 5 fichiers, 10 MB chacun', 'Historique des audits (').slice(1)
+  between(capture(calls, toasts, container).text, 'PDF uniquement, 5 fichiers maximum, 10 Mo chacun', 'Historique des audits (').slice(1)
 
 const FAILURES: Record<string, Reply> = {
   pdf_vide: { status: 400, data: { detail: 'Aucun texte extractible des PDFs fournis' } },
@@ -68,7 +68,7 @@ afterEach(() => {
 })
 
 describe('Audit Lab — échecs de l’analyse', () => {
-  it('affiche le message du serveur, doublé ou non d’une notification', async () => {
+  it('affiche une seule information par échec', async () => {
     const result: Record<string, unknown> = {}
     for (const [name, reply] of Object.entries(FAILURES)) {
       routes[`POST ${ANALYZE}`] = () => reply
@@ -78,7 +78,7 @@ describe('Audit Lab — échecs de l’analyse', () => {
     await golden('audit_analyse_echecs', result)
   })
 
-  it('annonce une clé IA manquante après deux nouvelles tentatives', async () => {
+  it('annonce un service indisponible après deux nouvelles tentatives', async () => {
     routes[`POST ${ANALYZE}`] = () => ({ status: 503 })
     const container = await open()
     drop(pdf('deck.pdf'))
@@ -90,7 +90,7 @@ describe('Audit Lab — échecs de l’analyse', () => {
       await until(() => analyzed().length === attempt)
       await vi.advanceTimersByTimeAsync(3000)
     }
-    await until(() => shown(/Service IA indisponible/)())
+    await until(() => shown(/indisponible/)())
     await golden('audit_analyse_indisponible', { calls: analyzed(), toasts, card: card(container) })
   })
 
@@ -99,7 +99,7 @@ describe('Audit Lab — échecs de l’analyse', () => {
     await golden('audit_analyse_delai', await analyzeOne(await open()))
   })
 
-  it('s’effondre sur une erreur de validation structurée', async () => {
+  it('lit une erreur de validation structurée sans planter', async () => {
     routes[`POST ${ANALYZE}`] = () => ({
       status: 422,
       data: { detail: [{ input: null, loc: ['body', 'files'], msg: 'Field required', type: 'missing' }] },
@@ -117,7 +117,7 @@ describe('Audit Lab — échecs de l’analyse', () => {
     await until(shown('deck.pdf'))
     calls.length = 0
     fireEvent.click(screen.getByRole('button', { name: /^Analyser/ }))
-    await until(() => toasts.length > 0)
+    await until(shown('Field required'))
     await pause(200)
     const crash = errors.some((e) => e.includes('Objects are not valid as a React child (found: object with keys {input, loc, msg, type})'))
     await golden('audit_analyse_validation', { calls: analyzed(), toasts, crash, text: capture(calls, toasts, container).text })
@@ -125,7 +125,7 @@ describe('Audit Lab — échecs de l’analyse', () => {
 })
 
 describe('Audit Lab — contrôles côté navigateur', () => {
-  it('écarte en silence les fichiers refusés', async () => {
+  it('explique les fichiers écartés', async () => {
     const cases: Record<string, File[][]> = {
       pas_un_pdf: [[pdf('notes.txt', 0.1, 'text/plain')]],
       trop_lourd: [[pdf('gros.pdf', 10.5)]],

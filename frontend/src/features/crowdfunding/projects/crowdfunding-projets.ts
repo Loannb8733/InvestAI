@@ -1,7 +1,6 @@
 import { AlertTriangle, CheckCircle2, Clock } from 'lucide-react'
 import type { CrowdfundingProject } from '../types'
 
-
 export type ScheduleHealth = 'none' | 'healthy' | 'warning' | 'danger'
 
 export function getScheduleHealth(project: CrowdfundingProject): ScheduleHealth {
@@ -21,6 +20,13 @@ export const HEALTH_CONFIG: Record<ScheduleHealth, { dot: string; label: string;
   danger: { dot: 'bg-loss', label: 'Retard détecté', icon: AlertTriangle },
 }
 
+function byStartDate(direction: 1 | -1) {
+  return (a: CrowdfundingProject, b: CrowdfundingProject) => {
+    if (!a.start_date || !b.start_date) return Number(!a.start_date) - Number(!b.start_date)
+    return direction * a.start_date.localeCompare(b.start_date)
+  }
+}
+
 export function trierEtFiltrer(
   projects: CrowdfundingProject[],
   statusFilter: string,
@@ -32,7 +38,7 @@ export function trierEtFiltrer(
     case 'amount_asc': return list.sort((a, b) => Number(a.invested_amount) - Number(b.invested_amount))
     case 'rate_desc': return list.sort((a, b) => Number(b.annual_rate) - Number(a.annual_rate))
     case 'rate_asc': return list.sort((a, b) => Number(a.annual_rate) - Number(b.annual_rate))
-    case 'date_asc': return list.sort((a, b) => (a.start_date ?? '').localeCompare(b.start_date ?? ''))
-    default: return list.sort((a, b) => (b.start_date ?? '').localeCompare(a.start_date ?? ''))
+    case 'date_asc': return list.sort(byStartDate(1))
+    default: return list.sort(byStartDate(-1))
   }
 }

@@ -6,7 +6,7 @@ export default function StatusOverviewCard({ dashboard: d }: { dashboard: Crowdf
   return (
     <Card elevation="raised">
       <CardHeader>
-        <CardTitle>Statut des Projets</CardTitle>
+        <CardTitle>Statut des projets</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         {[

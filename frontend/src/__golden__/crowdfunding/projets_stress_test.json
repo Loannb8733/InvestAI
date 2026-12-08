@@ -13,9 +13,8 @@
       "text": [
         "TRI",
         "dégradé",
-        "5.99%",
-        "-3.02",
-        "pts",
+        "5,99 %",
+        "−3,0 pts",
         "Retard simulé",
         "+12 mois",
         "Nominal",
@@ -23,9 +22,9 @@
         "+12 mois",
         "+24 mois",
         "Contractuel",
-        "9.01%",
+        "9,01 %",
         "Stressé",
-        "5.99%",
+        "5,99 %",
         "9",
         "échéance",
         "s",
@@ -68,9 +67,8 @@
       "text": [
         "TRI",
         "dégradé",
-        "9.01%",
-        "0.00",
-        "pts",
+        "9,01 %",
+        "+0,0 pt",
         "Retard simulé",
         "+24 mois",
         "Nominal",
@@ -78,9 +76,9 @@
         "+12 mois",
         "+24 mois",
         "Contractuel",
-        "9.01%",
+        "9,01 %",
         "Stressé",
-        "9.01%",
+        "9,01 %",
         "9",
         "échéance",
         "s",
@@ -93,7 +91,7 @@
       "text": [
         "TRI",
         "contractuel",
-        "9.01%",
+        "9,01 %",
         "Retard simulé",
         "Nominal",
         "Nominal",
@@ -106,16 +104,5 @@
       ]
     }
   },
-  "toasts": [
-    {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    },
-    {
-      "variant": "destructive",
-      "title": "Erreur de chargement",
-      "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
-    }
-  ]
+  "toasts": []
 }

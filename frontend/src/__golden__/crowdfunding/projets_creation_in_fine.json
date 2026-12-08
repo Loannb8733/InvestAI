@@ -8,16 +8,16 @@
       "30 = 30",
       "date = 2026-11-01",
       "date = 2028-05-01",
-      "Division d'un ensemble immobilier en 5 lots... = Réhabilitation",
-      "https://... = https://exemple.fr/projet"
+      "Division d'un ensemble immobilier en 5 lots… = Réhabilitation",
+      "https://… = https://exemple.fr/projet"
     ],
     "selects": [
       "Anaxago",
-      "In Fine",
+      "In fine",
       "Trimestriel",
       "Actif"
     ],
-    "labelled": 0
+    "labelled": 9
   },
   "writes": [
     {
@@ -32,7 +32,6 @@
         "repayment_type": "in_fine",
         "interest_frequency": "quarterly",
         "tax_rate": 30,
-        "delay_months": 0,
         "status": "active",
         "start_date": "2026-11-01",
         "estimated_end_date": "2028-05-01",

@@ -26,8 +26,8 @@ export default function SentinelPanel({ project, onClose }: SentinelPanelProps) 
             </p>
           </div>
         </div>
-        <Button variant="ghost" size="sm" className="text-muted-foreground" onClick={onClose}>
-          <X className="h-4 w-4" />
+        <Button variant="ghost" size="sm" className="text-muted-foreground" onClick={onClose} aria-label="Fermer le panneau Sentinel">
+          <X className="h-4 w-4" aria-hidden="true" />
         </Button>
       </div>
 

@@ -3,7 +3,7 @@ import { Badge } from '@/components/ui/badge'
 import { AlertTriangle, CheckCircle2, Globe, Building2, TrendingUp, TrendingDown } from 'lucide-react'
 import { ResponsiveRadar } from '@nivo/radar'
 import { useNivoTheme } from '@/components/charts/nivo-theme'
-import type { ProjectAudit } from '@/features/crowdfunding/auditTypes'
+import type { ConcentrationAxis, ProjectAudit } from '@/features/crowdfunding/auditTypes'
 
 const IMPACT_CONFIG = {
   ameliore: { label: 'Améliore la diversification', color: 'bg-gain', icon: CheckCircle2 },
@@ -11,11 +11,22 @@ const IMPACT_CONFIG = {
   degrade: { label: 'Dégrade la diversification', color: 'bg-loss', icon: TrendingDown },
 } as const
 
-interface DiversificationRadarProps {
-  audit: ProjectAudit
+const PERCENT = new Intl.NumberFormat('fr-FR', { style: 'percent', maximumFractionDigits: 0 })
+const pct = (value: number) => PERCENT.format(value / 100)
+const level = (value: number) => (value > 60 ? 'bg-loss' : value > 30 ? 'bg-warning' : 'bg-gain')
+
+function readAxis(raw: ConcentrationAxis | number | undefined) {
+  if (typeof raw === 'number') return { value: Math.round(raw * 100), detail: undefined }
+  return { value: Math.round((raw?.score ?? 0) * 100), detail: raw?.detail }
 }
 
-export default function DiversificationRadar({ audit }: DiversificationRadarProps) {
+function correlationText(value: number) {
+  if (value > 60) return 'Forte corrélation : allocation réduite recommandée'
+  if (value > 30) return 'Corrélation modérée : allocation légèrement ajustée'
+  return 'Faible corrélation : bonne diversification'
+}
+
+export default function DiversificationRadar({ audit }: { audit: ProjectAudit }) {
   const { theme, color } = useNivoTheme()
   const { diversification_impact, correlation_score, portfolio_concentration } = audit
 
@@ -26,24 +37,11 @@ export default function DiversificationRadar({ audit }: DiversificationRadarProp
   const Icon = config.icon
 
   const concentration = portfolio_concentration ?? {}
-  const radarData = [
-    {
-      axis: 'Géographie',
-      value: Math.round((concentration.geographic ?? 0) * 100),
-      icon: Globe,
-    },
-    {
-      axis: 'Type d\'actif',
-      value: Math.round((concentration.asset_type ?? 0) * 100),
-      icon: Building2,
-    },
-    {
-      axis: 'Risque/Rendement',
-      value: Math.round((concentration.risk_return ?? 0) * 100),
-      icon: TrendingUp,
-    },
+  const axes = [
+    { axis: 'Géographie', ...readAxis(concentration.geographic), icon: Globe },
+    { axis: 'Type d’actif', ...readAxis(concentration.asset_type), icon: Building2 },
+    { axis: 'Rendement/risque', ...readAxis(concentration.risk_return), icon: TrendingUp },
   ]
-
   const correlationPct = correlation_score != null ? Math.round(correlation_score * 100) : null
 
   return (
@@ -52,7 +50,7 @@ export default function DiversificationRadar({ audit }: DiversificationRadarProp
         <CardTitle className="flex items-center justify-between">
           <span className="flex items-center gap-2">
             <Globe className="h-5 w-5" />
-            Diversification vs Portefeuille
+            Diversification par rapport à ton portefeuille
           </span>
           <Badge className={`${config.color} text-white`}>
             <Icon className="h-3 w-3 mr-1" />
@@ -62,11 +60,10 @@ export default function DiversificationRadar({ audit }: DiversificationRadarProp
       </CardHeader>
       <CardContent>
         <div className="grid gap-6 lg:grid-cols-2">
-          {/* Radar */}
           <div>
-            <div className="h-[250px]">
+            <div className="h-[250px]" aria-hidden="true">
               <ResponsiveRadar
-                data={radarData}
+                data={axes.map(({ axis, value }) => ({ axis, value }))}
                 keys={['value']}
                 indexBy="axis"
                 theme={theme}
@@ -90,20 +87,16 @@ export default function DiversificationRadar({ audit }: DiversificationRadarProp
                   <div className="rounded-lg border border-border bg-popover px-3 py-2 shadow-md">
                     <p className="text-sm font-medium">{index}</p>
                     <p className="mt-0.5 font-mono text-sm tabular-nums text-muted-foreground">
-                      {data[0]?.value}%
+                      {pct(Number(data[0]?.value))}
                     </p>
                   </div>
                 )}
               />
             </div>
-            <p className="text-xs text-center text-muted-foreground mt-1">
-              Concentration actuelle par axe (%)
-            </p>
+            <p className="text-xs text-center text-muted-foreground mt-1">Concentration actuelle par axe</p>
           </div>
 
-          {/* Details */}
           <div className="space-y-4">
-            {/* Correlation Score */}
             {correlationPct != null && (
               <div>
                 <p className="text-sm font-medium mb-2">Score de corrélation</p>
@@ -114,39 +107,22 @@ export default function DiversificationRadar({ audit }: DiversificationRadarProp
                     aria-valuenow={correlationPct}
                     aria-valuemin={0}
                     aria-valuemax={100}
-                    aria-label={`Score de corrélation : ${correlationPct}%`}
+                    aria-label={`Score de corrélation : ${pct(correlationPct)}`}
                   >
-                    <div
-                      className={`h-full rounded-full transition-all ${
-                        correlationPct > 60
-                          ? 'bg-loss'
-                          : correlationPct > 30
-                            ? 'bg-warning'
-                            : 'bg-gain'
-                      }`}
-                      style={{ width: `${correlationPct}%` }}
-                    />
+                    <div className={`h-full rounded-full transition-all ${level(correlationPct)}`} style={{ width: `${correlationPct}%` }} />
                   </div>
-                  <span className="text-sm font-bold w-12 text-right">{correlationPct}%</span>
+                  <span className="text-sm font-bold w-12 text-right">{pct(correlationPct)}</span>
                 </div>
-                <p className="text-xs text-muted-foreground mt-1">
-                  {correlationPct > 60
-                    ? 'Forte corrélation — allocation réduite recommandée'
-                    : correlationPct > 30
-                      ? 'Corrélation modérée — allocation légèrement ajustée'
-                      : 'Faible corrélation — bonne diversification'}
-                </p>
+                <p className="text-xs text-muted-foreground mt-1">{correlationText(correlationPct)}</p>
               </div>
             )}
 
-            {/* Concentration Breakdown */}
             <div className="space-y-2">
               <p className="text-sm font-medium">Détail par axe</p>
-              {radarData.map((item) => {
-                const AxisIcon = item.icon
-                return (
-                  <div key={item.axis} className="flex items-center gap-2">
-                    <AxisIcon className="h-4 w-4 text-muted-foreground shrink-0" />
+              {axes.map((item) => (
+                <div key={item.axis}>
+                  <div className="flex items-center gap-2">
+                    <item.icon className="h-4 w-4 text-muted-foreground shrink-0" />
                     <span className="text-sm w-32">{item.axis}</span>
                     <div
                       className="flex-1 h-2 bg-muted rounded-full overflow-hidden"
@@ -154,28 +130,22 @@ export default function DiversificationRadar({ audit }: DiversificationRadarProp
                       aria-valuenow={item.value}
                       aria-valuemin={0}
                       aria-valuemax={100}
-                      aria-label={`Concentration ${item.axis} : ${item.value}%`}
+                      aria-label={`Concentration ${item.axis} : ${pct(item.value)}`}
                     >
-                      <div
-                        className={`h-full rounded-full ${
-                          item.value > 60 ? 'bg-loss' : item.value > 30 ? 'bg-warning' : 'bg-gain'
-                        }`}
-                        style={{ width: `${item.value}%` }}
-                      />
+                      <div className={`h-full rounded-full ${level(item.value)}`} style={{ width: `${item.value}%` }} />
                     </div>
-                    <span className="text-xs text-muted-foreground w-10 text-right">{item.value}%</span>
+                    <span className="text-xs text-muted-foreground w-10 text-right">{pct(item.value)}</span>
                   </div>
-                )
-              })}
+                  {item.detail && <p className="text-xs text-muted-foreground ml-6">{item.detail}</p>}
+                </div>
+              ))}
             </div>
 
-            {/* Allocation Impact */}
             {audit.suggested_investment != null && impact === 'degrade' && (
-              <div className="bg-warning dark:bg-warning/20 border border-warning dark:border-warning rounded-lg p-3">
-                <p className="text-sm text-warning dark:text-warning">
+              <div className="bg-warning/10 border border-warning rounded-lg p-3">
+                <p className="text-sm">
                   <AlertTriangle className="h-4 w-4 inline mr-1" />
-                  L'allocation a été réduite de 5% à ~2% du capital en raison de la forte corrélation
-                  avec votre portefeuille existant.
+                  Cette corrélation réduit l’allocation suggérée : le calcul est détaillé dans les points de vigilance.
                 </p>
               </div>
             )}

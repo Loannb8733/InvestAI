@@ -7,7 +7,7 @@
       ]
     },
     "after": {
-      "label": "Sync Calendrier",
+      "label": "Synchroniser le calendrier",
       "disabled": []
     },
     "calls": [
@@ -18,9 +18,9 @@
     ],
     "toasts": [
       {
-        "title": "Erreur serveur",
-        "description": "boom",
-        "variant": "destructive"
+        "variant": "destructive",
+        "title": "Synchronisation impossible",
+        "description": "Le serveur n’a pas répondu. Réessaie dans un instant."
       }
     ],
     "invalidated": []
@@ -33,7 +33,7 @@
       ]
     },
     "after": {
-      "label": "Sync Calendrier",
+      "label": "Synchroniser le calendrier",
       "disabled": []
     },
     "calls": [
@@ -44,9 +44,9 @@
     ],
     "toasts": [
       {
-        "title": "Erreur 429",
-        "description": "Rate limit exceeded: 5 per 1 minute",
-        "variant": "destructive"
+        "variant": "destructive",
+        "title": "Synchronisation impossible",
+        "description": "Trop de synchronisations, réessaie dans une minute."
       }
     ],
     "invalidated": []

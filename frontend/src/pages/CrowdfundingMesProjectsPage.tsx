@@ -1,5 +1,5 @@
 import { Suspense } from 'react'
-import { useSearchParams } from 'react-router'
+import { useCrowdfundingAddress } from '@/features/crowdfunding/useCrowdfundingAddress'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useFilDAriane } from '@/components/layout/fil-ariane'
 import { LayoutDashboard, FolderOpen, BarChart3, Loader2 } from 'lucide-react'
@@ -24,22 +24,17 @@ const TABS = [
 ] as const
 
 export default function CrowdfundingMesProjectsPage() {
-  const [searchParams, setSearchParams] = useSearchParams()
-  const activeTab = searchParams.get('tab') || 'dashboard'
+  const { tab: activeTab, openTab } = useCrowdfundingAddress()
 
   useFilDAriane([
     { label: 'Crowdfunding' },
     { label: TABS.find((t) => t.value === activeTab)?.label ?? "Vue d'ensemble" },
   ])
 
-  const handleTabChange = (value: string) => {
-    setSearchParams(value === 'dashboard' ? {} : { tab: value }, { replace: true })
-  }
-
   return (
     <div className="space-y-6">
       <h1 className="sr-only">Crowdfunding</h1>
-      <Tabs value={activeTab} onValueChange={handleTabChange}>
+      <Tabs value={activeTab} onValueChange={openTab}>
         <TabsList className="grid w-full max-w-md grid-cols-3">
           {TABS.map(({ value, label, icon: Icon }) => (
             <TabsTrigger key={value} value={value} className="flex items-center gap-2">

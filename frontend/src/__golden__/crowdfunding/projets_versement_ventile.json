@@ -3,8 +3,8 @@
     "text": [
       "Enregistrer un versement",
       "Date de paiement",
-      "Parts des intérêts (€)",
-      "Parts de capital (€)",
+      "Intérêts (€)",
+      "Capital (€)",
       "Taxes IR + CSG (€)",
       "Montant enregistré (brut)",
       "0,00 €",
@@ -17,7 +17,7 @@
       "6.72 = ",
       "0.00 = ",
       "2.03 = ",
-      "Coupon mensuel mars 2026... = "
+      "Coupon mensuel mars 2026… = "
     ],
     "disabled": [
       "Enregistrer"
@@ -26,8 +26,8 @@
   "filled": [
     "Enregistrer un versement",
     "Date de paiement",
-    "Parts des intérêts (€)",
-    "Parts de capital (€)",
+    "Intérêts (€)",
+    "Capital (€)",
     "Taxes IR + CSG (€)",
     "Montant enregistré (brut)",
     "180,00 €",

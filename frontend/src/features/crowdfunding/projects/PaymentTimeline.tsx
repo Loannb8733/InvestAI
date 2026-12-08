@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useToast } from '@/hooks/use-toast'
+import { failed } from '@/shared/api/notify'
 import { crowdfundingApi } from '../api'
 import { queryKeys } from '@/lib/queryKeys'
 import { formatCurrency } from '@/lib/utils'
@@ -7,6 +8,18 @@ import { ChevronDown, Clock, TrendingUp, Timer } from 'lucide-react'
 import type { PaymentScheduleEntry, ScheduleStatus, CrowdfundingProject } from '../types'
 import { useState, useMemo } from 'react'
 import TimelineRow from './TimelineRow'
+import { paymentType } from './repaymentForm'
+import { formatPercent } from '@/lib/utils'
+import { useMoney } from '../useMoney'
+
+function splitReceived(entry: PaymentScheduleEntry, amount: number) {
+  const expectedInterest = Number(entry.expected_interest)
+  const expectedCapital = Number(entry.expected_capital)
+  if (expectedCapital <= 0) return { interest: amount, capital: 0 }
+  if (expectedInterest <= 0) return { interest: 0, capital: amount }
+  const interest = Math.min(expectedInterest, amount)
+  return { interest, capital: Math.round((amount - interest) * 100) / 100 }
+}
 
 interface PaymentTimelineProps {
   project: CrowdfundingProject
@@ -14,6 +27,7 @@ interface PaymentTimelineProps {
 
 export default function PaymentTimeline({ project }: PaymentTimelineProps) {
   const { toast } = useToast()
+  const { currency } = useMoney()
   const queryClient = useQueryClient()
   const [optimisticPaid, setOptimisticPaid] = useState<Set<string>>(new Set())
   const [showPaid, setShowPaid] = useState(false)
@@ -22,17 +36,13 @@ export default function PaymentTimeline({ project }: PaymentTimelineProps) {
 
   const markPaidMutation = useMutation({
     mutationFn: async ({ entry, paymentDate, amount }: { entry: PaymentScheduleEntry; paymentDate: string; amount: number }) => {
+      const { interest, capital } = splitReceived(entry, amount)
       return crowdfundingApi.createRepayment(project.id, {
         payment_date: paymentDate,
         amount,
-        payment_type:
-          entry.expected_capital > 0 && entry.expected_interest > 0
-            ? 'both'
-            : entry.expected_capital > 0
-              ? 'capital'
-              : 'interest',
-        interest_amount: entry.expected_interest > 0 ? entry.expected_interest : undefined,
-        capital_amount: entry.expected_capital > 0 ? entry.expected_capital : undefined,
+        payment_type: paymentType(interest, capital),
+        interest_amount: interest > 0 ? interest : undefined,
+        capital_amount: capital > 0 ? capital : undefined,
       })
     },
     onMutate: ({ entry }) => {
@@ -42,17 +52,7 @@ export default function PaymentTimeline({ project }: PaymentTimelineProps) {
       queryClient.invalidateQueries({ queryKey: queryKeys.crowdfunding.all })
       toast({ title: 'Remboursement enregistré' })
     },
-    onError: (_err, { entry }) => {
-      setOptimisticPaid((prev) => {
-        const next = new Set(prev)
-        next.delete(entry.id)
-        return next
-      })
-      toast({
-        title: "Erreur lors de l'enregistrement",
-        variant: 'destructive',
-      })
-    },
+    onError: failed('Enregistrement impossible'),
     onSettled: (_data, _err, { entry }) => {
       setOptimisticPaid((prev) => {
         const next = new Set(prev)
@@ -130,7 +130,7 @@ export default function PaymentTimeline({ project }: PaymentTimelineProps) {
       <div className="flex flex-col items-center justify-center py-12 text-muted-foreground">
         <Clock className="h-8 w-8 mb-3 opacity-50" />
         <p className="text-sm">Aucun échéancier disponible</p>
-        <p className="text-xs mt-1">Ajoutez une date de début au projet pour générer l'échéancier</p>
+        <p className="text-xs mt-1">Ajoute une date de début au projet pour générer l'échéancier</p>
       </div>
     )
   }
@@ -151,7 +151,7 @@ export default function PaymentTimeline({ project }: PaymentTimelineProps) {
           <p className="text-[11px] text-muted-foreground mt-0.5">En retard</p>
         </div>
         <div className="rounded-xl bg-muted/30 border border-border/50 p-3 text-center">
-          <p className="text-2xl font-serif font-medium tabular-nums">{stats.recoveryPercent.toFixed(0)}%</p>
+          <p className="text-2xl font-serif font-medium tabular-nums">{formatPercent(stats.recoveryPercent, 0)}</p>
           <p className="text-[11px] text-muted-foreground mt-0.5">Capital récupéré</p>
         </div>
       </div>
@@ -182,7 +182,7 @@ export default function PaymentTimeline({ project }: PaymentTimelineProps) {
             Récupération du capital
           </span>
           <span className="tabular-nums font-medium">
-            {formatCurrency(stats.paidCapital)} / {formatCurrency(stats.totalExpectedCapital)}
+            {formatCurrency(stats.paidCapital, currency)} / {formatCurrency(stats.totalExpectedCapital, currency)}
           </span>
         </div>
         <div className="h-2 bg-muted/50 rounded-full overflow-hidden">
@@ -212,6 +212,7 @@ export default function PaymentTimeline({ project }: PaymentTimelineProps) {
                   isOptimistic={optimisticPaid.has(entry.id)}
                   actualAmount={entry.actualAmount}
                   actualDate={entry.actualDate}
+                  currency={currency}
                   compact
                 />
               ))}
@@ -233,6 +234,7 @@ export default function PaymentTimeline({ project }: PaymentTimelineProps) {
               isOptimistic={optimisticPaid.has(entry.id)}
               onMarkPaid={(paymentDate, amount) => markPaidMutation.mutate({ entry, paymentDate, amount })}
               isPendingMutation={markPaidMutation.isPending}
+              currency={currency}
             />
           ))}
         </div>

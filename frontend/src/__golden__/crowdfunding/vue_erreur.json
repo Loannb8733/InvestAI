@@ -10,25 +10,14 @@
         "url": "/crowdfunding/cashflow-schedule"
       }
     ],
-    "toasts": [
-      {
-        "title": "Erreur serveur",
-        "description": "boom",
-        "variant": "destructive"
-      },
-      {
-        "variant": "destructive",
-        "title": "Erreur de chargement",
-        "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
-      }
-    ],
+    "toasts": [],
     "text": [
       "Crowdfunding",
       "Vue d'ensemble",
       "Projets",
       "Performance",
       "Impossible de charger le tableau de bord crowdfunding",
-      "La requête a échoué : Request failed with status code 500",
+      "Ton tableau de bord n’a pas pu être chargé. Réessaie dans un instant.",
       "Réessayer",
       "Adresse : /crowdfunding"
     ],

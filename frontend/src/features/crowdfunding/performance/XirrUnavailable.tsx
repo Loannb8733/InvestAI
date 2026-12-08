@@ -5,7 +5,13 @@ export default function XirrUnavailable() {
     <TooltipProvider delayDuration={100}>
       <Tooltip>
         <TooltipTrigger asChild>
-          <span className="cursor-help text-muted-foreground">—</span>
+          <button
+            type="button"
+            aria-label="XIRR non calculable : calculable après 30 jours et premiers flux"
+            className="cursor-help rounded-sm text-muted-foreground"
+          >
+            —
+          </button>
         </TooltipTrigger>
         <TooltipContent className="max-w-xs text-xs">
           Calculable après 30 jours et premiers flux

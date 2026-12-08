@@ -72,32 +72,6 @@
       "Capital restant dû",
       "1 823,33 €"
     ],
-    "writes": [
-      {
-        "method": "POST",
-        "url": "/crowdfunding/00000000-0000-4000-8000-000000000012/repayments",
-        "body": {
-          "payment_date": "2026-10-17",
-          "amount": 5,
-          "payment_type": "capital",
-          "interest_amount": -5,
-          "capital_amount": 10
-        }
-      }
-    ],
-    "reads": [
-      "/crowdfunding"
-    ],
-    "toasts": [
-      {
-        "title": "Versement enregistré"
-      }
-    ],
-    "open": false,
-    "invalidated": [
-      "dashboard",
-      "performance",
-      "audits"
-    ]
+    "disabled": true
   }
 }

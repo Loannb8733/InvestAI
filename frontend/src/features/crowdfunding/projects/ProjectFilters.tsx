@@ -12,7 +12,7 @@ export default function ProjectFilters({ statusFilter, onStatusFilterChange, sor
   return (
     <div className="flex gap-2 flex-wrap">
       <Select value={statusFilter} onValueChange={onStatusFilterChange}>
-        <SelectTrigger className="w-48">
+        <SelectTrigger className="w-48" aria-label="Filtrer par statut">
           <SelectValue placeholder="Filtrer par statut" />
         </SelectTrigger>
         <SelectContent>
@@ -23,8 +23,8 @@ export default function ProjectFilters({ statusFilter, onStatusFilterChange, sor
         </SelectContent>
       </Select>
       <Select value={sortBy} onValueChange={onSortByChange}>
-        <SelectTrigger className="w-52">
-          <SelectValue placeholder="Trier par..." />
+        <SelectTrigger className="w-52" aria-label="Trier les projets">
+          <SelectValue placeholder="Trier par…" />
         </SelectTrigger>
         <SelectContent>
           <SelectItem value="date_desc">Date (récent)</SelectItem>

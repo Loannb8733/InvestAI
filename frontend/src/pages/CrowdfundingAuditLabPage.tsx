@@ -9,7 +9,7 @@ import { useAuditLab } from '@/features/crowdfunding/audit/useAuditLab'
 
 export default function CrowdfundingAuditLabPage() {
   const lab = useAuditLab()
-  const { currentAudit, audits } = lab
+  const { currentAudit } = lab
 
   return (
     <div className="space-y-6">
@@ -19,7 +19,7 @@ export default function CrowdfundingAuditLabPage() {
           Audit Lab
         </h1>
         <p className="text-muted-foreground">
-          Analysez vos projets crowdfunding par IA — uploadez un DECK ou FICI pour obtenir un audit complet
+          Analyse un projet de crowdfunding à partir de ses documents (plaquette ou fiche d’informations clés) pour obtenir un audit complet
         </p>
       </div>
 
@@ -27,8 +27,11 @@ export default function CrowdfundingAuditLabPage() {
         <AuditUpload
           dropzone={lab.dropzone}
           files={lab.files}
+          refused={lab.refused}
           onRemove={lab.removeFile}
           projects={lab.projects}
+          projectsFailed={lab.projectsFailed}
+          onRetryProjects={lab.retryProjects}
           selectedProjectId={lab.selectedProjectId}
           onSelectProject={lab.setSelectedProjectId}
           onAnalyze={lab.analyze}
@@ -57,9 +60,12 @@ export default function CrowdfundingAuditLabPage() {
         </>
       )}
 
-      {audits && audits.length > 0 && !currentAudit && (
+      {!currentAudit && (
         <AuditHistory
-          audits={audits}
+          audits={lab.audits}
+          loading={lab.auditsLoading}
+          failed={lab.auditsFailed}
+          onRetry={lab.retryAudits}
           open={lab.showHistory}
           onToggle={lab.toggleHistory}
           onSelect={lab.setCurrentAudit}

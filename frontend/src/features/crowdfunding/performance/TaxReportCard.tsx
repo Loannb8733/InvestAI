@@ -1,19 +1,21 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
-import { formatCurrency } from '@/lib/utils'
+import type { UseQueryResult } from '@tanstack/react-query'
+import QueryErrorState from '@/components/ui/query-error-state'
 import { AlertTriangle } from 'lucide-react'
 import type { CrowdfundingTaxReport } from '../types'
+import { useMoney } from '../useMoney'
 
 type Props = {
   taxYear: number
   taxYears: number[]
   onYearChange: (year: number) => void
-  taxReport: CrowdfundingTaxReport | undefined
-  isLoading: boolean
+  report: UseQueryResult<CrowdfundingTaxReport>
 }
 
 function PlatformRow({ row: p }: { row: CrowdfundingTaxReport['platforms'][number] }) {
+  const { money } = useMoney()
   return (
     <tr className="border-b border-border/50">
       <td className="py-3">
@@ -23,11 +25,13 @@ function PlatformRow({ row: p }: { row: CrowdfundingTaxReport['platforms'][numbe
             <TooltipProvider delayDuration={100}>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <AlertTriangle className="h-4 w-4 cursor-help text-warning" />
+                  <button type="button" aria-label={`Écart de retenue pour ${p.platform}`} className="cursor-help rounded-sm">
+                    <AlertTriangle aria-hidden className="h-4 w-4 text-warning" />
+                  </button>
                 </TooltipTrigger>
                 <TooltipContent className="max-w-xs text-xs">
                   La retenue saisie s'écarte de plus de 1 € du PFU théorique
-                  (30 % des intérêts bruts). Causes possibles : dispense
+                  calculé sur les intérêts bruts. Causes possibles : dispense
                   d'acompte de 12,8 % (revenu fiscal de référence sous les
                   seuils), ou versements saisis sans le détail
                   intérêts / retenue renseigné.
@@ -41,24 +45,26 @@ function PlatformRow({ row: p }: { row: CrowdfundingTaxReport['platforms'][numbe
         {p.nb_payments}
       </td>
       <td className="py-3 text-right tabular-nums">
-        {formatCurrency(p.gross_interest)}
+        {money(p.gross_interest)}
       </td>
       <td
         className={`py-3 text-right tabular-nums ${p.withholding_gap ? 'text-warning' : ''}`}
       >
-        {formatCurrency(p.tax_withheld)}
+        {money(p.tax_withheld)}
+        {p.withholding_gap && <span className="sr-only"> (écart avec le PFU théorique)</span>}
       </td>
       <td className="py-3 text-right tabular-nums">
-        {formatCurrency(p.net_interest)}
+        {money(p.net_interest)}
       </td>
       <td className="py-3 text-right tabular-nums text-muted-foreground">
-        {formatCurrency(p.theoretical_pfu)}
+        {money(p.theoretical_pfu)}
       </td>
     </tr>
   )
 }
 
 function TaxTable({ taxReport }: { taxReport: CrowdfundingTaxReport }) {
+  const { money } = useMoney()
   return (
     <>
       <div className="overflow-x-auto">
@@ -70,7 +76,7 @@ function TaxTable({ taxReport }: { taxReport: CrowdfundingTaxReport }) {
               <th scope="col" className="pb-2 font-medium text-right">Intérêts bruts</th>
               <th scope="col" className="pb-2 font-medium text-right">Retenue à la source</th>
               <th scope="col" className="pb-2 font-medium text-right">Net perçu</th>
-              <th scope="col" className="pb-2 font-medium text-right">PFU théorique (30 %)</th>
+              <th scope="col" className="pb-2 font-medium text-right">PFU théorique</th>
             </tr>
           </thead>
           <tbody>
@@ -78,19 +84,19 @@ function TaxTable({ taxReport }: { taxReport: CrowdfundingTaxReport }) {
               <PlatformRow key={p.platform} row={p} />
             ))}
             <tr className="font-medium">
-              <td className="py-3">TOTAL</td>
+              <td className="py-3">Total</td>
               <td className="py-3 text-right tabular-nums">{taxReport.nb_payments}</td>
               <td className="py-3 text-right tabular-nums">
-                {formatCurrency(taxReport.total_gross_interest)}
+                {money(taxReport.total_gross_interest)}
               </td>
               <td className="py-3 text-right tabular-nums">
-                {formatCurrency(taxReport.total_tax_withheld)}
+                {money(taxReport.total_tax_withheld)}
               </td>
               <td className="py-3 text-right tabular-nums">
-                {formatCurrency(taxReport.total_net_interest)}
+                {money(taxReport.total_net_interest)}
               </td>
               <td className="py-3 text-right tabular-nums text-muted-foreground">
-                {formatCurrency(taxReport.total_theoretical_pfu)}
+                {money(taxReport.total_theoretical_pfu)}
               </td>
             </tr>
           </tbody>
@@ -105,14 +111,15 @@ function TaxTable({ taxReport }: { taxReport: CrowdfundingTaxReport }) {
   )
 }
 
-export default function TaxReportCard({ taxYear, taxYears, onYearChange, taxReport, isLoading }: Props) {
+export default function TaxReportCard({ taxYear, taxYears, onYearChange, report }: Props) {
+  const taxReport = report.data
   return (
     <Card elevation="raised">
       <CardHeader className="flex flex-row items-start justify-between gap-4 space-y-0">
         <div>
           <CardTitle>Fiscalité {taxYear}</CardTitle>
           <p className="mt-1 text-xs text-muted-foreground">
-            Intérêts = revenus de capitaux mobiliers · PFU 30 % (12,8 % IR + 17,2 % PS)
+            Intérêts = revenus de capitaux mobiliers · PFU (IR + prélèvements sociaux)
             prélevé à la source par les plateformes
           </p>
         </div>
@@ -130,8 +137,15 @@ export default function TaxReportCard({ taxYear, taxYears, onYearChange, taxRepo
         </Select>
       </CardHeader>
       <CardContent>
-        {isLoading ? (
-          <p className="py-6 text-center text-sm text-muted-foreground">Chargement…</p>
+        {report.isLoading ? (
+          <p aria-busy="true" className="py-6 text-center text-sm text-muted-foreground">Chargement…</p>
+        ) : report.isError && !taxReport ? (
+          <QueryErrorState
+            onRetry={() => report.refetch()}
+            busy={report.isFetching}
+            title={`Impossible de charger la fiscalité ${taxYear}`}
+            description="Le rapport fiscal n’a pas pu être chargé. Réessaie dans un instant."
+          />
         ) : !taxReport || taxReport.platforms.length === 0 ? (
           <p className="py-6 text-center text-sm text-muted-foreground">
             Aucun versement enregistré en {taxYear}.

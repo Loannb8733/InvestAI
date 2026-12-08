@@ -3,13 +3,13 @@
     "text": [
       "Nouveau projet",
       "Plateforme",
-      "Choisir...",
+      "Choisir…",
       "Nom du projet",
       "Montant investi (€)",
       "Taux annuel (%)",
       "Durée (mois)",
       "Remboursement",
-      "In Fine",
+      "In fine",
       "Fréquence des intérêts",
       "À maturité",
       "Flat tax (%)",
@@ -20,7 +20,7 @@
       "Description (optionnel)",
       "URL du projet (optionnel)",
       "Documents PDF (optionnel)",
-      "Cliquez pour ajouter des PDFs (max 5, 10 MB chacun)",
+      "Clique pour ajouter des PDF (5 au maximum, 10 Mo chacun)",
       "Créer",
       "Fermer"
     ],
@@ -32,16 +32,16 @@
       "30 = 30",
       "date = ",
       "date = ",
-      "Division d'un ensemble immobilier en 5 lots... = ",
-      "https://... = "
+      "Division d'un ensemble immobilier en 5 lots… = ",
+      "https://… = "
     ],
     "selects": [
-      "Choisir...",
-      "In Fine",
+      "Choisir…",
+      "In fine",
       "À maturité",
       "Actif"
     ],
-    "labelled": 0,
+    "labelled": 9,
     "disabled": [
       "Créer"
     ]
@@ -51,7 +51,7 @@
     "nom": true,
     "montant_negatif": true,
     "taux_150": true,
-    "duree_zero": false
+    "duree_zero": true
   },
   "platforms": [
     "Anaxago",

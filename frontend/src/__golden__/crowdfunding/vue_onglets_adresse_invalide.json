@@ -10,16 +10,14 @@
     ],
     "panels": 1,
     "fil": "Fil : Crowdfunding › Vue d'ensemble",
-    "address": "Adresse : /crowdfunding?tab= (POP)",
+    "address": "Adresse : /crowdfunding (REPLACE)",
     "headings": [
       "H1 Crowdfunding",
-      "H2 Crowdfunding",
-      "H3 Exposé en défaut",
-      "H3 Prochaine Échéance",
-      "H3 Répartition par Plateforme",
-      "H3 Statut des Projets",
+      "H2 Vue d’ensemble",
+      "H3 Répartition par plateforme",
+      "H3 Statut des projets",
       "H3 Cash-flows à venir",
-      "H3 Projets Récents"
+      "H3 Projets récents"
     ],
     "calls": [
       {
@@ -39,14 +37,30 @@
       "Projets",
       "Performance"
     ],
-    "selected": [],
-    "panels": 0,
-    "fil": "Fil : Crowdfunding › Vue d'ensemble",
-    "address": "Adresse : /crowdfunding?tab=inconnu (POP)",
-    "headings": [
-      "H1 Crowdfunding"
+    "selected": [
+      "Vue d'ensemble"
     ],
-    "calls": [],
+    "panels": 1,
+    "fil": "Fil : Crowdfunding › Vue d'ensemble",
+    "address": "Adresse : /crowdfunding (REPLACE)",
+    "headings": [
+      "H1 Crowdfunding",
+      "H2 Vue d’ensemble",
+      "H3 Répartition par plateforme",
+      "H3 Statut des projets",
+      "H3 Cash-flows à venir",
+      "H3 Projets récents"
+    ],
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/crowdfunding/dashboard"
+      },
+      {
+        "method": "GET",
+        "url": "/crowdfunding/cashflow-schedule"
+      }
+    ],
     "toasts": []
   },
   "/crowdfunding?tab=PERFORMANCE": {
@@ -55,14 +69,32 @@
       "Projets",
       "Performance"
     ],
-    "selected": [],
-    "panels": 0,
-    "fil": "Fil : Crowdfunding › Vue d'ensemble",
-    "address": "Adresse : /crowdfunding?tab=PERFORMANCE (POP)",
-    "headings": [
-      "H1 Crowdfunding"
+    "selected": [
+      "Performance"
     ],
-    "calls": [],
+    "panels": 1,
+    "fil": "Fil : Crowdfunding › Performance",
+    "address": "Adresse : /crowdfunding?tab=performance (REPLACE)",
+    "headings": [
+      "H1 Crowdfunding",
+      "H2 Performance Crowdfunding",
+      "H3 Intérêts projetés vs perçus par projet",
+      "H3 Détail par projet",
+      "H3 Fiscalité 2026"
+    ],
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/crowdfunding/performance"
+      },
+      {
+        "method": "GET",
+        "url": "/crowdfunding/tax-report",
+        "params": {
+          "year": 2026
+        }
+      }
+    ],
     "toasts": []
   },
   "/crowdfunding?tab=performance&tab=projects": {
@@ -76,13 +108,12 @@
     ],
     "panels": 1,
     "fil": "Fil : Crowdfunding › Performance",
-    "address": "Adresse : /crowdfunding?tab=performance&tab=projects (POP)",
+    "address": "Adresse : /crowdfunding?tab=performance (REPLACE)",
     "headings": [
       "H1 Crowdfunding",
       "H2 Performance Crowdfunding",
-      "H3 Projets On Track",
-      "H3 Intérêts Projetés vs Perçus par Projet",
-      "H3 Détail par Projet",
+      "H3 Intérêts projetés vs perçus par projet",
+      "H3 Détail par projet",
       "H3 Fiscalité 2026"
     ],
     "calls": [

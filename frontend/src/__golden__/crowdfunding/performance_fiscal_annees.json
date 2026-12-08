@@ -2,37 +2,35 @@
   "current": [
     "Fiscalité",
     "2026",
-    "Intérêts = revenus de capitaux mobiliers · PFU 30 % (12,8 % IR + 17,2 % PS) prélevé à la source par les plateformes",
+    "Intérêts = revenus de capitaux mobiliers · PFU (IR + prélèvements sociaux) prélevé à la source par les plateformes",
     "2026",
     "Aucun versement enregistré en",
     "2026",
     "."
   ],
   "years": {
-    "2022": {
+    "2024": {
       "options": [
         "2026",
         "2025",
-        "2024",
-        "2023",
-        "2022"
+        "2024"
       ],
       "calls": [
         {
           "method": "GET",
           "url": "/crowdfunding/tax-report",
           "params": {
-            "year": 2022
+            "year": 2024
           }
         }
       ],
       "text": [
         "Fiscalité",
-        "2022",
-        "Intérêts = revenus de capitaux mobiliers · PFU 30 % (12,8 % IR + 17,2 % PS) prélevé à la source par les plateformes",
-        "2022",
+        "2024",
+        "Intérêts = revenus de capitaux mobiliers · PFU (IR + prélèvements sociaux) prélevé à la source par les plateformes",
+        "2024",
         "Aucun versement enregistré en",
-        "2022",
+        "2024",
         "."
       ]
     },
@@ -40,9 +38,7 @@
       "options": [
         "2026",
         "2025",
-        "2024",
-        "2023",
-        "2022"
+        "2024"
       ],
       "calls": [
         {
@@ -56,27 +52,29 @@
       "text": [
         "Fiscalité",
         "2025",
-        "Intérêts = revenus de capitaux mobiliers · PFU 30 % (12,8 % IR + 17,2 % PS) prélevé à la source par les plateformes",
+        "Intérêts = revenus de capitaux mobiliers · PFU (IR + prélèvements sociaux) prélevé à la source par les plateformes",
         "2025",
         "Plateforme",
         "Versements",
         "Intérêts bruts",
         "Retenue à la source",
         "Net perçu",
-        "PFU théorique (30 %)",
+        "PFU théorique",
         "Fundimmo",
         "1",
         "55,00 €",
         "0,00 €",
+        "(écart avec le PFU théorique)",
         "55,00 €",
         "16,50 €",
         "Wiseed",
         "1",
         "180,00 €",
         "0,00 €",
+        "(écart avec le PFU théorique)",
         "180,00 €",
         "54,00 €",
-        "TOTAL",
+        "Total",
         "2",
         "235,00 €",
         "0,00 €",
@@ -89,15 +87,13 @@
       "options": [
         "2026",
         "2025",
-        "2024",
-        "2023",
-        "2022"
+        "2024"
       ],
       "calls": [],
       "text": [
         "Fiscalité",
         "2026",
-        "Intérêts = revenus de capitaux mobiliers · PFU 30 % (12,8 % IR + 17,2 % PS) prélevé à la source par les plateformes",
+        "Intérêts = revenus de capitaux mobiliers · PFU (IR + prélèvements sociaux) prélevé à la source par les plateformes",
         "2026",
         "Aucun versement enregistré en",
         "2026",

@@ -34,7 +34,7 @@ const ancestor = (el: HTMLElement, test: (candidate: HTMLElement) => boolean) =>
 }
 const hasEdit = (el: HTMLElement) => within(el).queryAllByRole('button', { name: 'Modifier' }).length > 0
 const card = (name: string) => within(ancestor(screen.getByRole('heading', { level: 3, name }), hasEdit))
-const trash = () => card('Résidence des Tilleuls').getAllByRole('button', { name: '' }).at(-1) as HTMLButtonElement
+const trash = () => card('Résidence des Tilleuls').getByRole('button', { name: 'Supprimer Résidence des Tilleuls' }) as HTMLButtonElement
 const dialog = () => screen.getByRole('dialog')
 const byPlaceholder = (placeholder: string) => within(dialog()).getByPlaceholderText(placeholder)
 const type = (placeholder: string, value: string) => fireEvent.change(byPlaceholder(placeholder), { target: { value } })
@@ -42,8 +42,8 @@ const dates = () => [...dialog().querySelectorAll<HTMLInputElement>('input[type=
 const combos = () => within(dialog()).getAllByRole('combobox')
 const submit = () => within(dialog()).getByRole('button', { name: /^(Créer|Modifier)$/ }) as HTMLButtonElement
 const pdf = (name: string, size: number) => new File(['x'.repeat(size)], name, { type: 'application/pdf' })
-const fileRows = () => between(visibleText(dialog()), 'Cliquez pour ajouter des PDFs (max 5, 10 MB chacun)', 'Créer').slice(1)
-const addFiles = (files: File[]) => fireEvent.change(document.getElementById('pdf-upload') as HTMLInputElement, { target: { files } })
+const fileRows = () => between(visibleText(dialog()), 'Clique pour ajouter des PDF (5 au maximum, 10 Mo chacun)', 'Créer').slice(1)
+const addFiles = (files: File[]) => fireEvent.change(dialog().querySelector('input[type=file]') as HTMLInputElement, { target: { files } })
 
 function values() {
   const fields = [...dialog().querySelectorAll<HTMLInputElement>('input:not([type=file]), textarea')]
@@ -68,12 +68,19 @@ function fillMinimal() {
   type('24', '18')
 }
 
+async function settled() {
+  for (let count = -1; count !== toasts.length; ) {
+    count = toasts.length
+    await pause(300)
+  }
+}
+
 async function send() {
   calls.length = 0
   toasts.length = 0
   fireEvent.click(submit())
   await until(() => toasts.some((t) => t.title !== 'Erreur serveur'))
-  await pause(100)
+  await settled()
   return { writes: writes(), reads: reads(), toasts: [...toasts], open: screen.queryByRole('dialog') !== null, invalidated: [...invalidated] }
 }
 
@@ -141,14 +148,14 @@ describe('Projets — création', () => {
     chooseOption(combos()[2], 'Trimestriel')
     fireEvent.change(dates()[0], { target: { value: '2026-11-01' } })
     fireEvent.change(dates()[1], { target: { value: '2028-05-01' } })
-    type("Division d'un ensemble immobilier en 5 lots...", 'Réhabilitation')
-    type('https://...', 'https://exemple.fr/projet')
+    type("Division d'un ensemble immobilier en 5 lots…", 'Réhabilitation')
+    type('https://…', 'https://exemple.fr/projet')
     const filled = values()
     const result = await send()
     await golden('projets_creation_in_fine', { filled, ...result })
   })
 
-  it('crée un projet amortissable en retard et remplace une flat tax nulle par 30', async () => {
+  it('crée un projet amortissable en retard avec une flat tax nulle', async () => {
     routes['POST /crowdfunding'] = ok(CREATE_AMORTIZABLE)
     await openForm()
     fillMinimal()
@@ -180,7 +187,7 @@ describe('Projets — création', () => {
     addFiles([pdf('deck.pdf', 2048), pdf('dici.pdf', 300)])
     await until(() => within(dialog()).queryByText('dici.pdf') !== null)
     const two = fileRows()
-    const removeButton = within(dialog()).getAllByRole('button', { name: '' })[0]
+    const removeButton = within(dialog()).getAllByRole('button', { name: /^Retirer / })[0]
     const removeName = removeButton.getAttribute('aria-label') ?? removeButton.textContent
     fireEvent.click(removeButton)
     addFiles([1, 2, 3, 4, 5].map((n) => pdf(`annexe-${n}.pdf`, 1024)))
@@ -201,14 +208,14 @@ describe('Projets — création', () => {
     calls.length = 0
     toasts.length = 0
     fireEvent.click(submit())
-    await until(() => toasts.some((t) => t.title === 'Projet créé'))
-    await pause(100)
+    await until(() => toasts.length > 0)
+    await settled()
     await golden('projets_creation_upload_echoue', { writes: writes(), reads: reads(), toasts: [...toasts], open: screen.queryByRole('dialog') !== null, uploaded, invalidated: [...invalidated] })
   })
 })
 
 describe('Projets — modification et suppression', () => {
-  it('pré-remplit le formulaire et envoie tous les champs en PATCH', async () => {
+  it('pré-remplit le formulaire et n’envoie en PATCH que les champs modifiés', async () => {
     await openCrowdfunding(ENTRY, ready)
     fireEvent.click(card('Résidence des Tilleuls').getByRole('button', { name: 'Modifier' }))
     await screen.findByRole('dialog')
@@ -226,7 +233,9 @@ describe('Projets — modification et suppression', () => {
     await openCrowdfunding(ENTRY, ready)
     fireEvent.click(card('Résidence des Tilleuls').getByRole('button', { name: 'Modifier' }))
     await screen.findByRole('dialog')
-    const result = await send()
+    const unchanged = submit().disabled
+    type('9.5', '11')
+    const result = { unchanged, ...(await send()) }
     await golden('projets_modification_refusee', result)
   })
 
@@ -253,8 +262,8 @@ describe('Projets — modification et suppression', () => {
     fireEvent.click(trash())
     calls.length = 0
     fireEvent.click(within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Supprimer' }))
-    await until(() => toasts.length > 1)
-    await pause(100)
+    await until(() => toasts.length > 0)
+    await settled()
     await golden('projets_suppression_refusee', { writes: writes(), toasts: [...toasts], open: screen.queryByRole('alertdialog') !== null, invalidated: [...invalidated] })
   })
 })
