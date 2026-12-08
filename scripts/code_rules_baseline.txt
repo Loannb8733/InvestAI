@@ -16,14 +16,6 @@ comments	frontend/src/components/layout/Layout.tsx
 comments	frontend/src/components/layout/NavRail.tsx
 comments	frontend/src/components/layout/fil-ariane.ts
 comments	frontend/src/components/layout/navigation.ts
-comments	frontend/src/components/reports/OptimizationsTab.tsx
-comments	frontend/src/components/reports/RebalancingTab.tsx
-comments	frontend/src/components/reports/TaxSummaryPanel.tsx
-comments	frontend/src/components/reports/optimizations/DcaBacktestSection.tsx
-comments	frontend/src/components/reports/optimizations/FeesSection.tsx
-comments	frontend/src/components/reports/optimizations/PassiveIncomeSection.tsx
-comments	frontend/src/components/reports/optimizations/TaxLossSection.tsx
-comments	frontend/src/components/reports/optimizations/shared.tsx
 comments	frontend/src/components/ui/animated-number.tsx
 comments	frontend/src/components/ui/asset-icon.tsx
 comments	frontend/src/components/ui/aurora-canvas.tsx
@@ -52,7 +44,6 @@ comments	frontend/src/pages/CrowdfundingMesProjectsPage.tsx
 comments	frontend/src/pages/CrowdfundingPerformancePage.tsx
 comments	frontend/src/pages/CrowdfundingProjectsPage.tsx
 comments	frontend/src/pages/IntelligencePage.tsx
-comments	frontend/src/pages/ReportsPage.tsx
 comments	frontend/src/pages/crowdfunding-projets.ts
 comments	frontend/src/pages/intelligenceTabs.ts
 comments	frontend/src/services/api.ts
@@ -61,10 +52,8 @@ comments	frontend/src/types/crowdfunding.ts
 comments	frontend/src/types/index.ts
 too-long	backend/app/core/redis_client.py
 too-long	frontend/src/components/crowdfunding/PaymentTimeline.tsx
-too-long	frontend/src/components/reports/RebalancingTab.tsx
 too-long	frontend/src/pages/CrowdfundingAuditLabPage.tsx
 too-long	frontend/src/pages/CrowdfundingDashboardPage.tsx
 too-long	frontend/src/pages/CrowdfundingPerformancePage.tsx
 too-long	frontend/src/pages/CrowdfundingProjectsPage.tsx
-too-long	frontend/src/pages/ReportsPage.tsx
 too-long	frontend/src/types/crowdfunding.ts

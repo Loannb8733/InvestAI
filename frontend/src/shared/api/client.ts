@@ -67,10 +67,27 @@ function verb<M extends Method>(method: M) {
   }
 }
 
+function file<M extends Method>(method: M) {
+  return async <R extends RouteFor<M>>(route: R, ...[options]: Args<Operation<M, R>>): Promise<Blob> => {
+    const { path, query, body, silent, timeout } = (options ?? {}) as LooseOptions
+    const response = await http.request<Blob>({
+      method,
+      url: fill(route, path),
+      params: query,
+      data: body,
+      silent,
+      timeout,
+      responseType: 'blob',
+    })
+    return response.data
+  }
+}
+
 export const apiClient = {
   get: verb('get'),
   post: verb('post'),
   put: verb('put'),
   patch: verb('patch'),
   delete: verb('delete'),
+  download: { get: file('get'), post: file('post') },
 }

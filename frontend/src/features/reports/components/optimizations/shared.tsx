@@ -3,7 +3,6 @@ import { Skeleton } from '@/components/ui/skeleton'
 import SharedEmptyState from '@/components/ui/empty-state'
 import { DollarSign } from 'lucide-react'
 
-/** Skeleton commun aux sections de l'onglet Optimisations. */
 export function Loader() {
   return (
     <Card>
@@ -25,7 +24,6 @@ export function Loader() {
   )
 }
 
-/** État vide : composant partagé du design system, icône financière conservée. */
 export function SectionEmptyState({ message }: { message: string }) {
   return <SharedEmptyState icon={DollarSign} title={message} />
 }
