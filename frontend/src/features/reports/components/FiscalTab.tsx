@@ -14,7 +14,7 @@ interface Props {
 export default function FiscalTab({ cryptoCard, stocksCard, years, loadingReport }: Props) {
   return (
     <>
-      <TaxSummaryPanel />
+      <TaxSummaryPanel years={years.list} />
 
       <div className="grid gap-6 md:grid-cols-2">
         <ReportCardView report={cryptoCard} years={years} loadingReport={loadingReport} />
@@ -28,10 +28,10 @@ export default function FiscalTab({ cryptoCard, stocksCard, years, loadingReport
             <div>
               <h3 className="font-semibold mb-2">Régimes fiscaux</h3>
               <ul className="text-sm text-muted-foreground space-y-1">
-                <li>• <strong>Actifs numériques (2086)</strong> : plus-values sur crypto-actifs, régime spécifique avec abattement</li>
-                <li>• <strong>Valeurs mobilières (Flat Tax)</strong> : actions, ETF, obligations — PFU 30% ou option barème progressif</li>
-                <li>• Les déclarations sont fournies à titre indicatif — consultez un professionnel</li>
-                <li>• Les dividendes sont inclus dans le rapport valeurs mobilières</li>
+                <li>• <strong>Actifs numériques (2086)</strong> : plus-values sur crypto-actifs, exonérées si le total de tes cessions de l'année ne dépasse pas 305 €</li>
+                <li>• <strong>Valeurs mobilières</strong> : actions, ETF, obligations — prélèvement forfaitaire unique ou, sur option, barème progressif</li>
+                <li>• Les déclarations sont fournies à titre indicatif — consulte un professionnel</li>
+                <li>• Les dividendes seront inclus dans le rapport valeurs mobilières</li>
               </ul>
             </div>
           </div>

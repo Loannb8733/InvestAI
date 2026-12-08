@@ -1,7 +1,7 @@
 import { afterEach, beforeAll, beforeEach, describe, it, vi } from 'vitest'
 import { fireEvent, screen, within } from '@testing-library/react'
 import { http } from '@/shared/api/http'
-import { createFakeServer, polyfillRadixPointer, visibleText } from '@/test/fakeServer'
+import { createFakeServer, ok, polyfillRadixPointer, visibleText } from '@/test/fakeServer'
 import { resetAuth, SIGNED_IN_USER } from '@/test/identityFixtures'
 import {
   captureDownloads,
@@ -45,7 +45,7 @@ const comboboxes = () => screen.getAllByRole('combobox')
 
 function summaryText() {
   const lines = visibleText(panel())
-  return lines.slice(0, lines.indexOf('Actifs Numériques (2086)'))
+  return lines.slice(0, lines.indexOf('Actifs numériques (2086)'))
 }
 
 function pick(combobox: HTMLElement, year: string) {
@@ -103,6 +103,7 @@ describe('Fiscalité — synthèse 2086', () => {
   })
 
   it('change d’année : moins-value nette puis année exonérée', async () => {
+    routes['GET /reports/available-years'] = ok({ years: [2026, 2025, 2024, 2021] })
     await open()
     const years: Record<string, unknown> = {}
     for (const year of ['2025', '2024', '2021']) {
@@ -114,10 +115,9 @@ describe('Fiscalité — synthèse 2086', () => {
     await golden('synthese_annees', years)
   })
 
-  it('laisse le squelette quand la synthèse échoue', async () => {
+  it('signale la synthèse en échec', async () => {
     routes['GET /reports/tax/2026/summary'] = failure
-    const { container } = await open(shown(/Synthèse fiscale/))
-    await until(() => toasts.length > 0)
+    const { container } = await open(shown(/Impossible de charger ta synthèse fiscale/))
     await pause(300)
     await golden('synthese_indisponible', { ...snapshot(container), skeletons: container.querySelectorAll('.animate-pulse').length })
   })
@@ -143,16 +143,16 @@ describe('Fiscalité — déclarations', () => {
     await pause(100)
     const pdf = await download(reportButtons()[0])
     const excel = await download(reportButtons()[1])
-    await golden('declaration_2086', { options, stocksYear: comboboxes()[2].textContent, pdf, excel })
+    await golden('declaration_2086', { options, comboboxes: comboboxes().length, pdf, excel })
   })
 
-  it('relaie les exports valeurs mobilières non disponibles', async () => {
+  it('désactive les exports valeurs mobilières non disponibles', async () => {
     await open()
-    pick(comboboxes()[2], '2024')
-    await pause(100)
-    const pdf = await download(reportButtons()[2])
-    const excel = await download(reportButtons()[3])
-    await golden('valeurs_mobilieres', { pdf, excel })
+    calls.length = 0
+    fireEvent.click(reportButtons()[2])
+    fireEvent.click(reportButtons()[3])
+    await pause(300)
+    await golden('valeurs_mobilieres', { calls: [...calls], toasts: [...toasts], disabled: disabledControls(panel()) })
   })
 
   it('relaie une déclaration 2086 en échec', async () => {
@@ -168,7 +168,7 @@ describe('Fiscalité — synthèse partagée', () => {
     await open()
     fireEvent.mouseDown(screen.getByRole('tab', { name: 'Optimisations' }))
     await until(shown('Backtest DCA'))
-    fireEvent.click(screen.getByRole('button', { name: 'Fiscalité TLH' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Moins-values' }))
     await until(shown('Moins-values totales'))
     const summaries = calls.filter((c) => c.url.startsWith('/reports/tax/') && c.url.endsWith('/summary'))
     await golden('synthese_partagee', { summaries, calls: calls.map((c) => `${c.method} ${c.url}`) })

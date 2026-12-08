@@ -4,7 +4,7 @@ import { toast } from '@/hooks/use-toast'
 import { queryKeys } from '@/lib/queryKeys'
 import { apiClient, type Schema } from '@/shared/api/client'
 import { validationMessage } from '@/shared/api/errors'
-import { failed, SILENT } from './notify'
+import { failed, SILENT } from '@/shared/api/notify'
 import type { GoalCreate, GoalDraft, GoalKind, GoalPriority, GoalStrategy } from './types'
 
 const KIND: Record<GoalKind, Schema<'GoalType'>> = { asset: 'ASSET', savings: 'SAVINGS' }

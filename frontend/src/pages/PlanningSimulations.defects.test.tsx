@@ -194,7 +194,7 @@ describe('Simulations — libellés', () => {
     fireEvent.mouseDown(screen.getByRole('tab', { name: /DCA/ }))
     await until(shown(/Backtest DCA/))
     const link = screen.getByRole('link', { name: /Backtest DCA/ })
-    expect(link).toHaveAttribute('href', '/reports?tab=optimisations')
+    expect(link).toHaveAttribute('href', '/reports?tab=optimisations&section=backtest')
     expect(link).toHaveTextContent('Backtest DCA (Rapports › Optimisations)')
   })
 })

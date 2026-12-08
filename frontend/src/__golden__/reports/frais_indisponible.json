@@ -19,24 +19,15 @@
       "timeout": 60000
     }
   ],
-  "toasts": [
-    {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    },
-    {
-      "variant": "destructive",
-      "title": "Erreur de chargement",
-      "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
-    }
-  ],
+  "toasts": [],
   "text": [
     "Frais",
-    "Fiscalité TLH",
+    "Moins-values",
     "Revenus passifs",
     "Backtest DCA",
-    "Aucun frais enregistré"
+    "Impossible de charger tes frais",
+    "Le serveur n’a pas répondu. Réessaie dans un instant.",
+    "Réessayer"
   ],
   "disabled": []
 }

@@ -10,8 +10,8 @@ export function exportCards(download: DownloadReport): ReportCard[] {
   return [
     {
       id: 'performance',
-      title: 'Rapport de Performance',
-      description: 'Vue complète de vos portefeuilles avec gains/pertes, allocation et métriques clés.',
+      title: 'Rapport de performance',
+      description: 'Vue complète de tes portefeuilles : gains et pertes, répartition et indicateurs clés.',
       icon: TrendingUp,
       color: 'text-accent',
       bgColor: 'bg-accent/10',
@@ -32,8 +32,8 @@ export function exportCards(download: DownloadReport): ReportCard[] {
     },
     {
       id: 'transactions',
-      title: 'Historique des Transactions',
-      description: 'Export complet de toutes vos transactions pour archivage ou comptabilité.',
+      title: 'Historique des transactions',
+      description: 'Export complet de toutes tes transactions, pour archivage ou comptabilité.',
       icon: Calendar,
       color: 'text-accent',
       bgColor: 'bg-accent/10',
@@ -47,12 +47,14 @@ export function exportCards(download: DownloadReport): ReportCard[] {
         {
           label: 'Excel',
           icon: FileSpreadsheet,
-          onClick: () => download('transactions-excel', reportFiles.transactionsExcel, `transactions_${today()}.xlsx`),
+          onClick: () =>
+            download('transactions-excel', reportFiles.transactionsExcel, `rapport_transactions_${today()}.xlsx`),
         },
         {
           label: 'CSV',
           icon: Download,
-          onClick: () => download('transactions-csv', reportFiles.transactionsCsv, `transactions_${today()}.csv`),
+          onClick: () =>
+            download('transactions-csv', reportFiles.transactionsCsv, `rapport_transactions_${today()}.csv`),
         },
       ],
     },
@@ -62,8 +64,8 @@ export function exportCards(download: DownloadReport): ReportCard[] {
 export function cryptoTaxCard(download: DownloadReport, [year, setYear]: YearChoice): ReportCard {
   return {
     id: 'tax-crypto',
-    title: 'Actifs Numériques (2086)',
-    description: 'Formulaire 2086 pour déclarer vos plus-values sur actifs numériques. Régime fiscal spécifique crypto.',
+    title: 'Actifs numériques (2086)',
+    description: 'Formulaire 2086 pour déclarer tes plus-values sur crypto-actifs.',
     icon: Bitcoin,
     color: 'text-warning',
     bgColor: 'bg-warning/10',
@@ -91,39 +93,17 @@ export function cryptoTaxCard(download: DownloadReport, [year, setYear]: YearCho
   }
 }
 
-export function stocksTaxCard(download: DownloadReport, [year, setYear]: YearChoice): ReportCard {
-  return {
-    id: 'tax-stocks',
-    title: 'Valeurs Mobilières (Flat Tax) — Bientôt disponible',
-    description:
-      'Plus-values sur actions, ETF et obligations (PFU 30 % ou barème progressif). Fonctionnalité en cours de développement — les exports ne sont pas encore actifs.',
-    icon: BarChart3,
-    color: 'text-accent',
-    bgColor: 'bg-accent/10',
-    yearSelector: true,
-    yearValue: year,
-    onYearChange: setYear,
-    actions: [
-      {
-        label: 'PDF',
-        icon: FileText,
-        onClick: () =>
-          download(
-            'tax-stocks-pdf',
-            () => reportFiles.stocksTaxPdf(parseInt(year)),
-            `declaration_valeurs_mobilieres_${year}.pdf`,
-          ),
-      },
-      {
-        label: 'Excel',
-        icon: FileSpreadsheet,
-        onClick: () =>
-          download(
-            'tax-stocks-excel',
-            () => reportFiles.stocksTaxExcel(parseInt(year)),
-            `declaration_valeurs_mobilieres_${year}.xlsx`,
-          ),
-      },
-    ],
-  }
+export const STOCKS_TAX_CARD: ReportCard = {
+  id: 'tax-stocks',
+  title: 'Valeurs mobilières — bientôt disponible',
+  description:
+    'Plus-values et dividendes sur actions, ETF et obligations (prélèvement forfaitaire unique ou barème progressif). Ces exports ne sont pas encore disponibles.',
+  icon: BarChart3,
+  color: 'text-accent',
+  bgColor: 'bg-accent/10',
+  unavailable: true,
+  actions: [
+    { label: 'PDF', icon: FileText },
+    { label: 'Excel', icon: FileSpreadsheet },
+  ],
 }

@@ -1,7 +1,9 @@
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import SharedEmptyState from '@/components/ui/empty-state'
 import { DollarSign } from 'lucide-react'
+import { RETRY_LATER } from '@/shared/api/notify'
 
 export function Loader() {
   return (
@@ -26,4 +28,25 @@ export function Loader() {
 
 export function SectionEmptyState({ message }: { message: string }) {
   return <SharedEmptyState icon={DollarSign} title={message} />
+}
+
+interface SectionErrorProps {
+  title: string
+  retrying: boolean
+  onRetry: () => void
+}
+
+export function SectionError({ title, retrying, onRetry }: SectionErrorProps) {
+  return (
+    <SharedEmptyState
+      variant="error"
+      title={title}
+      description={RETRY_LATER}
+      action={
+        <Button variant="outline" size="sm" disabled={retrying} onClick={onRetry}>
+          Réessayer
+        </Button>
+      }
+    />
+  )
 }

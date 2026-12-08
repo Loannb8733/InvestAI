@@ -1,96 +1,89 @@
 import { useState } from 'react'
-import { AlertTriangle, Calendar, Loader2, Play } from 'lucide-react'
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { AlertTriangle } from 'lucide-react'
 import SharedEmptyState from '@/components/ui/empty-state'
-import { useDcaBacktest, type DcaAssetType } from '../../queries'
+import { currencySymbol } from '@/lib/utils'
+import { validationMessage } from '@/shared/api/errors'
+import { RETRY_LATER } from '@/shared/api/notify'
+import { useDcaBacktest } from '../../queries'
 import type { DcaPoint } from '../../types'
 import DcaChart from './DcaChart'
+import DcaForm, { type DcaFields } from './DcaForm'
 import DcaResults from './DcaResults'
+import { INSIGHTS_CURRENCY, monthName } from './format'
+
+const HISTORY_YEARS = 5
+const MAX_AMOUNT = 100000
+const SYMBOL = /^[A-Z0-9.-]{1,20}$/
+
+function coveredYears(now: Date) {
+  const year = now.getFullYear()
+  return { first: year - HISTORY_YEARS, firstFull: year - HISTORY_YEARS + 1, last: now.getMonth() === 0 ? year - 1 : year }
+}
+
+function problemOf(fields: DcaFields, years: { first: number; last: number }) {
+  const amount = Number(fields.amount)
+  const year = Number(fields.startYear)
+  const symbol = currencySymbol(INSIGHTS_CURRENCY)
+  if (!SYMBOL.test(fields.symbol)) return 'Indique un symbole : lettres, chiffres, point ou tiret.'
+  if (fields.amount.trim() === '' || !Number.isFinite(amount) || amount < 1) return `Indique un montant mensuel d’au moins 1 ${symbol}.`
+  if (amount > MAX_AMOUNT) return `Indique un montant mensuel d’au plus 100 000 ${symbol}.`
+  if (!Number.isInteger(year) || year < years.first || year > years.last) {
+    return `Choisis une année entre ${years.first} et ${years.last} : l’historique couvre les ${HISTORY_YEARS} dernières années.`
+  }
+  return null
+}
 
 export default function DcaBacktestSection() {
-  const [symbol, setSymbol] = useState('BTC')
-  const [assetType, setAssetType] = useState<DcaAssetType>('crypto')
-  const [amount, setAmount] = useState(100)
-  const [startYear, setStartYear] = useState(2021)
+  const years = coveredYears(new Date())
+  const [fields, setFields] = useState<DcaFields>({ symbol: 'BTC', assetType: 'crypto', amount: '100', startYear: String(years.firstFull) })
   const [started, setStarted] = useState(false)
+  const problem = problemOf(fields, years)
+  const startYear = Number(fields.startYear)
 
-  const { data, isLoading, refetch } = useDcaBacktest(symbol, assetType, amount, startYear, started)
+  const { data, isError, error, isFetching, refetch } = useDcaBacktest(
+    fields.symbol,
+    fields.assetType,
+    Number(fields.amount),
+    startYear,
+    started && problem === null,
+  )
 
-  const handleRun = () => {
-    if (started) {
-      refetch()
-    } else {
-      setStarted(true)
-    }
+  const change = (patch: Partial<DcaFields>) => {
+    setFields((current) => ({ ...current, ...patch }))
+    setStarted(false)
   }
 
-  const chartData: DcaPoint[] =
-    data?.monthly_history?.map((m) => ({
-      month: m.month,
-      invested: m.invested,
-      value: m.value,
-    })) || []
+  const handleRun = () => {
+    if (problem) return
+    if (started) refetch()
+    else setStarted(true)
+  }
+
+  const chartData: DcaPoint[] = data?.monthly_history ?? []
+  const lateStart = data?.start_date && data.start_date !== `${startYear}-01` ? data.start_date : null
 
   return (
     <div className="space-y-4">
-      <Card elevation="raised">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Calendar className="h-5 w-5" />
-            Configuration du backtest DCA
-          </CardTitle>
-          <CardDescription>
-            Simulez un investissement mensuel automatique sur un actif
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="grid gap-4 sm:grid-cols-5">
-            <div>
-              <Label>Symbole</Label>
-              <Input value={symbol} onChange={(e) => { setSymbol(e.target.value.toUpperCase()); setStarted(false) }} placeholder="BTC" />
-            </div>
-            <div>
-              <Label>Type</Label>
-              <Select value={assetType} onValueChange={(v) => { setAssetType(v as DcaAssetType); setStarted(false) }}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="crypto">Crypto</SelectItem>
-                  <SelectItem value="stock">Action</SelectItem>
-                  <SelectItem value="etf">ETF</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-            <div>
-              <Label>Montant/mois (EUR)</Label>
-              <Input type="number" value={amount} onChange={(e) => { setAmount(+e.target.value); setStarted(false) }} min={1} />
-            </div>
-            <div>
-              <Label>Depuis</Label>
-              <Input type="number" value={startYear} onChange={(e) => { setStartYear(+e.target.value); setStarted(false) }} min={2010} max={new Date().getFullYear()} />
-            </div>
-            <div className="flex items-end">
-              <Button onClick={handleRun} disabled={isLoading} className="w-full">
-                {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4 mr-1" />}
-                Lancer
-              </Button>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+      <DcaForm fields={fields} onChange={change} years={years} problem={problem} running={isFetching} onRun={handleRun} />
 
-      {data && !data.error && (
+      {data && !data.error && !isError && (
         <>
+          {lateStart && (
+            <p className="text-sm text-muted-foreground">
+              {`Calculé depuis ${monthName(lateStart)} : l’historique disponible commence à cette date.`}
+            </p>
+          )}
           <DcaResults data={data} />
           {chartData.length > 0 && <DcaChart chartData={chartData} />}
         </>
       )}
 
-      {data?.error && (
+      {data?.error && !isError && (
         <SharedEmptyState variant="error" icon={AlertTriangle} title={data.error} />
+      )}
+
+      {isError && (
+        <SharedEmptyState variant="error" icon={AlertTriangle} title="Backtest impossible" description={validationMessage(error) ?? RETRY_LATER} />
       )}
     </div>
   )

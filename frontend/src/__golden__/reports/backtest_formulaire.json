@@ -3,14 +3,14 @@
     "values": [
       "BTC",
       "100",
-      "2021"
+      "2022"
     ],
     "type": "Crypto",
     "names": [
-      "(sans nom)",
-      "(sans nom)",
-      "(sans nom)",
-      "(sans nom)"
+      "Symbole",
+      "Montant par mois (€)",
+      "Depuis",
+      "Type"
     ],
     "disabled": []
   },
@@ -18,15 +18,15 @@
   "toasts": [],
   "text": [
     "Frais",
-    "Fiscalité TLH",
+    "Moins-values",
     "Revenus passifs",
     "Backtest DCA",
     "Configuration du backtest DCA",
-    "Simulez un investissement mensuel automatique sur un actif",
+    "Simule un investissement mensuel automatique sur un actif, sur les 5 dernières années au plus.",
     "Symbole",
     "Type",
     "Crypto",
-    "Montant/mois (EUR)",
+    "Montant par mois (€)",
     "Depuis",
     "Lancer"
   ],

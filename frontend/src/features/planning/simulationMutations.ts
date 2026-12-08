@@ -3,7 +3,7 @@ import { toast } from '@/hooks/use-toast'
 import { queryKeys } from '@/lib/queryKeys'
 import { apiClient, type Schema } from '@/shared/api/client'
 import { clientErrorMessage, validationMessage } from '@/shared/api/errors'
-import { failed, SILENT } from './notify'
+import { failed, SILENT } from '@/shared/api/notify'
 import type {
   DCAResult,
   DcaParams,

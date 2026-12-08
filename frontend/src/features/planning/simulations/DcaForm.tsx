@@ -100,7 +100,7 @@ export default function DcaForm({ params, setParams, mutation, canSave, onSave }
           <span>
             Cette simulation est hypothétique (rendement et volatilité supposés).
             Pour un test sur données historiques réelles :{' '}
-            <Link to="/reports?tab=optimisations" className="text-accent underline underline-offset-2">
+            <Link to="/reports?tab=optimisations&section=backtest" className="text-accent underline underline-offset-2">
               Backtest DCA (Rapports &rsaquo; Optimisations)
             </Link>
             .

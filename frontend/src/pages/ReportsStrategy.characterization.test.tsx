@@ -101,7 +101,7 @@ describe('Stratégie — allocation cible', () => {
     await golden('cible_enregistree', targets())
   })
 
-  it('cible indisponible : affiche les valeurs par défaut, seul le toast global prévient', async () => {
+  it('cible indisponible : affiche les valeurs par défaut et le dit', async () => {
     routes['GET /reports/rebalancing/targets'] = failure
     await open()
     await golden('cible_indisponible', { targets: targets(), calls, toasts })
@@ -153,10 +153,9 @@ describe('Stratégie — rééquilibrage', () => {
     await pause(100)
     const result = capture(calls, toasts, panel())
     fireEvent.change(inputs()[0], { target: { value: '30' } })
-    calls.length = 0
-    fireEvent.click(button(/Exporter en PDF/))
     await pause(200)
-    const stale = { ordersShown: shown('Ordres de rééquilibrage suggérés')(), targets: targets(), callsOnExport: [...calls], toasts: [...toasts] }
+    const exportOffered = screen.queryByRole('button', { name: /Exporter en PDF/ }) !== null
+    const stale = { ordersShown: shown('Ordres de rééquilibrage suggérés')(), exportOffered, targets: targets(), text: visibleText(panel()) }
     await golden('calcul', { loading, ...result, stale })
   })
 

@@ -30,7 +30,7 @@
     "toasts": [
       {
         "title": "Allocation cible enregistrée",
-        "description": "Le dashboard suit désormais vos écarts vs cette cible."
+        "description": "Le tableau de bord suit désormais tes écarts par rapport à cette cible."
       }
     ],
     "downloads": []
@@ -55,13 +55,9 @@
     ],
     "toasts": [
       {
-        "title": "Erreur serveur",
-        "description": "boom",
-        "variant": "destructive"
-      },
-      {
-        "title": "Impossible d'enregistrer la cible",
-        "variant": "destructive"
+        "variant": "destructive",
+        "title": "Cible non enregistrée",
+        "description": "Le serveur n’a pas répondu. Réessaie dans un instant."
       }
     ],
     "downloads": []
@@ -84,8 +80,7 @@
       "10"
     ],
     "total": [
-      "100",
-      "%"
+      "100 %"
     ],
     "disabled": []
   }

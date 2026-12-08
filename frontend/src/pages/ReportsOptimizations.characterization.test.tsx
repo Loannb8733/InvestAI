@@ -38,7 +38,7 @@ const snapshot = () => capture(calls, toasts, panel())
 
 const SECTIONS = [
   { tab: 'Frais', name: 'frais', route: 'GET /insights/fees', empty: EMPTY_FEES, ready: 'Total des frais', emptyText: 'Aucun frais enregistré' },
-  { tab: 'Fiscalité TLH', name: 'tlh', route: 'GET /insights/tax-loss-harvesting', empty: NO_HARVEST, ready: 'Moins-values totales', emptyText: 'Aucune opportunité' },
+  { tab: 'Moins-values', name: 'tlh', route: 'GET /insights/tax-loss-harvesting', empty: NO_HARVEST, ready: 'Moins-values totales', emptyText: 'Aucune opportunité' },
   { tab: 'Revenus passifs', name: 'revenus', route: 'GET /insights/passive-income', empty: EMPTY_INCOME, ready: 'Total revenus passifs', emptyText: 'Aucun revenu passif enregistré' },
 ] as const
 
@@ -87,7 +87,7 @@ describe('Optimisations — sections', () => {
 
     it(`${section.tab} : échec du chargement`, async () => {
       routes[section.route] = failure
-      await openSection(section.tab, () => shown(section.emptyText)() && toasts.length >= 2)
+      await openSection(section.tab, shown(/Impossible de charger/))
       await pause(200)
       await golden(`${section.name}_indisponible`, snapshot())
     })
@@ -95,10 +95,10 @@ describe('Optimisations — sections', () => {
 })
 
 describe('Optimisations — navigation et cas limites', () => {
-  it('passe d’une sous-section à l’autre sans changer l’adresse', async () => {
+  it('passe d’une sous-section à l’autre et met l’adresse à jour', async () => {
     await openSection('Frais', shown('Total des frais'))
     const steps: Record<string, unknown>[] = []
-    for (const tab of ['Fiscalité TLH', 'Revenus passifs', 'Backtest DCA', 'Frais']) {
+    for (const tab of ['Moins-values', 'Revenus passifs', 'Backtest DCA', 'Frais']) {
       calls.length = 0
       fireEvent.click(screen.getByRole('button', { name: tab }))
       await until(shown(READY[tab]))
@@ -119,7 +119,7 @@ describe('Optimisations — navigation et cas limites', () => {
 
   it('omet le coût des frais sans valeur de portefeuille', async () => {
     routes['GET /dashboard'] = failure
-    await openSection('Frais', () => shown('Total des frais')() && toasts.length > 0)
+    await openSection('Frais', () => shown('Total des frais')() && shown(/Valeur du portefeuille indisponible/)())
     await golden('frais_sans_valeur', snapshot())
   })
 
@@ -131,25 +131,25 @@ describe('Optimisations — navigation et cas limites', () => {
 
   it('n’affiche aucune économie crypto sans synthèse fiscale', async () => {
     routes['GET /reports/tax/2026/summary'] = failure
-    await openSection('Fiscalité TLH', () => shown('Moins-values totales')() && toasts.length > 0)
+    await openSection('Moins-values', () => shown('Moins-values totales')() && shown(/Synthèse fiscale 2026 indisponible/)())
     await golden('tlh_sans_synthese', snapshot())
   })
 
   it('n’affiche aucune économie crypto sans plus-value de l’année', async () => {
     routes['GET /reports/tax/2026/summary'] = ok({ ...TAX_BY_YEAR[2025], year: 2026 })
-    await openSection('Fiscalité TLH', shown(/Aucune PV crypto imposable/))
+    await openSection('Moins-values', shown(/Aucune plus-value crypto imposable/))
     await golden('tlh_sans_plus_value', snapshot())
   })
 
   it('plafonne l’économie crypto en cours de liste', async () => {
     routes['GET /reports/tax/2026/summary'] = ok(PARTIAL_GAINS)
-    await openSection('Fiscalité TLH', shown('Opportunités crypto'))
+    await openSection('Moins-values', shown('Opportunités crypto'))
     await golden('tlh_plafond_partiel', snapshot())
   })
 
   it('ne présente que les titres sans position crypto en moins-value', async () => {
     routes['GET /insights/tax-loss-harvesting'] = ok(SECURITIES_ONLY)
-    await openSection('Fiscalité TLH', shown(/Opportunités titres/))
+    await openSection('Moins-values', shown(/Opportunités titres/))
     await golden('tlh_titres_seuls', snapshot())
   })
 })

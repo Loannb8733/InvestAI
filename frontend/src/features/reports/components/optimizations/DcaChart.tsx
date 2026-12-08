@@ -2,8 +2,8 @@ import { useId } from 'react'
 import { ResponsiveLine, type LineSeries } from '@nivo/line'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { useNivoTheme } from '@/components/charts/nivo-theme'
-import { formatCurrency } from '@/lib/utils'
 import type { DcaPoint } from '../../types'
+import { axisMoney, money, monthLabel } from './format'
 
 const DCA_LABELS: Record<string, string> = { invested: 'Investi', value: 'Valeur' }
 
@@ -11,15 +11,15 @@ function tickValues(chartData: DcaPoint[]) {
   if (chartData.length === 0) return [] as string[]
   const target = Math.min(6, chartData.length)
   const step = Math.max(1, Math.floor(chartData.length / target))
-  return chartData.filter((_, i) => i % step === 0).map((m) => m.month)
+  return chartData.filter((_, i) => i % step === 0).map((m) => monthLabel(m.month))
 }
 
 export default function DcaChart({ chartData }: { chartData: DcaPoint[] }) {
   const { theme, color } = useNivoTheme()
   const uid = useId().replace(/:/g, '')
   const dcaSeries: LineSeries[] = [
-    { id: 'invested', data: chartData.map((m) => ({ x: m.month, y: m.invested })) },
-    { id: 'value', data: chartData.map((m) => ({ x: m.month, y: m.value })) },
+    { id: 'invested', data: chartData.map((m) => ({ x: monthLabel(m.month), y: m.invested })) },
+    { id: 'value', data: chartData.map((m) => ({ x: monthLabel(m.month), y: m.value })) },
   ]
   const dcaColors: Record<string, string> = {
     invested: color('--muted-foreground'),
@@ -29,7 +29,7 @@ export default function DcaChart({ chartData }: { chartData: DcaPoint[] }) {
   return (
     <Card elevation="raised">
       <CardHeader>
-        <CardTitle>Evolution : investissement vs valeur</CardTitle>
+        <CardTitle>Évolution : montant investi et valeur</CardTitle>
       </CardHeader>
       <CardContent>
         <div className="h-72">
@@ -61,7 +61,7 @@ export default function DcaChart({ chartData }: { chartData: DcaPoint[] }) {
               { match: { id: 'invested' }, id: 'none' },
             ]}
             axisBottom={{ tickSize: 0, tickPadding: 8, tickValues: tickValues(chartData) }}
-            axisLeft={{ tickSize: 0, tickPadding: 6, format: (v) => `${(Number(v) / 1000).toFixed(0)}k€` }}
+            axisLeft={{ tickSize: 0, tickPadding: 6, format: axisMoney }}
             enableSlices="x"
             sliceTooltip={({ slice }) => (
               <div className="rounded-lg border border-border bg-popover px-3 py-2 shadow-md">
@@ -78,7 +78,7 @@ export default function DcaChart({ chartData }: { chartData: DcaPoint[] }) {
                       </span>
                     </span>
                     <span className="font-mono text-sm tabular-nums">
-                      {formatCurrency(p.data.y as number)}
+                      {money(p.data.y as number)}
                     </span>
                   </div>
                 ))}

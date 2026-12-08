@@ -7,7 +7,7 @@
         "symbol": "BTC",
         "asset_type": "crypto",
         "monthly_amount": 100,
-        "start_year": 2021,
+        "start_year": 2022,
         "start_month": 1
       },
       "timeout": 120000

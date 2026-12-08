@@ -11,48 +11,46 @@
       "timeout": 60000
     }
   ],
-  "toasts": [
-    {
-      "title": "Erreur serveur",
-      "description": "boom",
-      "variant": "destructive"
-    }
-  ],
+  "toasts": [],
   "text": [
     "Rapports",
-    "Générez et téléchargez vos rapports de performance et fiscaux",
+    "Génère et télécharge tes rapports de performance et tes déclarations fiscales",
     "Exports",
     "Fiscalité",
     "Stratégie",
     "Optimisations",
     "Synthèse fiscale",
     "2026",
-    "Base 2086 : cessions crypto→fiat, méthode d'acquisition globale",
+    "Base 2086 : cessions de crypto-actifs contre monnaie, méthode d'acquisition globale",
     "2026",
-    "Actifs Numériques (2086)",
-    "Formulaire 2086 pour déclarer vos plus-values sur actifs numériques. Régime fiscal spécifique crypto.",
+    "Impossible de charger ta synthèse fiscale.",
+    "Le serveur n’a pas répondu. Réessaie dans un instant.",
+    "Réessayer",
+    "Actifs numériques (2086)",
+    "Formulaire 2086 pour déclarer tes plus-values sur crypto-actifs.",
     "Année fiscale",
     "2026",
     "PDF",
     "Excel",
-    "Valeurs Mobilières (Flat Tax) — Bientôt disponible",
-    "Plus-values sur actions, ETF et obligations (PFU 30 % ou barème progressif). Fonctionnalité en cours de développement — les exports ne sont pas encore actifs.",
-    "Année fiscale",
-    "2026",
+    "Valeurs mobilières — bientôt disponible",
+    "Plus-values et dividendes sur actions, ETF et obligations (prélèvement forfaitaire unique ou barème progressif). Ces exports ne sont pas encore disponibles.",
     "PDF",
     "Excel",
     "Régimes fiscaux",
     "•",
     "Actifs numériques (2086)",
-    ": plus-values sur crypto-actifs, régime spécifique avec abattement",
+    ": plus-values sur crypto-actifs, exonérées si le total de tes cessions de l'année ne dépasse pas 305 €",
     "•",
-    "Valeurs mobilières (Flat Tax)",
-    ": actions, ETF, obligations — PFU 30% ou option barème progressif",
-    "• Les déclarations sont fournies à titre indicatif — consultez un professionnel",
-    "• Les dividendes sont inclus dans le rapport valeurs mobilières",
+    "Valeurs mobilières",
+    ": actions, ETF, obligations — prélèvement forfaitaire unique ou, sur option, barème progressif",
+    "• Les déclarations sont fournies à titre indicatif — consulte un professionnel",
+    "• Les dividendes seront inclus dans le rapport valeurs mobilières",
     "Adresse : /reports?tab=fiscal"
   ],
-  "disabled": [],
+  "disabled": [
+    "PDF",
+    "Excel"
+  ],
   "downloads": [],
-  "skeletons": 4
+  "skeletons": 0
 }

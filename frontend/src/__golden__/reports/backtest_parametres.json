@@ -4,14 +4,14 @@
       "values": [
         "ETH",
         "100",
-        "2021"
+        "2022"
       ],
       "type": "Crypto",
       "names": [
-        "(sans nom)",
-        "(sans nom)",
-        "(sans nom)",
-        "(sans nom)"
+        "Symbole",
+        "Montant par mois (€)",
+        "Depuis",
+        "Type"
       ],
       "disabled": []
     },
@@ -25,10 +25,10 @@
     ],
     "type": "ETF",
     "names": [
-      "(sans nom)",
-      "(sans nom)",
-      "(sans nom)",
-      "(sans nom)"
+      "Symbole",
+      "Montant par mois (€)",
+      "Depuis",
+      "Type"
     ],
     "disabled": []
   },
@@ -58,16 +58,14 @@
       "Plus-value",
       "+",
       "1 442,29 €",
-      "+",
-      "16.97",
-      "%",
+      "+16,97 %",
       "Prix moyen",
       "71 439,21 €",
-      "vs",
+      "contre",
       "83 561,13 €",
-      "actuel",
-      "Evolution : investissement vs valeur",
-      "Courbe : invested 34 points, value 34 points (axe 12k€, repères 2024-01, 2024-06, 2024-11, 2025-04, 2025-09, 2026-02, 2026-07)"
+      "aujourd’hui",
+      "Évolution : montant investi et valeur",
+      "Courbe : invested 34 points, value 34 points (axe 12 000 €, repères janv. 2024, juin 2024, nov. 2024, avr. 2025, sept. 2025, févr. 2026, juil. 2026)"
     ]
   }
 }
