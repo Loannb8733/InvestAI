@@ -1,0 +1,12 @@
+{
+  "combobox": "Aucun projet",
+  "options": [
+    "Aucun projet",
+    "Parking",
+    "Entrepôt",
+    "Hôtel Lac",
+    "Lofts Canal",
+    "Bureaux Part-Dieu",
+    "Résidence des Tilleuls"
+  ]
+}

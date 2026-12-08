@@ -1,0 +1,32 @@
+{
+  "trashName": "",
+  "text": [
+    "Supprimer ce projet ?",
+    "Cette action est irréversible. Le projet sera définitivement supprimé de votre portefeuille.",
+    "Annuler",
+    "Supprimer"
+  ],
+  "cancelled": {
+    "writes": [],
+    "open": false
+  },
+  "writes": [
+    {
+      "method": "DELETE",
+      "url": "/crowdfunding/00000000-0000-4000-8000-000000000001"
+    }
+  ],
+  "reads": [
+    "/crowdfunding"
+  ],
+  "toasts": [
+    {
+      "title": "Projet supprimé"
+    }
+  ],
+  "invalidated": [
+    "dashboard",
+    "performance",
+    "audits"
+  ]
+}

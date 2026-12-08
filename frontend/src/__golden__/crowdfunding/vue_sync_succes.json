@@ -1,0 +1,22 @@
+{
+  "during": {
+    "label": "Synchronisation…",
+    "disabled": [
+      "Synchronisation…"
+    ]
+  },
+  "after": {
+    "label": "Sync Calendrier",
+    "disabled": []
+  },
+  "calls": [
+    {
+      "method": "POST",
+      "url": "/crowdfunding/sync-calendar"
+    }
+  ],
+  "toasts": [],
+  "invalidated": [
+    "calendar"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "initial": {
+    "text": [
+      "Enregistrer un versement",
+      "Date de paiement",
+      "Parts des intérêts (€)",
+      "Parts de capital (€)",
+      "Taxes IR + CSG (€)",
+      "Montant enregistré (brut)",
+      "0,00 €",
+      "Notes (optionnel)",
+      "Enregistrer",
+      "Fermer"
+    ],
+    "fields": [
+      "date = 2026-10-17",
+      "6.72 = ",
+      "0.00 = ",
+      "2.03 = ",
+      "Coupon mensuel mars 2026... = "
+    ],
+    "disabled": [
+      "Enregistrer"
+    ]
+  },
+  "filled": [
+    "Enregistrer un versement",
+    "Date de paiement",
+    "Parts des intérêts (€)",
+    "Parts de capital (€)",
+    "Taxes IR + CSG (€)",
+    "Montant enregistré (brut)",
+    "180,00 €",
+    "net après prélèvements",
+    "176,00 €",
+    "Capital restant dû",
+    "1 666,66 €",
+    "Notes (optionnel)",
+    "Échéance février",
+    "Enregistrer",
+    "Fermer"
+  ],
+  "writes": [
+    {
+      "method": "POST",
+      "url": "/crowdfunding/00000000-0000-4000-8000-000000000012/repayments",
+      "body": {
+        "payment_date": "2026-02-16",
+        "amount": 180,
+        "payment_type": "both",
+        "interest_amount": 13.33,
+        "capital_amount": 166.67,
+        "tax_amount": 4,
+        "notes": "Échéance février"
+      }
+    }
+  ],
+  "reads": [
+    "/crowdfunding"
+  ],
+  "toasts": [
+    {
+      "title": "Versement enregistré"
+    }
+  ],
+  "open": false,
+  "invalidated": [
+    "dashboard",
+    "performance",
+    "audits"
+  ]
+}

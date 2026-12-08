@@ -1,0 +1,42 @@
+{
+  "opened": {
+    "text": [
+      "Date de réception",
+      "Montant reçu (€)",
+      "Confirmer"
+    ],
+    "fields": [
+      "date = 2026-10-17",
+      "number = 1021.80"
+    ],
+    "labelled": 0
+  },
+  "writes": [
+    {
+      "method": "POST",
+      "url": "/crowdfunding/00000000-0000-4000-8000-000000000001/repayments",
+      "body": {
+        "payment_date": "2026-10-17",
+        "amount": 1021.8,
+        "payment_type": "both",
+        "interest_amount": 21.8,
+        "capital_amount": 1000
+      }
+    }
+  ],
+  "reads": [
+    "/crowdfunding",
+    "/crowdfunding/00000000-0000-4000-8000-000000000001/stress-test"
+  ],
+  "toasts": [
+    {
+      "title": "Remboursement enregistré"
+    }
+  ],
+  "received": 8,
+  "invalidated": [
+    "dashboard",
+    "performance",
+    "audits"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "text": [
+    "document(s)",
+    "deck.pdf",
+    "fici %22v2%22.pdf"
+  ],
+  "names": [
+    "",
+    ""
+  ],
+  "card": [
+    "document(s)"
+  ],
+  "download": {
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/crowdfunding/documents/00000000-0000-4000-8000-000000000001/download",
+        "responseType": "blob",
+        "timeout": 60000
+      }
+    ],
+    "downloads": [
+      {
+        "file": "deck.pdf",
+        "type": "application/pdf"
+      }
+    ],
+    "toasts": []
+  },
+  "missing": {
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/crowdfunding/documents/00000000-0000-4000-8000-000000000003/download",
+        "responseType": "blob",
+        "timeout": 60000
+      }
+    ],
+    "downloads": [
+      {
+        "file": "deck.pdf",
+        "type": "application/pdf"
+      }
+    ],
+    "toasts": [
+      {
+        "title": "Erreur de téléchargement",
+        "variant": "destructive"
+      }
+    ]
+  }
+}

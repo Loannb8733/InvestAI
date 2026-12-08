@@ -1,0 +1,29 @@
+{
+  "writes": [
+    {
+      "method": "POST",
+      "url": "/crowdfunding/00000000-0000-4000-8000-000000000001/repayments",
+      "body": {
+        "payment_date": "2026-10-17",
+        "amount": 21.8,
+        "payment_type": "interest",
+        "interest_amount": 21.8
+      }
+    }
+  ],
+  "reads": [],
+  "toasts": [
+    {
+      "title": "Erreur serveur",
+      "description": "boom",
+      "variant": "destructive"
+    },
+    {
+      "title": "Erreur lors de l'enregistrement",
+      "variant": "destructive"
+    }
+  ],
+  "received": 8,
+  "invalidated": [],
+  "popover": false
+}

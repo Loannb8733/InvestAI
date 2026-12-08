@@ -1,0 +1,37 @@
+{
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/crowdfunding/performance"
+    },
+    {
+      "method": "GET",
+      "url": "/crowdfunding/tax-report",
+      "params": {
+        "year": 2026
+      }
+    }
+  ],
+  "toasts": [
+    {
+      "title": "Erreur serveur",
+      "description": "boom",
+      "variant": "destructive"
+    },
+    {
+      "variant": "destructive",
+      "title": "Erreur de chargement",
+      "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
+    }
+  ],
+  "text": [
+    "Fiscalité",
+    "2026",
+    "Intérêts = revenus de capitaux mobiliers · PFU 30 % (12,8 % IR + 17,2 % PS) prélevé à la source par les plateformes",
+    "2026",
+    "Aucun versement enregistré en",
+    "2026",
+    "."
+  ],
+  "disabled": []
+}

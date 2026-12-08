@@ -1,0 +1,25 @@
+{
+  "steps": {
+    "vide": true,
+    "taxes_seules": true,
+    "somme_nulle": true,
+    "positif": false,
+    "sans_date": true
+  },
+  "text": [
+    "Enregistrer un versement",
+    "Date de paiement",
+    "Parts des intérêts (€)",
+    "Parts de capital (€)",
+    "Taxes IR + CSG (€)",
+    "Montant enregistré (brut)",
+    "11,00 €",
+    "net après prélèvements",
+    "6,00 €",
+    "Capital restant dû",
+    "1 832,33 €",
+    "Notes (optionnel)",
+    "Enregistrer",
+    "Fermer"
+  ]
+}

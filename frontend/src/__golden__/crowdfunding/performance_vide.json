@@ -1,0 +1,26 @@
+{
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/crowdfunding/performance"
+    },
+    {
+      "method": "GET",
+      "url": "/crowdfunding/tax-report",
+      "params": {
+        "year": 2026
+      }
+    }
+  ],
+  "toasts": [],
+  "text": [
+    "Crowdfunding",
+    "Vue d'ensemble",
+    "Projets",
+    "Performance",
+    "Performance Crowdfunding",
+    "Aucun projet à analyser",
+    "Adresse : /crowdfunding?tab=performance"
+  ],
+  "disabled": []
+}

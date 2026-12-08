@@ -1,0 +1,26 @@
+{
+  "loading": {
+    "text": [
+      "Crowdfunding",
+      "Vue d'ensemble",
+      "Projets",
+      "Performance",
+      "Mes Projets",
+      "Gérez vos investissements crowdfunding",
+      "Ajouter un projet",
+      "Tous les statuts",
+      "Date (récent)",
+      "Adresse : /crowdfunding?tab=projects"
+    ],
+    "disabled": [],
+    "cards": 0
+  },
+  "after": [
+    "Bureaux Part-Dieu",
+    "Résidence des Tilleuls",
+    "Lofts Canal",
+    "Hôtel Lac",
+    "Parking",
+    "Entrepôt"
+  ]
+}

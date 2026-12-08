@@ -1,0 +1,62 @@
+{
+  "echec": {
+    "calls": [
+      {
+        "method": "POST",
+        "url": "/crowdfunding/analyze",
+        "body": {
+          "files": "deck.pdf"
+        },
+        "timeout": 120000,
+        "files": [
+          "deck.pdf"
+        ]
+      }
+    ],
+    "toasts": [
+      {
+        "title": "Erreur serveur",
+        "description": "boom",
+        "variant": "destructive"
+      }
+    ],
+    "text": [
+      "Audit Lab",
+      "Analysez vos projets crowdfunding par IA — uploadez un DECK ou FICI pour obtenir un audit complet",
+      "Glissez-déposez vos PDFs ici, ou cliquez pour sélectionner",
+      "PDF uniquement — max 5 fichiers, 10 MB chacun",
+      "deck.pdf",
+      "(",
+      "1.2",
+      "MB)",
+      "Rattacher à un projet (optionnel)",
+      "Aucun projet",
+      "L'audit sera associé au projet sélectionné dans votre portefeuille.",
+      "Analyser",
+      "1",
+      "document",
+      "boom",
+      "Historique des audits (",
+      "1",
+      ")",
+      "Adresse : /crowdfunding/audit-lab"
+    ],
+    "disabled": []
+  },
+  "reprise": {
+    "calls": [
+      {
+        "method": "POST",
+        "url": "/crowdfunding/analyze",
+        "body": {
+          "files": "deck.pdf"
+        },
+        "timeout": 120000,
+        "files": [
+          "deck.pdf"
+        ]
+      }
+    ],
+    "toasts": []
+  }
+}

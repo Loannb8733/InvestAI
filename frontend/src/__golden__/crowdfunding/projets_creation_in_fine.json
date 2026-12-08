@@ -1,0 +1,58 @@
+{
+  "filled": {
+    "fields": [
+      "Résidence Les Lilas - Paris 19 = Résidence Étoile",
+      "500 = 1500",
+      "9.5 = 9.5",
+      "24 = 18",
+      "30 = 30",
+      "date = 2026-11-01",
+      "date = 2028-05-01",
+      "Division d'un ensemble immobilier en 5 lots... = Réhabilitation",
+      "https://... = https://exemple.fr/projet"
+    ],
+    "selects": [
+      "Anaxago",
+      "In Fine",
+      "Trimestriel",
+      "Actif"
+    ],
+    "labelled": 0
+  },
+  "writes": [
+    {
+      "method": "POST",
+      "url": "/crowdfunding",
+      "body": {
+        "platform": "Anaxago",
+        "project_name": "Résidence Étoile",
+        "invested_amount": 1500,
+        "annual_rate": 9.5,
+        "duration_months": 18,
+        "repayment_type": "in_fine",
+        "interest_frequency": "quarterly",
+        "tax_rate": 30,
+        "delay_months": 0,
+        "status": "active",
+        "start_date": "2026-11-01",
+        "estimated_end_date": "2028-05-01",
+        "description": "Réhabilitation",
+        "project_url": "https://exemple.fr/projet"
+      }
+    }
+  ],
+  "reads": [
+    "/crowdfunding"
+  ],
+  "toasts": [
+    {
+      "title": "Projet créé"
+    }
+  ],
+  "open": false,
+  "invalidated": [
+    "dashboard",
+    "performance",
+    "audits"
+  ]
+}

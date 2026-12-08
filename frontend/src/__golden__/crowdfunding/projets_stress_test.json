@@ -1,0 +1,121 @@
+{
+  "result": {
+    "+12 mois": {
+      "calls": [
+        {
+          "method": "GET",
+          "url": "/crowdfunding/00000000-0000-4000-8000-000000000001/stress-test",
+          "params": {
+            "delay_months": 12
+          }
+        }
+      ],
+      "text": [
+        "TRI",
+        "dégradé",
+        "5.99%",
+        "-3.02",
+        "pts",
+        "Retard simulé",
+        "+12 mois",
+        "Nominal",
+        "+6 mois",
+        "+12 mois",
+        "+24 mois",
+        "Contractuel",
+        "9.01%",
+        "Stressé",
+        "5.99%",
+        "9",
+        "échéance",
+        "s",
+        "Fin décalée au",
+        "1 janv. 2029"
+      ]
+    },
+    "+6 mois": {
+      "calls": [
+        {
+          "method": "GET",
+          "url": "/crowdfunding/00000000-0000-4000-8000-000000000001/stress-test",
+          "params": {
+            "delay_months": 6
+          }
+        }
+      ],
+      "text": [
+        "TRI",
+        "dégradé",
+        "Calcul impossible",
+        "Retard simulé",
+        "+6 mois",
+        "Nominal",
+        "+6 mois",
+        "+12 mois",
+        "+24 mois"
+      ]
+    },
+    "+24 mois": {
+      "calls": [
+        {
+          "method": "GET",
+          "url": "/crowdfunding/00000000-0000-4000-8000-000000000001/stress-test",
+          "params": {
+            "delay_months": 24
+          }
+        }
+      ],
+      "text": [
+        "TRI",
+        "dégradé",
+        "9.01%",
+        "0.00",
+        "pts",
+        "Retard simulé",
+        "+24 mois",
+        "Nominal",
+        "+6 mois",
+        "+12 mois",
+        "+24 mois",
+        "Contractuel",
+        "9.01%",
+        "Stressé",
+        "9.01%",
+        "9",
+        "échéance",
+        "s",
+        "Fin décalée au",
+        "1 janv. 2028"
+      ]
+    },
+    "Nominal": {
+      "calls": [],
+      "text": [
+        "TRI",
+        "contractuel",
+        "9.01%",
+        "Retard simulé",
+        "Nominal",
+        "Nominal",
+        "+6 mois",
+        "+12 mois",
+        "+24 mois",
+        "9",
+        "échéance",
+        "s"
+      ]
+    }
+  },
+  "toasts": [
+    {
+      "title": "Erreur serveur",
+      "description": "boom",
+      "variant": "destructive"
+    },
+    {
+      "variant": "destructive",
+      "title": "Erreur de chargement",
+      "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
+    }
+  ]
+}

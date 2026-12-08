@@ -1,0 +1,72 @@
+{
+  "base_irr": 9.01,
+  "cashflows": [
+    {
+      "capital": 0.0,
+      "date": "2027-01-01",
+      "interest": 21.8,
+      "is_delayed": true,
+      "total": 21.8
+    },
+    {
+      "capital": 0.0,
+      "date": "2027-04-01",
+      "interest": 21.8,
+      "is_delayed": true,
+      "total": 21.8
+    },
+    {
+      "capital": 0.0,
+      "date": "2027-07-01",
+      "interest": 21.8,
+      "is_delayed": true,
+      "total": 21.8
+    },
+    {
+      "capital": 0.0,
+      "date": "2027-10-01",
+      "interest": 21.8,
+      "is_delayed": true,
+      "total": 21.8
+    },
+    {
+      "capital": 0.0,
+      "date": "2028-01-01",
+      "interest": 21.8,
+      "is_delayed": true,
+      "total": 21.8
+    },
+    {
+      "capital": 0.0,
+      "date": "2028-04-01",
+      "interest": 21.8,
+      "is_delayed": true,
+      "total": 21.8
+    },
+    {
+      "capital": 0.0,
+      "date": "2028-07-01",
+      "interest": 21.8,
+      "is_delayed": true,
+      "total": 21.8
+    },
+    {
+      "capital": 0.0,
+      "date": "2028-10-01",
+      "interest": 21.8,
+      "is_delayed": true,
+      "total": 21.8
+    },
+    {
+      "capital": 1000.0,
+      "date": "2029-01-01",
+      "interest": 21.8,
+      "is_delayed": true,
+      "total": 1021.8
+    }
+  ],
+  "delay_months": 12,
+  "irr_delta": -3.02,
+  "project_id": "00000000-0000-4000-8000-000000000001",
+  "stressed_irr": 5.99
+}

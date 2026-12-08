@@ -1,0 +1,38 @@
+{
+  "writes": [
+    {
+      "method": "PATCH",
+      "url": "/crowdfunding/00000000-0000-4000-8000-000000000001",
+      "body": {
+        "platform": "Anaxago",
+        "project_name": "Résidence des Tilleuls",
+        "invested_amount": 1000,
+        "annual_rate": 10,
+        "duration_months": 24,
+        "repayment_type": "in_fine",
+        "interest_frequency": "quarterly",
+        "tax_rate": 12.8,
+        "delay_months": 3,
+        "status": "active",
+        "start_date": "2025-10-01",
+        "estimated_end_date": "2027-10-01",
+        "description": "Promotion de 24 logements",
+        "project_url": "https://example.test/tilleuls"
+      }
+    }
+  ],
+  "reads": [],
+  "toasts": [
+    {
+      "title": "Erreur serveur",
+      "description": "boom",
+      "variant": "destructive"
+    },
+    {
+      "title": "Erreur lors de la mise à jour",
+      "variant": "destructive"
+    }
+  ],
+  "open": true,
+  "invalidated": []
+}

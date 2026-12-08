@@ -1,0 +1,19 @@
+{
+  "loading": [
+    "Crowdfunding",
+    "Vue d'ensemble",
+    "Projets",
+    "Performance",
+    "Adresse : /crowdfunding"
+  ],
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/crowdfunding/dashboard"
+    },
+    {
+      "method": "GET",
+      "url": "/crowdfunding/cashflow-schedule"
+    }
+  ]
+}

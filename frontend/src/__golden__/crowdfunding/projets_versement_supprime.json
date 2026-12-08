@@ -1,0 +1,28 @@
+{
+  "removers": 3,
+  "text": [
+    "Supprimer ce versement ?",
+    "Le versement sera retiré de l'historique et le total reçu du projet sera recalculé. Cette action est irréversible.",
+    "Annuler",
+    "Supprimer"
+  ],
+  "writes": [
+    {
+      "method": "DELETE",
+      "url": "/crowdfunding/00000000-0000-4000-8000-000000000012/repayments/00000000-0000-4000-8000-000000000042"
+    }
+  ],
+  "reads": [
+    "/crowdfunding"
+  ],
+  "toasts": [
+    {
+      "title": "Versement supprimé"
+    }
+  ],
+  "invalidated": [
+    "dashboard",
+    "performance",
+    "audits"
+  ]
+}

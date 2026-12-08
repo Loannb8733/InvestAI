@@ -1,0 +1,35 @@
+{
+  "writes": [
+    {
+      "method": "POST",
+      "url": "/crowdfunding/00000000-0000-4000-8000-000000000012/repayments",
+      "body": {
+        "payment_date": "2026-10-17",
+        "amount": 12,
+        "payment_type": "interest",
+        "interest_amount": 12
+      }
+    }
+  ],
+  "reads": [],
+  "toasts": [
+    {
+      "title": "Erreur serveur",
+      "description": "boom",
+      "variant": "destructive"
+    },
+    {
+      "title": "Erreur lors de l'enregistrement",
+      "variant": "destructive"
+    }
+  ],
+  "open": true,
+  "invalidated": [],
+  "fields": [
+    "date = 2026-10-17",
+    "6.72 = 12",
+    "0.00 = ",
+    "2.03 = ",
+    "Coupon mensuel mars 2026... = "
+  ]
+}

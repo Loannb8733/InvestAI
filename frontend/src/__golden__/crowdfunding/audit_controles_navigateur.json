@@ -1,0 +1,124 @@
+{
+  "pas_un_pdf": {
+    "toasts": [],
+    "card": []
+  },
+  "trop_lourd": {
+    "toasts": [],
+    "card": []
+  },
+  "limite_de_taille": {
+    "toasts": [],
+    "card": [
+      "juste.pdf",
+      "(",
+      "10.0",
+      "MB)",
+      "Rattacher à un projet (optionnel)",
+      "Aucun projet",
+      "L'audit sera associé au projet sélectionné dans votre portefeuille.",
+      "Analyser",
+      "1",
+      "document"
+    ]
+  },
+  "six_d_un_coup": {
+    "toasts": [],
+    "card": [
+      "doc1.pdf",
+      "(",
+      "1.2",
+      "MB)",
+      "doc2.pdf",
+      "(",
+      "1.2",
+      "MB)",
+      "doc3.pdf",
+      "(",
+      "1.2",
+      "MB)",
+      "doc4.pdf",
+      "(",
+      "1.2",
+      "MB)",
+      "doc5.pdf",
+      "(",
+      "1.2",
+      "MB)",
+      "Rattacher à un projet (optionnel)",
+      "Aucun projet",
+      "L'audit sera associé au projet sélectionné dans votre portefeuille.",
+      "Analyser",
+      "5",
+      "document",
+      "s"
+    ]
+  },
+  "trois_puis_trois": {
+    "toasts": [],
+    "card": [
+      "a1.pdf",
+      "(",
+      "1.2",
+      "MB)",
+      "a2.pdf",
+      "(",
+      "1.2",
+      "MB)",
+      "a3.pdf",
+      "(",
+      "1.2",
+      "MB)",
+      "b1.pdf",
+      "(",
+      "1.2",
+      "MB)",
+      "b2.pdf",
+      "(",
+      "1.2",
+      "MB)",
+      "Rattacher à un projet (optionnel)",
+      "Aucun projet",
+      "L'audit sera associé au projet sélectionné dans votre portefeuille.",
+      "Analyser",
+      "5",
+      "document",
+      "s"
+    ]
+  },
+  "doublon": {
+    "toasts": [],
+    "card": [
+      "deck.pdf",
+      "(",
+      "1.2",
+      "MB)",
+      "deck.pdf",
+      "(",
+      "1.2",
+      "MB)",
+      "Rattacher à un projet (optionnel)",
+      "Aucun projet",
+      "L'audit sera associé au projet sélectionné dans votre portefeuille.",
+      "Analyser",
+      "2",
+      "document",
+      "s"
+    ]
+  },
+  "melange": {
+    "toasts": [],
+    "card": [
+      "deck.pdf",
+      "(",
+      "1.2",
+      "MB)",
+      "Rattacher à un projet (optionnel)",
+      "Aucun projet",
+      "L'audit sera associé au projet sélectionné dans votre portefeuille.",
+      "Analyser",
+      "1",
+      "document"
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "options": [
+    "Date (récent)",
+    "Date (ancien)",
+    "Montant (décroissant)",
+    "Montant (croissant)",
+    "Taux (décroissant)",
+    "Taux (croissant)"
+  ],
+  "result": {
+    "Date (récent)": [
+      "Bureaux Part-Dieu",
+      "Résidence des Tilleuls",
+      "Lofts Canal",
+      "Hôtel Lac",
+      "Parking",
+      "Entrepôt"
+    ],
+    "Date (ancien)": [
+      "Parking",
+      "Entrepôt",
+      "Hôtel Lac",
+      "Lofts Canal",
+      "Résidence des Tilleuls",
+      "Bureaux Part-Dieu"
+    ],
+    "Montant (décroissant)": [
+      "Bureaux Part-Dieu",
+      "Hôtel Lac",
+      "Résidence des Tilleuls",
+      "Lofts Canal",
+      "Parking",
+      "Entrepôt"
+    ],
+    "Montant (croissant)": [
+      "Parking",
+      "Entrepôt",
+      "Lofts Canal",
+      "Résidence des Tilleuls",
+      "Hôtel Lac",
+      "Bureaux Part-Dieu"
+    ],
+    "Taux (décroissant)": [
+      "Hôtel Lac",
+      "Lofts Canal",
+      "Résidence des Tilleuls",
+      "Parking",
+      "Entrepôt",
+      "Bureaux Part-Dieu"
+    ],
+    "Taux (croissant)": [
+      "Bureaux Part-Dieu",
+      "Parking",
+      "Entrepôt",
+      "Résidence des Tilleuls",
+      "Lofts Canal",
+      "Hôtel Lac"
+    ]
+  }
+}

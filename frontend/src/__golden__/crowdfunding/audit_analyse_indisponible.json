@@ -1,0 +1,67 @@
+{
+  "calls": [
+    {
+      "method": "POST",
+      "url": "/crowdfunding/analyze",
+      "body": {
+        "files": "deck.pdf"
+      },
+      "timeout": 120000,
+      "files": [
+        "deck.pdf"
+      ]
+    },
+    {
+      "method": "POST",
+      "url": "/crowdfunding/analyze",
+      "body": {
+        "files": "deck.pdf"
+      },
+      "timeout": 120000,
+      "files": [
+        "deck.pdf"
+      ]
+    },
+    {
+      "method": "POST",
+      "url": "/crowdfunding/analyze",
+      "body": {
+        "files": "deck.pdf"
+      },
+      "timeout": 120000,
+      "files": [
+        "deck.pdf"
+      ]
+    }
+  ],
+  "toasts": [
+    {
+      "title": "Erreur serveur",
+      "description": "Une erreur interne est survenue. Réessayez.",
+      "variant": "destructive"
+    },
+    {
+      "title": "Erreur serveur",
+      "description": "Une erreur interne est survenue. Réessayez.",
+      "variant": "destructive"
+    },
+    {
+      "title": "Erreur serveur",
+      "description": "Une erreur interne est survenue. Réessayez.",
+      "variant": "destructive"
+    }
+  ],
+  "card": [
+    "deck.pdf",
+    "(",
+    "1.2",
+    "MB)",
+    "Rattacher à un projet (optionnel)",
+    "Aucun projet",
+    "L'audit sera associé au projet sélectionné dans votre portefeuille.",
+    "Analyser",
+    "1",
+    "document",
+    "Service IA indisponible — clé API Anthropic non configurée"
+  ]
+}
