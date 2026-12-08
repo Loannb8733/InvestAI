@@ -5,9 +5,9 @@ import { useFilDAriane } from '@/components/layout/fil-ariane'
 import { LayoutDashboard, FolderOpen, BarChart3, Loader2 } from 'lucide-react'
 import { lazyWithRetry } from '@/lib/lazyWithRetry'
 
-const CrowdfundingDashboardPage = lazyWithRetry(() => import('@/pages/CrowdfundingDashboardPage'))
-const CrowdfundingProjectsPage = lazyWithRetry(() => import('@/pages/CrowdfundingProjectsPage'))
-const CrowdfundingPerformancePage = lazyWithRetry(() => import('@/pages/CrowdfundingPerformancePage'))
+const OverviewTab = lazyWithRetry(() => import('@/features/crowdfunding/overview/OverviewTab'))
+const ProjectsTab = lazyWithRetry(() => import('@/features/crowdfunding/projects/ProjectsTab'))
+const PerformanceTab = lazyWithRetry(() => import('@/features/crowdfunding/performance/PerformanceTab'))
 
 function TabLoader() {
   return (
@@ -27,9 +27,6 @@ export default function CrowdfundingMesProjectsPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const activeTab = searchParams.get('tab') || 'dashboard'
 
-  // Le fil suivait « Mes Projets » quel que soit l'onglet ouvert : il annonçait
-  // une page où l'on n'était pas. Il est désormais rendu par le Header, mais
-  // c'est toujours ici que le libellé de l'onglet est connu.
   useFilDAriane([
     { label: 'Crowdfunding' },
     { label: TABS.find((t) => t.value === activeTab)?.label ?? "Vue d'ensemble" },
@@ -41,9 +38,6 @@ export default function CrowdfundingMesProjectsPage() {
 
   return (
     <div className="space-y-6">
-      {/* Le titre de la page vit ici, pas dans les onglets : ceux-ci sont
-          des sections. Masqué à l'œil — le fil d'Ariane et les onglets le
-          disent déjà — mais présent pour l'arbre d'accessibilité (UX-02). */}
       <h1 className="sr-only">Crowdfunding</h1>
       <Tabs value={activeTab} onValueChange={handleTabChange}>
         <TabsList className="grid w-full max-w-md grid-cols-3">
@@ -57,19 +51,19 @@ export default function CrowdfundingMesProjectsPage() {
 
         <TabsContent value="dashboard" className="mt-6">
           <Suspense fallback={<TabLoader />}>
-            <CrowdfundingDashboardPage />
+            <OverviewTab />
           </Suspense>
         </TabsContent>
 
         <TabsContent value="projects" className="mt-6">
           <Suspense fallback={<TabLoader />}>
-            <CrowdfundingProjectsPage />
+            <ProjectsTab />
           </Suspense>
         </TabsContent>
 
         <TabsContent value="performance" className="mt-6">
           <Suspense fallback={<TabLoader />}>
-            <CrowdfundingPerformancePage />
+            <PerformanceTab />
           </Suspense>
         </TabsContent>
       </Tabs>

@@ -83,6 +83,33 @@ function file<M extends Method>(method: M) {
   }
 }
 
+type FormRoute = {
+  [R in RouteFor<'post'>]: Operation<'post', R> extends { requestBody: { content: { 'multipart/form-data': unknown } } } ? R : never
+}[RouteFor<'post'>]
+
+type UploadOptions<O> = PathOption<O> & { silent?: boolean; timeout?: number }
+
+function upload() {
+  return async <R extends FormRoute>(
+    route: R,
+    form: FormData,
+    ...[options]: object extends UploadOptions<Operation<'post', R>>
+      ? [options?: UploadOptions<Operation<'post', R>>]
+      : [options: UploadOptions<Operation<'post', R>>]
+  ): Promise<ResponseOf<Operation<'post', R>>> => {
+    const { path, silent, timeout } = (options ?? {}) as LooseOptions
+    const response = await http.request({
+      method: 'post',
+      url: fill(route, path),
+      data: form,
+      headers: { 'Content-Type': 'multipart/form-data' },
+      silent,
+      timeout,
+    })
+    return response.data
+  }
+}
+
 export const apiClient = {
   get: verb('get'),
   post: verb('post'),
@@ -90,4 +117,5 @@ export const apiClient = {
   patch: verb('patch'),
   delete: verb('delete'),
   download: { get: file('get'), post: file('post') },
+  upload: upload(),
 }

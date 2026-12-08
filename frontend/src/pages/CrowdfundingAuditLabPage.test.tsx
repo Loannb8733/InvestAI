@@ -1,17 +1,24 @@
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect, beforeAll, beforeEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { http } from '@/shared/api/http'
+import { createFakeServer, ok } from '@/test/fakeServer'
 
 import CrowdfundingAuditLabPage from './CrowdfundingAuditLabPage'
 
-vi.mock('@/services/api', () => ({
-  crowdfundingApi: {
-    listAudits: vi.fn().mockResolvedValue([]),
-    getDashboard: vi.fn().mockResolvedValue({ projects: [] }),
-    analyzeDocuments: vi.fn(),
-  },
-}))
+const server = createFakeServer()
+
+beforeAll(() => {
+  http.defaults.adapter = server.adapter
+})
+
+beforeEach(() => {
+  server.reset({
+    'GET /crowdfunding/audits': ok([]),
+    'GET /crowdfunding/dashboard': ok({ projects: [] }),
+  })
+})
 
 function renderPage() {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } })

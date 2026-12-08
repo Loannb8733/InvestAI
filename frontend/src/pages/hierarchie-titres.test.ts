@@ -31,10 +31,12 @@ function pagesEnOnglet(): string[] {
   const fichiers = readdirSync(PAGES).filter((f) => f.endsWith('.tsx') && !f.endsWith('.test.tsx'))
   const montees = new Set<string>()
   for (const f of fichiers) {
-    for (const m of lire(f).matchAll(/import\('@\/pages\/(\w+)'\)/g)) montees.add(m[1])
+    for (const m of lire(f).matchAll(/import\('@\/((?:pages|features)\/[\w/]+)'\)/g)) montees.add(m[1])
   }
-  return [...montees].filter((p) => !APP.includes(p))
+  return [...montees].filter((p) => p.startsWith('features/') || !APP.includes(p.slice('pages/'.length)))
 }
+
+const lireModule = (chemin: string) => readFileSync(resolve(process.cwd(), `src/${chemin}.tsx`), 'utf-8')
 
 describe('Les onglets ne portent pas de titre de page', () => {
   const enOnglet = pagesEnOnglet()
@@ -45,7 +47,7 @@ describe('Les onglets ne portent pas de titre de page', () => {
   })
 
   it.each(pagesEnOnglet())('%s utilise <h2>, pas <h1>', (page) => {
-    const source = sansCommentaires(lire(`${page}.tsx`))
+    const source = sansCommentaires(lireModule(page))
     expect(source, `${page} n'est pas une route : son titre est une section`).not.toMatch(/<h1[\s>]/)
   })
 })
