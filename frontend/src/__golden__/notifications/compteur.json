@@ -1,0 +1,57 @@
+{
+  "result": {
+    "0": {
+      "calls": [
+        {
+          "method": "GET",
+          "url": "/notifications/count"
+        }
+      ],
+      "bell": {
+        "label": "Notifications",
+        "badge": "",
+        "expanded": "false"
+      }
+    },
+    "1": {
+      "calls": [
+        {
+          "method": "GET",
+          "url": "/notifications/count"
+        }
+      ],
+      "bell": {
+        "label": "Notifications (1 non lues)",
+        "badge": "1",
+        "expanded": "false"
+      }
+    },
+    "2": {
+      "calls": [
+        {
+          "method": "GET",
+          "url": "/notifications/count"
+        }
+      ],
+      "bell": {
+        "label": "Notifications (2 non lues)",
+        "badge": "2",
+        "expanded": "false"
+      }
+    },
+    "150": {
+      "calls": [
+        {
+          "method": "GET",
+          "url": "/notifications/count"
+        }
+      ],
+      "bell": {
+        "label": "Notifications (150 non lues)",
+        "badge": "99+",
+        "expanded": "false"
+      }
+    }
+  },
+  "toasts": []
+}

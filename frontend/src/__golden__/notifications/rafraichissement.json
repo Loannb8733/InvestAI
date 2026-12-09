@@ -1,0 +1,27 @@
+{
+  "timeline": {
+    "initial": 1,
+    "apres_1_minute": 2,
+    "apres_2_minutes": 3,
+    "masquee": 3,
+    "masquee_apres_1_minute": 3,
+    "revenue": 3,
+    "revenue_apres_1_minute": 4,
+    "ouverte_apres_1_minute": 5
+  },
+  "lists": 1,
+  "panel": [
+    "Notifications",
+    "Tout lire",
+    "Alerte: BTC au-dessus de 60000",
+    "Détail : Alerte: BTC au-dessus de 60000",
+    "9min",
+    "Rapport prêt",
+    "Détail : Rapport prêt",
+    "34min",
+    "Maintenance",
+    "Détail : Maintenance",
+    "1h"
+  ],
+  "toasts": []
+}

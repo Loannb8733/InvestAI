@@ -1,0 +1,42 @@
+{
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/notifications/count"
+    },
+    {
+      "method": "GET",
+      "url": "/notifications",
+      "params": {
+        "unread_only": false,
+        "limit": 20
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/auth/refresh",
+      "body": {
+        "refresh_token": "refresh-1"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/auth/logout"
+    }
+  ],
+  "toasts": [],
+  "bell": {
+    "label": "Notifications (2 non lues)",
+    "badge": "2",
+    "expanded": "true"
+  },
+  "panel": [
+    "Notifications",
+    "Tout lire",
+    "Aucune notification"
+  ],
+  "address": "Adresse : /dashboard",
+  "session": {
+    "isAuthenticated": false
+  }
+}

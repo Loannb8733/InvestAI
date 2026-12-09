@@ -1,0 +1,35 @@
+{
+  "compteur_zero_liste_non_lue": {
+    "bell": {
+      "label": "Notifications",
+      "badge": "",
+      "expanded": "true"
+    },
+    "panel": [
+      "Notifications",
+      "Alerte: BTC au-dessus de 60000",
+      "Détail : Alerte: BTC au-dessus de 60000",
+      "5min",
+      "Rapport prêt",
+      "Détail : Rapport prêt",
+      "30min",
+      "Maintenance",
+      "Détail : Maintenance",
+      "1h"
+    ],
+    "marquer": 2
+  },
+  "compteur_trois_liste_vide": {
+    "bell": {
+      "label": "Notifications (3 non lues)",
+      "badge": "3",
+      "expanded": "true"
+    },
+    "panel": [
+      "Notifications",
+      "Tout lire",
+      "Aucune notification"
+    ],
+    "marquer": 0
+  }
+}

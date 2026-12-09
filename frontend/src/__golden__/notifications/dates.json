@@ -1,0 +1,54 @@
+{
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/notifications/count"
+    },
+    {
+      "method": "GET",
+      "url": "/notifications",
+      "params": {
+        "unread_only": false,
+        "limit": 20
+      }
+    }
+  ],
+  "toasts": [],
+  "bell": {
+    "label": "Notifications (9 non lues)",
+    "badge": "9",
+    "expanded": "true"
+  },
+  "panel": [
+    "Notifications",
+    "Tout lire",
+    "Dans le futur",
+    "Détail : Dans le futur",
+    "À l'instant",
+    "Maintenant",
+    "Détail : Maintenant",
+    "À l'instant",
+    "Il y a 59 secondes",
+    "Détail : Il y a 59 secondes",
+    "À l'instant",
+    "Il y a 1 minute",
+    "Détail : Il y a 1 minute",
+    "1min",
+    "Il y a 59 minutes",
+    "Détail : Il y a 59 minutes",
+    "59min",
+    "Il y a 1 heure",
+    "Détail : Il y a 1 heure",
+    "1h",
+    "Il y a 23 heures 59",
+    "Détail : Il y a 23 heures 59",
+    "23h",
+    "Il y a 1 jour",
+    "Détail : Il y a 1 jour",
+    "1j",
+    "Il y a 45 jours",
+    "Détail : Il y a 45 jours",
+    "45j"
+  ],
+  "address": "Adresse : /dashboard"
+}

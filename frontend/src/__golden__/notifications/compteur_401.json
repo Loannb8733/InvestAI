@@ -1,0 +1,30 @@
+{
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/notifications/count"
+    },
+    {
+      "method": "POST",
+      "url": "/auth/refresh",
+      "body": {
+        "refresh_token": "refresh-1"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/auth/logout"
+    }
+  ],
+  "toasts": [],
+  "bell": {
+    "label": "Notifications",
+    "badge": "",
+    "expanded": "false"
+  },
+  "panel": null,
+  "address": "Adresse : /dashboard",
+  "session": {
+    "isAuthenticated": false
+  }
+}

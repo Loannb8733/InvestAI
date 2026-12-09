@@ -1,0 +1,29 @@
+{
+  "opened": {
+    "bell": {
+      "label": "Notifications (2 non lues)",
+      "badge": "2",
+      "expanded": "true"
+    },
+    "focus": "Tout lire",
+    "dialogName": null,
+    "lists": 0,
+    "headings": [
+      "H4 Notifications"
+    ],
+    "buttons": [
+      "Tout lire",
+      "Marquer comme lu",
+      "Marquer comme lu"
+    ],
+    "live": 0
+  },
+  "closed": {
+    "bell": {
+      "label": "Notifications (2 non lues)",
+      "badge": "2",
+      "expanded": "false"
+    },
+    "focusOnTrigger": true
+  }
+}

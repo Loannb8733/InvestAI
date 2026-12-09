@@ -1,0 +1,23 @@
+{
+  "calls": [],
+  "toasts": [],
+  "bell": {
+    "label": "Notifications (2 non lues)",
+    "badge": "2",
+    "expanded": "true"
+  },
+  "panel": [
+    "Notifications",
+    "Tout lire",
+    "Alerte: BTC au-dessus de 60000",
+    "Détail : Alerte: BTC au-dessus de 60000",
+    "5min",
+    "Rapport prêt",
+    "Détail : Rapport prêt",
+    "30min",
+    "Maintenance",
+    "Détail : Maintenance",
+    "1h"
+  ],
+  "address": "Adresse : /dashboard"
+}

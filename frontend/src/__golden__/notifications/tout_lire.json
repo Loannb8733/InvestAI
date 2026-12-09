@@ -1,0 +1,40 @@
+{
+  "calls": [
+    {
+      "method": "POST",
+      "url": "/notifications/read-all"
+    },
+    {
+      "method": "GET",
+      "url": "/notifications/count"
+    },
+    {
+      "method": "GET",
+      "url": "/notifications",
+      "params": {
+        "unread_only": false,
+        "limit": 20
+      }
+    }
+  ],
+  "toasts": [],
+  "bell": {
+    "label": "Notifications",
+    "badge": "",
+    "expanded": "true"
+  },
+  "panel": [
+    "Notifications",
+    "Alerte: BTC au-dessus de 60000",
+    "Détail : Alerte: BTC au-dessus de 60000",
+    "5min",
+    "Rapport prêt",
+    "Détail : Rapport prêt",
+    "30min",
+    "Maintenance",
+    "Détail : Maintenance",
+    "1h"
+  ],
+  "address": "Adresse : /dashboard",
+  "focusLost": true
+}

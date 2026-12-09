@@ -1,0 +1,16 @@
+{
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/notifications/count"
+    }
+  ],
+  "toasts": [],
+  "bell": {
+    "label": "Notifications (2 non lues)",
+    "badge": "2",
+    "expanded": "false"
+  },
+  "panel": null,
+  "address": "Adresse : /dashboard"
+}
