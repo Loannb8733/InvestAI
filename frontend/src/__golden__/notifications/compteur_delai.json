@@ -1,0 +1,38 @@
+{
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/notifications/count",
+      "timeout": 60000
+    },
+    {
+      "method": "GET",
+      "url": "/notifications/count",
+      "timeout": 60000
+    }
+  ],
+  "toasts": [
+    {
+      "title": "Timeout",
+      "description": "Le serveur met trop de temps à répondre.",
+      "variant": "destructive"
+    },
+    {
+      "title": "Timeout",
+      "description": "Le serveur met trop de temps à répondre.",
+      "variant": "destructive"
+    },
+    {
+      "variant": "destructive",
+      "title": "Erreur de chargement",
+      "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
+    }
+  ],
+  "bell": {
+    "label": "Notifications",
+    "badge": "",
+    "expanded": "false"
+  },
+  "panel": null,
+  "address": "Adresse : /dashboard"
+}

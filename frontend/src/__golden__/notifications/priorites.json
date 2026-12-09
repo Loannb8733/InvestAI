@@ -1,0 +1,19 @@
+{
+  "panel": [
+    "Notifications",
+    "Tout lire",
+    "Urgente",
+    "Détail : Urgente",
+    "1min",
+    "Haute",
+    "Détail : Haute",
+    "2min",
+    "Normale",
+    "Détail : Normale",
+    "3min",
+    "Basse",
+    "Détail : Basse",
+    "4min"
+  ],
+  "marquer": 3
+}

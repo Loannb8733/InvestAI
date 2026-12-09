@@ -1,0 +1,108 @@
+{
+  "serveur": {
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/notifications/count"
+      },
+      {
+        "method": "GET",
+        "url": "/notifications",
+        "params": {
+          "unread_only": false,
+          "limit": 20
+        }
+      },
+      {
+        "method": "GET",
+        "url": "/notifications",
+        "params": {
+          "unread_only": false,
+          "limit": 20
+        }
+      }
+    ],
+    "toasts": [
+      {
+        "title": "Erreur serveur",
+        "description": "boom",
+        "variant": "destructive"
+      },
+      {
+        "title": "Erreur serveur",
+        "description": "boom",
+        "variant": "destructive"
+      },
+      {
+        "variant": "destructive",
+        "title": "Erreur de chargement",
+        "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
+      }
+    ],
+    "bell": {
+      "label": "Notifications (2 non lues)",
+      "badge": "2",
+      "expanded": "true"
+    },
+    "panel": [
+      "Notifications",
+      "Tout lire",
+      "Aucune notification"
+    ],
+    "address": "Adresse : /dashboard"
+  },
+  "delai": {
+    "calls": [
+      {
+        "method": "GET",
+        "url": "/notifications/count"
+      },
+      {
+        "method": "GET",
+        "url": "/notifications",
+        "params": {
+          "unread_only": false,
+          "limit": 20
+        },
+        "timeout": 60000
+      },
+      {
+        "method": "GET",
+        "url": "/notifications",
+        "params": {
+          "unread_only": false,
+          "limit": 20
+        },
+        "timeout": 60000
+      }
+    ],
+    "toasts": [
+      {
+        "title": "Timeout",
+        "description": "Le serveur met trop de temps à répondre.",
+        "variant": "destructive"
+      },
+      {
+        "title": "Timeout",
+        "description": "Le serveur met trop de temps à répondre.",
+        "variant": "destructive"
+      },
+      {
+        "variant": "destructive",
+        "title": "Erreur de chargement",
+        "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
+      }
+    ],
+    "bell": {
+      "label": "Notifications (2 non lues)",
+      "badge": "2",
+      "expanded": "true"
+    },
+    "panel": [
+      "Notifications",
+      "Tout lire",
+      "Aucune notification"
+    ],
+    "address": "Adresse : /dashboard"
+  }
+}

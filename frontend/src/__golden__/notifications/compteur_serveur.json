@@ -1,0 +1,36 @@
+{
+  "calls": [
+    {
+      "method": "GET",
+      "url": "/notifications/count"
+    },
+    {
+      "method": "GET",
+      "url": "/notifications/count"
+    }
+  ],
+  "toasts": [
+    {
+      "title": "Erreur serveur",
+      "description": "boom",
+      "variant": "destructive"
+    },
+    {
+      "title": "Erreur serveur",
+      "description": "boom",
+      "variant": "destructive"
+    },
+    {
+      "variant": "destructive",
+      "title": "Erreur de chargement",
+      "description": "Impossible de récupérer les données. Vérifiez votre connexion et réessayez."
+    }
+  ],
+  "bell": {
+    "label": "Notifications",
+    "badge": "",
+    "expanded": "false"
+  },
+  "panel": null,
+  "address": "Adresse : /dashboard"
+}
