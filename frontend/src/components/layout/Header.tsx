@@ -3,7 +3,7 @@ import { useAuthStore } from '@/stores/authStore'
 import { useTheme } from '@/components/theme-provider'
 import { Button } from '@/components/ui/button'
 import { LogOut, Menu, Moon, Sun } from 'lucide-react'
-import NotificationBell from './NotificationBell'
+import NotificationBell from '@/features/notifications/NotificationBell'
 import Breadcrumb from './Breadcrumb'
 import { useFilCourant } from './fil-ariane'
 

@@ -39,7 +39,6 @@ comments	frontend/src/lib/queryKeys.ts
 comments	frontend/src/lib/utils.ts
 comments	frontend/src/pages/IntelligencePage.tsx
 comments	frontend/src/pages/intelligenceTabs.ts
-comments	frontend/src/services/api.ts
 comments	frontend/src/setupTests.ts
 comments	frontend/src/types/index.ts
 too-long	backend/app/core/redis_client.py

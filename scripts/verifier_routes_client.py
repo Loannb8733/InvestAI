@@ -1,6 +1,7 @@
 """Chaque appel du client HTTP doit viser une route qui existe.
 
-`frontend/src/services/api.ts` construit ses URL à la main. Rien ne les relie
+Les appels qui passent par `http` (hors `apiClient`, typé sur le schéma)
+construisent leurs URL à la main. Rien ne les relie
 aux routes que FastAPI déclare : une route renommée côté serveur, et l'appel
 part en **404** — que le client traite comme une erreur réseau ordinaire.
 L'écran affiche « une erreur est survenue », et rien ne dit que le chemin
@@ -24,7 +25,7 @@ import sys
 
 RACINE = pathlib.Path(__file__).resolve().parent.parent
 BACKEND = RACINE / "backend"
-CLIENT = RACINE / "frontend" / "src" / "services" / "api.ts"
+CLIENT = RACINE / "frontend" / "src"
 PREFIXE = "/api/v1"  # baseURL du client
 METHODES = {"get", "post", "put", "patch", "delete"}
 
@@ -111,13 +112,21 @@ def _routes_du_routeur(module: str, variable: str, prefixe: str, routes: set[tup
         _routes_du_routeur(sous_module, sous_variable, prefixe + sous_prefixe, routes)
 
 
-def appels_du_client() -> list[tuple[str, str]]:
-    source = CLIENT.read_text()
-    # api.get('/x'), api.post<T>(`/y/${id}`), api.delete("/z")
-    trouves = re.findall(
-        r"api\.(get|post|put|patch|delete)(?:<[^>]*>)?\(\s*([`'\"])([^`'\"]*)\2",
-        source,
+def _sources() -> list[pathlib.Path]:
+    return sorted(
+        f
+        for f in CLIENT.rglob("*")
+        if f.suffix in {".ts", ".tsx"} and ".test." not in f.name and "test" not in f.relative_to(CLIENT).parts
     )
+
+
+def appels_du_client() -> list[tuple[str, str]]:
+    trouves = []
+    for fichier in _sources():
+        trouves += re.findall(
+            r"\b(?:http|api)\.(get|post|put|patch|delete)(?:<[^>]*>)?\(\s*([`'\"])([^`'\"]*)\2",
+            fichier.read_text(encoding="utf-8"),
+        )
     return [(verbe.upper(), chemin) for verbe, _, chemin in trouves]
 
 
