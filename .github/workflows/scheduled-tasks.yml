@@ -26,5 +26,5 @@ jobs:
           code=$(curl -sS -o /tmp/resp.txt -w "%{http_code}" --max-time 1800 \
             -X POST "${BASE_URL}/${TASK}" \
             -H "X-Cron-Token: ${{ secrets.CRON_SECRET }}")
-          echo "HTTP $code"; cat /tmp/resp.txt
+          echo "HTTP $code"
           [ "$code" -ge 200 ] && [ "$code" -lt 300 ]

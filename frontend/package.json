@@ -34,7 +34,7 @@
     "@radix-ui/react-toast": "1.3.1",
     "@radix-ui/react-tooltip": "1.4.1",
     "@tanstack/react-query": "5.104.4",
-    "axios": "1.20.0",
+    "axios": "^1.23.0",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.0",
     "cmdk": "^1.0.4",
@@ -72,7 +72,7 @@
     "tailwindcss": "^4.3.3",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.71.2",
-    "vite": "^8.3.4",
+    "vite": "^8.4.6",
     "vitest": "^5.0.5"
   },
   "overrides": {

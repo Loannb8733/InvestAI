@@ -25,7 +25,6 @@ jobs:
             -X POST "${BASE_URL}/invariants-check" \
             -H "X-Cron-Token: ${{ secrets.CRON_SECRET }}")
           echo "HTTP $code"
-          cat /tmp/resp.json
           [ "$code" -ge 200 ] && [ "$code" -lt 300 ]
           total=$(jq -r '.result.total_violations' /tmp/resp.json)
           echo "total=$total" | tee -a "$GITHUB_OUTPUT"
@@ -56,7 +55,6 @@ jobs:
             const material = payload.result.material_violations ?? 0;
             const baseline = "${{ env.BASELINE }}";
             const counts = payload.result.counts;
-            const details = payload.result.details;
             const title = `Invariants watchdog: ${material} material / ${total} violations (baseline ${baseline})`;
             const body = [
               `Material violations: **${material}** — the run fails while this is above 0.`,
@@ -64,11 +62,6 @@ jobs:
               '',
               '### Per invariant',
               Object.entries(counts).map(([k, v]) => `- **${k}**: ${v}`).join('\n'),
-              '',
-              '### Sample offenders',
-              '```json',
-              JSON.stringify(details, null, 2).slice(0, 6000),
-              '```',
               '',
               '> Run `python -m scripts.check_invariants` locally with the prod `DATABASE_URL` for the full report.',
             ].join('\n');
